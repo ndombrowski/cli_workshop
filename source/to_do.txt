@@ -402,6 +402,7 @@ attachment) with the hidden command at the end of index.qmd.
 - To check on Crunchomics:
   - What real fastp does with the stray " " argument (error, or runs and writes fastp.json/fastp.html
     in the current folder?).
+    ANSWERED 2026-11-13 (Nina): tested; fastp runs, and the comments after \ ate the trimming options.
   - PATH in jobs: the page says SLURM normally copies the terminal's settings (incl. PATH) into the job
     (sbatch default --export=ALL, from the SLURM docs, not checked on Crunchomics), so the LLM script
     would use fastp 1.4.0 if the env was active at submit time, else 1.0.1. hpc_howto.qmd says a job
@@ -411,6 +412,10 @@ attachment) with the hidden command at the end of index.qmd.
   - The rewrite-exercise answer script (sed -n + --array=1-4, --average_qual 20, --thread
     ${SLURM_CPUS_PER_TASK}): not run yet.
   - The awk exercise answer (not run; depends on the header line in stats_raw.txt).
+  - Skip-check tips (added 2026-11-09): does fastp 1.4.0 end with a non-zero exit code when it fails
+    (e.g. missing input file)? The `|| exit 1` + `touch .done` pattern depends on it. Also not tested:
+    that `exit` pasted into an interactive terminal closes it (standard bash behaviour; the array tip
+    says so). And not known: which file types fastp really leaves behind when it crashes or times out.
   - Does fastp print --help to stdout or stderr? Run `fastp --help > test.txt` and check whether
     test.txt is empty. If not, drop 2>&1 and its explanation from the page.
 - Recheck before each workshop: UvA rules (links + wording), the Claude Code "summarises web pages"
@@ -421,6 +426,134 @@ attachment) with the hidden command at the end of index.qmd.
   page mentions personalisation settings). If chats are remembered, the privacy box ("Don't paste
   your data into an LLM") could mention it.
 - CLAUDE.md (local) "LLM stance" still says "a separate, later page": drop "later".
+- Added 2026-11-13 from the MicEco llm_usage page (items 1-5 of the comparison + UvA rules bullet):
+  new section "Writing down your use of an LLM in your notebook" (before Further reading); 4 new
+  bullets in "How I suggest you use an LLM" (special about your data, one thing at a time, which
+  version, what to check); table of lines that LLMs add + prompt at the start of "Less code is often
+  better"; chopper 20-byte paragraph in the skip-tip answer; IBED "Skip finished samples" link (HTTP
+  200 on 2026-11-13); new UvA bullet (student.uva.nl raw fetch 2026-11-13: "support your learning
+  process but not to do your work", "forbidden unless explicitly stated otherwise"). The date in
+  "Rules at the UvA" now says November 2026; only the student page was re-read on 2026-11-13.
+  To check:
+  - `set -euo pipefail` above `source ~/.bashrc` stops the job inside .bashrc: taken from the MicEco
+    page, not tested in this project. Now in the pipefail bullet and the table.
+  - The table has `\|\|` inside table cells (`|| continue`, `|| exit 1`, escaped as on the MicEco
+    page): check the rendered table (HTML and PDF).
+  - Not rendered yet after these edits.
+  DECIDED 2026-11-13 (Nina): a "**Takeaway:**" line above each of the 6 exercise boxes (as on the
+  MicEco page), so students can decide whether to open the exercise. Done on the page. This closes
+  the open "one-line takeaway" question under Site-wide, point 2.
+  DONE 2026-11-13: two paragraphs after "The short version" list ("most answers were correct, the
+  wrong parts looked just as convincing" with the three CLI examples, and the "asked only once"
+  caveat). First-person claims written by Claude: Nina to check.
+  DONE 2026-11-13: "When your code does not work" extended with points from MicEco Exercise C
+  (start at the top, `which` + active environment, give the LLM what you found, MicEco result with
+  and without the `which` output, first fix not always right, two short follow-up prompts,
+  `module load` depends on the HPC). "Crunchomics doesn't have modules" is taken from the MicEco
+  page; first-person sentences written by Claude: Nina to check.
+  DECIDED 2026-11-13 (Nina): the "found nothing" box and the "notes make an LLM more useful" box
+  stay on the MicEco page only.
+  DONE 2026-11-13 (small points): GitHub issues paragraph at the end of the "Compare the help pages
+  of two versions" tip (link github.com/OpenGene/fastp/issues, HTTP 200 on 2026-11-13; the
+  `is:open` filter text is from the MicEco page, not checked in a browser); "first lines of a file
+  are not always typical" paragraph in the "Don't paste your data" box.
+  Left out (Nina): "the part you didn't ask for is checked the least", "a warning can sound careful
+  and still be made up".
+  The comparison with the MicEco page is finished. Next: render and read the page once.
+- Flow and length pass 2026-11-13 (Claude read the page in full, Nina chose the items):
+  - Rewrite exercise ("change the LLM script into one for the workshop data") moved from the end of
+    "Less code is often better" to the end of the worked example section, after comment_test.sh.
+    Text unchanged except "from this worked example" and "see the answer above".
+  - `set -euo pipefail` now has its own optional tip after the table in "Less code is often better"
+    (text moved from the bullet in the skip tip, which is now one line). The table row, the "new
+    tools" bullet and the websites answer point to it.
+  - Rules list grouped under "How to ask", "How to treat the answer", "What stays yours". Bullets
+    "check options against the help page" and "which version" merged. One sentence cut from the
+    list intro. Lead-in sentence before the first exercise.
+  - Repeats removed: second "struggling is normal", "write your interpretation yourself" in the
+    notebook section, "ChatGPT without memory" in the long answers tip, "That is why the basics come
+    first" in the intro, last prompt + last sentence of the long answers tip.
+  - Points 1 and 2 of "What two LLMs answered" tightened (Nina to check: her own test).
+  - Language: "leave other steps off", "whether it removed any reads anyway" (was "filtered all
+    reads anyway"), "example of how", full stop removed from one bullet.
+  - DONE 2026-11-13: the two skip tips shortened (page now 918 lines, about 130 fewer). The IBED page
+    "Skip finished samples safely" (raw fetch 2026-11-13) covers the same content: the four broken
+    test files, zcat | wc -l + gzip -t, the marker file template with || exit 1, the array test
+    with SLURM_ARRAY_TASK_ID=N, loop vs job array. On this page now:
+    - Kept: the if/else loop with -s, "Try it: test your check with broken files" + answer + chopper
+      paragraph, rm -r results/skip_test.
+    - Now short text + link (anchors checked in the fetched HTML: #checking-the-outputs,
+      #the-template, #test-it-before-you-submit-it, #in-a-loop-instead-of-a-job-array): the gzip -t
+      demo with its output, the fastp marker loop, and the whole tip "Skip checks in job arrays"
+      (now 3 paragraphs at the end of the skip tip).
+    - Gone from this page: the real gzip -t output, the fastp marker loop, the array_test demo
+      (empty sample name for task 4, exit 0 in a loop with echo $?), the definition of "exit code".
+      The empty-sample-name demo was not found on the IBED page; the rewrite exercise answer now
+      says in half a sentence why --array must match wc -l samples.txt.
+    - This closes two "To check on Crunchomics" items above for this page: fastp exit code for the
+      || exit 1 + touch .done pattern, and "exit pasted into a terminal closes it" (both texts are
+      no longer on the page).
+    - Check read 2026-11-13 (Claude, full page): edits judged an improvement. Small fixes after it:
+      "See the small test below this box" (was "next exercise") in the worked example answer; one
+      `gzip -t` example command in the skip tip; "Here is one of these lines at work" before the
+      continue demo; "Key points" of the websites exercise removed (same text as its Takeaway, the
+      list of basics moved into the Takeaway). Intro of the rules list: reworded by Nina herself.
+    - Takeaway lines moved 2026-11-13: now the first line INSIDE each exercise box (were a paragraph
+      above the box, where they could read as the end of the section text). Two reworded so they
+      don't give away the answer: grep -c exercise ("check a count with a second, simple count that
+      you understand") and worked example ("a script can look professional and still have
+      problems ..."). Check the look in the rendered boxes (HTML and PDF).
+    - DECIDED 2026-11-13 (Nina): each exercise gets a ### heading as on the MicEco page, without
+      section numbers: "Exercise A: The help page of your version", "B: Checking an explanation",
+      "C: Counting reads a second way", "D: Reading a job script from an LLM", "E: Making the script
+      your own", "F: Code from two websites" (ids #exercise-a to #exercise-f). Box titles changed
+      from "Exercise" to "Tasks" on this page only. References "the exercise on default filtering"
+      are now links to Exercise A. Check after rendering: the table of contents and the PDF.
+    - APPROVED 2026-11-13 (Nina, after her own render): the page as it is now, including the "I ..."
+      sentences and interpretations written by Claude today (intro paragraphs, chopper paragraph,
+      `which` test, tightened points 1 and 2 of "What two LLMs answered"). The "Nina to check"
+      notes above for these sentences are closed.
+    - CONFIRMED 2026-11-13 (Nina): everything on the MicEco llm_usage page was tested by her. This
+      closes the checks for the claims taken from that page: `set -euo pipefail` above
+      `source ~/.bashrc` stops the job inside .bashrc, Crunchomics has no modules, the chopper
+      20-byte file, the `which` test with two LLM tools, and the `is:open` filter on GitHub issues.
+    - Exercise C (grep -c "^@") changed 2026-11-13: no longer "Imagine you ask an LLM". Nina asked
+      an LLM "how can I count how many reads I have in a fastq.gz file?" (November 2026): it gave 5
+      options, `zcat file.fastq.gz | grep -c "^@"` was option 2, with a warning that it can
+      overcount and the advice to use it "only as a quick sanity check". The answer now ends with a
+      paragraph on this (warning was there, but one line among five options). Model name left out.
+    - New row in the day 1 checks table: "Which version of a tool does my job use?" (`which fastp`,
+      `fastp --version` in the job script). Chosen instead of a 7th exercise in "When your code does
+      not work" (decided 2026-11-13: an exercise there adds length, the lesson is already on the
+      page; MicEco Exercise C can't be run here, no tool in this workshop fails with "not found").
+    - Note: the IBED template uses `set -o pipefail`; this page says to leave `set -euo pipefail`
+      out while developing. Not the same line (IBED explains it), but a student may ask.
+    - Second review 2026-11-13 (Claude read the page, Nina chose the items). Done on the page:
+      - Nina: the "36 reads too many" example removed from the intro (Exercise C is a constructed
+        example, not an LLM test result).
+      - The two intro paragraphs ("In the tests I did ...", "I asked most of these questions only
+        once ...") moved from after "The short version" to the end of "Why learn the command line ...".
+        "or a column" -> "and a column".
+      - Model names added to the "asked only once" paragraph: "In November 2026, UvA AI Chat used
+        Claude Sonnet 4.6 by default, and ChatGPT used GPT-6" (from Nina). Written for November only;
+        not known if the October tests used the same models.
+      - Rules list: "Ask specific questions" and "Tell it what is special about your data" merged
+        into one bullet (5 bullets under "How to ask").
+      - Exercise A: lead-in sentence above the box removed; Key points 1 and 2 removed (same as the
+        Takeaway and answer points 1 and 2). Key points 3 and 4 kept.
+      - "Less code is often better": the `continue` demo and the simple loop now come first, then the
+        table (with one sentence defining `||`), the prompt and the set -euo pipefail tip.
+      - Skip tip: the 20-byte gzip sentence removed from the `-s` bullet (it gave away the "Try it"
+        answer; the answer still says it). The table row on -f/-s still mentions "a .gz file with no
+        reads in it".
+      - "Skip checks in job arrays" cut to 3 sentences + the IBED loop-vs-array link. The
+        SLURM_ARRAY_TASK_ID=1 test and its #test-it-before-you-submit-it link are gone from this page.
+      - Exercise F Takeaway: the list "echo, ls, output folders and a test run" removed (hinted at
+        the answers).
+      - Spelling standardized to US on this page (as on the other pages): organization, summarizes,
+        organizes, color, study program. Other pages still have 2 UK forms: "colours" (index.qmd),
+        "analyse" (hpc_howto.qmd).
+      Not rendered after these edits.
 
 ### Done
 

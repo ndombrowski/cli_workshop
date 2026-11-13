@@ -35,13 +35,17 @@ This is a fair question. In my opinion, even if you use an LLM, someone still ha
 
 All four need the skills from this workshop. An LLM can help with each of them, but it cannot take over the responsibility. That stays with you.
 
+In the tests I did for this page, a lot of what the LLMs answered was correct. That was also the problem: the wrong parts looked just as convincing as the right ones. What made it even more tricky was that the mistakes were hidden in details and some of them would have changed the results without any warning. 
+
+I asked most of these questions only once, so the examples show what can happen, not what always happens. Try them yourself: your answers will likely be different. For most tests, I used UvA AI Chat with its default model (Sonnet 4.6), and ChatGPT (GPT-6).
+
 ## Start with the basics, without an LLM
 
 All the advice on this page depends on the basics from this tutorial. To check code you need to be able to navigate the file system with the terminal and know about basic commands like `ls`, `wc -l` or `head`. To notice that a loop skipped a sample, you need to have written a few loops yourself. And to see that an output looks wrong, you need to know what a normal output looks like.
 
 So while you learn the basics, with this tutorial and your first own analyses, my advice is:
 
--   **Don't use an LLM to write code.** Type the commands yourself, make mistakes and read the error messages. This is how you learn what normal looks like, and you need exactly that later, to spot when something is wrong. Struggle is a normal part of the learning experience and you don't want to outsource this to an LLM.
+-   **Don't use an LLM to write code.** Type the commands yourself, make mistakes and read the error messages. This is how you learn what normal looks like, and you need exactly that later, to spot when something is wrong. Struggle is a normal part of the learning experience and you don't want to outsource this to an LLM
 -   **Use an LLM only when you don't understand something and can't ask anyone**: not your supervisor, not a colleague, not the instructor. Even then, ask it to explain, not to give you the solution
 
 Once you are comfortable with the basics, the rest of this page applies.
@@ -50,16 +54,19 @@ Once you are comfortable with the basics, the rest of this page applies.
 
 ### Rules at the UvA
 
-Universities have their own rules for LLMs, mostly about privacy. At the UvA (checked in October 2026, rules may change):
+Universities have their own rules for LLMs, mostly about privacy. At the UvA (checked in November 2026, rules may change):
 
 -   The UvA offers its own tool, [UvA AI Chat](https://www.uva.nl/en/about-the-uva/about-the-university/ai/ai-in-education/uva-ai-chat/uva-ai-chat.html), to students and staff. It is free with your UvAnetID and works much like ChatGPT. According to UvA, what you type stays within the UvA environment and is not used to train the models
--   For **students**, UvA writes that commercial tools such as ChatGPT are [not allowed in the context of your studies](https://student.uva.nl/en/information/ai-tools-and-your-studies), because they don't meet the UvA privacy rules. Your study programme and your course decide what you may use an LLM for, and you are expected to be open about how you used it
+-   For **students**, UvA writes that commercial tools such as ChatGPT are [not allowed in the context of your studies](https://student.uva.nl/en/information/ai-tools-and-your-studies), because they don't meet the UvA privacy rules. Your study program and your course decide what you may use an LLM for, and you are expected to be open about how you used it
+-   The same page says that you may use UvA AI Chat to support your learning, but not to do your work. For work that you hand in, the use of UvA AI Chat and other AI tools is forbidden unless explicitly stated otherwise. So if your course or supervisor has not said that you may use it, ask first
 -   For **everyone**, also in UvA AI Chat, the normal rules for privacy and research data still apply. The UvA's [page on responsible use](https://www.uva.nl/en/about-the-uva/about-the-university/ai/ai-in-education/uva-ai-chat/uva-ai-chat-rai.html) says, for example, never to upload lists of names of students, patients or research participants, and to contact your faculty's data steward when in doubt
 
 If you are not at the UvA, check the rules of your own institution.
 
 ::: {.callout-important title="Important: Don't paste your data into an LLM" collapse="false"}
 Don't share confidential information, unpublished data, sequences or results with an LLM. You rarely need to. To ask about a problem, a few lines are enough: the command you ran, the error message, and the first lines of a file (`head -n 8` shows the first two reads of a fastq file). Replace sample names or other details if they are sensitive.
+
+Keep in mind that the first lines of a file are not always typical for the rest. An LLM explains only what you show it, so check its explanation against the whole file, for example by counting lines with `wc -l` or `grep -c`.
 :::
 
 ### Different tools, same advice
@@ -70,21 +77,35 @@ Everything on this page works with a free chat tool, such as UvA AI Chat: you pa
 
 ## How I suggest you use an LLM
 
-These are the rules I give the students I supervise for how to interact with an LLM. As I mentioned above, I advise students to not let an LLM write their code and not outsource their learning. Your internships are not only for you to produce results, they give you the time and space to learn about the process of producing good and reliable results. However, I am also aware that everyone has access to these tools, so these recommendations also cover how I would use LLMs for coding:
+These are the rules I give the students I supervise for how to interact with an LLM. Your internships are not only for you to produce results, they give you the time and space to learn about the process of producing good and reliable results. However, I am also aware that everyone has access to these tools and that some of you might try them for your analyses, so these recommendations also cover how I would use LLMs for coding.
+
+**How to ask**
 
 -   **Ask it to explain, not only to write.** When you learn a new concept, you can even tell it not to write code, for example: "Give advice and best practices, but do NOT give me a code solution"
--   **Ask specific questions.** Give it the actual command, the actual error message and the biological context. The more specific the question, the more useful the answer
+-   **Ask specific questions, with the details of your data.** The LLM only knows what you write. Give it the actual command, the actual error message and the biological context. Also add the details that you noticed when you looked at your files, for example: "the forward and reverse reads are in separate files", "one sample has far fewer reads than the others" or "column 4 has empty fields for missing values". My [AWK tutorial](https://ndombrowski.github.io/AWK_tutorial/source/check_llm_code.html) shows what that last sentence is worth: without it, an LLM wrote code that ran without any error message and gave different significance values. You can only add such details if you know your data, which is one more reason to look at it first
+-   **Ask one thing at a time.** Long answers are hard to check. "Only explain what `-q` does" gives an answer you can actually test
 -   **Ask for the simplest version.** LLMs tend to write more code than you need: error handling for every possible case, a variable for every path. The code is not always wrong, but it is harder to understand what it does. Ask for the simplest version first, and add complexity only when you understand why you need it
+-   **Ask what you should check.** "Which part of your answer should I check myself, and how?" is a good follow-up question
+
+**How to treat the answer**
+
 -   **Treat generated code as a first draft.** Run it on one sample, look at the output, and check that it makes biological sense before you run it on all samples
 -   **Don't let it rewrite code that fails.** This usually replaces code you don't understand with more code you don't understand. Ask it to explain the error or a specific line instead (more on this [below](#when-your-code-does-not-work))
--   **Check suggested options against the help page of the version you use.** An LLM has learned from documentation of many versions of a tool, often older ones. Remember from day 2: Crunchomics has fastp 1.0.1, and we installed 1.4.0. Options can change between versions. `fastp --help` on your own installation is always more reliable than an LLM's suggestion
+-   **Check suggested options against the help page of the version you use.** An LLM has learned from documentation of many versions of a tool, often older ones, and it rarely says which version its answer is about. Remember from day 2: Crunchomics has fastp 1.0.1, and we installed 1.4.0. Options can change between versions. So tell the LLM which version you use (`fastp --version`), and still compare its answer with `fastp --help` on your own installation, which is always more reliable than an LLM's suggestion
 -   **Look at your data before you accept the settings.** An LLM has not seen your data, but it still picks settings for you: sometimes the defaults, sometimes other values, and the choice can change with the wording of your question (see the tip after the worked example below). Only your own data, for example the fastp report, tells you which settings you need
+
+**What stays yours**
+
 -   **Write down what each result means, in your own words.** Your notebook is not only a record of what you did. It is also a place to slow down and think. After each analysis step, write at least one sentence about what the result means for your data, for example: "fastp removed 3% of the reads" and also think about whether that number is something that you expected. Make sure to write this yourself, not with an LLM
 
-And the most important rule: **if you can't explain a step, don't use it yet.** It is completely fine to ask for help with a step you don't understand, from a person or from an LLM. Struggling with code is a normal part of learning.
+And the most important rule: **if you can't explain a step, don't use it yet.** It is completely fine to ask for help with a step you don't understand, from a person or from an LLM.
 
-:::: {.callout-question .callout-warning collapse="false" title="Exercise"}
-On day 2, we ran fastp without any filtering options. Let's use an LLM to find out whether it filtered all reads anyway:
+### Exercise A: The help page of your version {#exercise-a}
+
+:::: {.callout-question .callout-warning collapse="false" title="Tasks"}
+**Takeaway:** check what an LLM says about a tool against the help page of your own version. An LLM answers only what you ask, while the help page also lists what you didn't ask about.
+
+On day 2, we ran fastp without any filtering options. Let's use an LLM to find out whether it removed any reads anyway:
 
 1.  Ask in UvA AI Chat (or another chat tool that you are allowed to use): "What does fastp do by default to filter reads? Which options control this, and what are their default values?" Write down its answer
 2.  On Crunchomics, activate the `fastp_1.4.0` environment and look at the help page. Find the options the LLM mentioned. Do the descriptions and default values match?
@@ -126,25 +147,23 @@ Filtering is not the only thing that is on by default. The same help page says t
 
 **What two LLMs answered (question 1, October 2026)**
 
-I asked this question to UvA AI Chat (with its default model) and to ChatGPT, and compared both answers with the help page of fastp 1.4.0. I used ChatGPT on purpose, without any memory of earlier chats, because it knows nothing about me. UvA AI Chat does remember my earlier conversations (see point 5 below). As a student, use UvA AI Chat (see the UvA rules above).
+I asked this question to UvA AI Chat (with its default model) and to ChatGPT, and compared both answers with the help page of fastp 1.4.0. I used ChatGPT without any memory of earlier chats on purpose, so that it knew nothing about me except what I wrote in the question. UvA AI Chat does remember my earlier conversations (see point 5 below). As a student, use UvA AI Chat (see the UvA rules above).
 
-1.  Both got every default value right, but they also didn't give me the full output of the help function. Checking this took me a few minutes, and that is the point: often the LLM is right and often it might only give you a partial answer based on what you asked. A quick look at the help page is how you know
-2.  Quality trimming was hidden in one answer, in a side note near the end, and missing from the other. Both answered the question I asked, which was about filtering. But for most of us, another relevant question is "were my reads trimmed?". With Illumina data, the quality often drops towards the end of the read, so you may want to cut those ends off. To ask about that, though, you first need to know it. As I mentioned in point 1, an LLM answers only what you ask. It may tell you only part of what matters for your data, and nothing in the answer tells you that something is missing. The help page doesn't depend on your question: it lists every option, including the ones that are off and the ones you didn't know to ask about.
+1.  Both got every default value right. Checking this took me a few minutes, and that is the point: an LLM is often right, but a quick look at the help page is how you *know*
+2.  Both answered only the question I asked, which was about filtering. Quality trimming was hidden in a side note near the end of one answer, and missing from the other. But with Illumina data, the quality often drops towards the end of the read, so "were my reads trimmed?" matters just as much, and you can only ask about it if you already know that trimming exists. Nothing in an answer tells you that something is missing. The help page doesn't depend on your question: it lists every option, including the ones that are off and the ones you didn't know to ask about
 3.  Both wrote that fastp removes reads shorter than 15 bases "after trimming". That may well be true, but the help page doesn't say it. One answer also stayed vague ("fastp *can* discard a pair ... depending on ...") about what happens to the other read of a pair when one read fails, while the help page says clearly that it is discarded by default
 4.  Neither answer said which version of fastp it described
-5.  One answer ended with advice tailored to one of my own research projects, which I had not mentioned in the question. It assumed a different kind of data than the data I was asking about. The reason for that is that depending on your settings an LLM can remember earlier conversations. This can be useful for some things but you have to decide if this is what you want and whether this fits into the privacy rules of your organisation.
+5.  One answer ended with advice tailored to one of my own research projects, which I had not mentioned in the question. It assumed a different kind of data than the data I was asking about. The reason for that is that depending on your settings an LLM can remember earlier conversations. This can be useful for some things but you have to decide if this is what you want and whether this fits into the privacy rules of your organization.
 
 **Key points**
 
--   Often the LLM is right but it might also blur things in its response. A quick look at the help page is how you *know*
--   An LLM answers only what you ask, and it won't tell you what you didn't ask. The help page lists every option, also the ones that are off
 -   "Default settings" only means something if you know what is on and what is off
 -   If the LLM and the help page of your own installation differ, the help page wins
 :::
 ::::
 
 ::: {.callout-tip title="Tip: Compare the help pages of two versions (optional)" collapse="true"}
-Crunchomics has fastp 1.0.1, and on day 2 we installed fastp 1.4.0. Are the filtering options from the exercise above the same in both versions?
+Crunchomics has fastp 1.0.1, and on day 2 we installed fastp 1.4.0. Are the filtering options from Exercise A the same in both versions?
 
 Scrolling through two long help pages is tiring. Instead, we can save both in a file and let the computer compare them. `diff` compares two files line by line and prints only the lines that differ:
 
@@ -177,10 +196,12 @@ On Crunchomics, this prints:
 Lines that start with `<` come from the first file (1.0.1), lines with `>` from the second file (1.4.0). The numbers above them say where in each file the lines are.
 
 So for the filtering options, nothing changed between 1.0.1 and 1.4.0. That is a good outcome too: the point of the check is to *know*, not to find a difference. Three other lines did change. The most interesting one is `--dimer_max_len`, a new option for adapter trimming in 1.4.0. Reads of 2 bases or less would be removed by the length filter anyway, but the help page doesn't say whether the new option changes anything else. Interestingly, the fastp README on GitHub for version 1.4.0 doesn't list this option at all (checked in October 2026). So even the official documentation online can lag behind the program. If the LLM, the online documentation and your help page differ, the help page of your own installation wins.
+
+And if the help page itself doesn't explain something? Most tools on GitHub have an **issues** page, where users ask questions and report problems, and the developers answer. For fastp, it is [here](https://github.com/OpenGene/fastp/issues). Search it for the option or the error message, and remove the `is:open` filter so that you also see the closed issues, because a question that was answered is usually closed. The developers and other users of a tool often know more than an LLM.
 :::
 
 ::: {.callout-tip title="Tip: An LLM that looks something up has not always read the page (optional)" collapse="true"}
-Some LLM tools can search the web or open a link you give them. That sounds like they read the page, but often they don't read all of it. Some tools pass the page through a second, smaller model that summarises it, and the main model only sees that summary. Claude Code works like this, for example (checked in October 2026; other tools may work differently). An answer can also be based only on the short snippets that a search engine shows for each result.
+Some LLM tools can search the web or open a link you give them. That sounds like they read the page, but often they don't read all of it. Some tools pass the page through a second, smaller model that summarizes it, and the main model only sees that summary. Claude Code works like this, for example (checked in October 2026; other tools may work differently). An answer can also be based only on the short snippets that a search engine shows for each result.
 
 There is a good reason for this: a long web page is a lot of text to process, and a summary makes the answer faster and cheaper. So I don't expect this to disappear, even if the details change from tool to tool. And for many questions, a summary is all you need, for example "What is fastp used for?" or "Which tools are often used to trim reads?".
 
@@ -210,7 +231,11 @@ What is the difference between the -o and the -h option of fastp?
 
 Keep in mind that the answer you get can still be wrong. An explanation is easier to check than a full script, though: you can test each claim with a small command or by looking at the help function yourself.
 
-:::: {.callout-question .callout-warning collapse="false" title="Exercise"}
+### Exercise B: Checking an explanation {#exercise-b}
+
+:::: {.callout-question .callout-warning collapse="false" title="Tasks"}
+**Takeaway:** you can check an explanation of code that you could not have written yourself. Compare the input with the output, and check the detail that matters to you, not the first one you can check.
+
 In the optional box at the end of the fastp section on day 2, we used this awk command:
 
 ```{bash}
@@ -235,7 +260,7 @@ wc -l results/seqkit/stats_raw.txt
 awk -F'\t' 'FNR > 1 {print $1, $4, $7}' results/seqkit/stats_raw.txt | wc -l
 ```
 
-You don't need to know awk to do this. You only need to know what the output *should* look like. This is also a good example for how knowing basic bash commands allows you to perform the suggested checks yourself, no LLM needed.
+You don't need to know awk to do this. You only need to know what the output *should* look like. This is also a good example of how knowing basic bash commands allows you to perform the suggested checks yourself, no LLM needed.
 
 Another claim worth checking is what columns 1, 4 and 7 contain. When I asked ChatGPT (October 2026), its first answer showed an example row where column 7 was `Q30`. Further down, it did say that its examples were only illustrative. But if you skim a long answer, it is easy to miss that sentence and remember the example as a fact.
 
@@ -261,7 +286,7 @@ So check the detail that matters to you, not the first one you can check. And wh
 ::::
 
 ::: {.callout-tip title="Tip: When the answer is longer than you want to read (optional)" collapse="true"}
-LLM answers are often long. When I asked ChatGPT (October 2026) to explain the one-line awk command from the exercise above line by line, I got seven sections, two tables, example files and a summary at the end. I used ChatGPT without any memory of earlier chats on purpose, so it knew nothing about me except what I wrote in the question. Most of it was correct (the answer above shows one detail that was not). But the part I actually needed fits in one sentence, and it was near the top:
+LLM answers are often long. When I asked ChatGPT (October 2026) to explain the one-line awk command from Exercise B line by line, I got seven sections, two tables, example files and a summary at the end. Most of it was correct (the answer above shows one detail that was not). But the part I actually needed fits in one sentence, and it was near the top:
 
 ```         
 Read two files, skip the first line of each file, and print columns 1, 4, and 7 from every remaining line.
@@ -290,20 +315,14 @@ Shorter please, max 5 lines.
 ```         
 Only explain what FNR > 1 does.
 ```
-
-```         
-Which part of your answer should I check myself, and how?
-```
-
-Asking about one part at a time also makes each answer easier to check.
 :::
 
 ## Checking code with the commands from day 1
 
 This is the main point of this page. Not all code needs the same level of understanding:
 
--   **The analysis itself: understand every option.** The options of a tool like fastp decide what happens to your data: which reads are removed, and how much of each read is trimmed. These are scientific choices. The options you don't type matter just as much: fastp, and other tools, also apply defaults, for example quality and length filtering, and leaves other steps off unless you switch them on (see the exercise on default filtering above). You need to know what each option does and why you use it, whether you or an LLM wrote the command. Look them up with `fastp --help` or in the manual, and ask an LLM to explain an option if the manual is unclear
--   **The code around it: know what it should do, then check.** Some code only organises the work: an `if`/`else` block that skips finished samples, or a `sed` or `awk` command that picks lines from a file. You may not understand every detail of how it works. But you must know what it is supposed to do to your files, and check that it really does the correct thing
+-   **The analysis itself: understand every option.** The options of a tool like fastp decide what happens to your data: which reads are removed, and how much of each read is trimmed. These are scientific choices. The options you don't type matter just as much: fastp, and other tools, also apply defaults, for example quality and length filtering, and leave other steps off unless you switch them on (see [Exercise A](#exercise-a)). You need to know what each option does and why you use it, whether you or an LLM wrote the command. Look them up with `fastp --help` or in the manual, and ask an LLM to explain an option if the manual is unclear
+-   **The code around it: know what it should do, then check.** Some code only organizes the work: an `if`/`else` block that skips finished samples, or a `sed` or `awk` command that picks lines from a file. You may not understand every detail of how it works. But you must know what it is supposed to do to your files, and check that it really does the correct thing
 
 For these checks, the commands from day 1 are enough:
 
@@ -316,12 +335,17 @@ For these checks, the commands from day 1 are enough:
 | How many reads are in a file? | `zcat file.fastq.gz \| wc -l` (divided by 4) |
 | Does the output look right? | `head`, `less -S` |
 | Did every sample show up in the log? | `grep -c "Start fastp" logs/fastp_*.out` |
+| Which version of a tool does my job use? | `which fastp` and `fastp --version` in the job script (the answer ends up in the log) |
 | What will the loop do, before it does it? | put `echo` in front of the command (a dry run) |
 
 Before you run anything, think about what you expect: how many samples, how many files, roughly how many reads. Then compare. If the numbers don't match, you have found a problem, even if you can't yet say where it is.
 
-:::: {.callout-question .callout-warning collapse="false" title="Exercise"}
-Imagine you ask an LLM how to count the reads in a fastq file, and it suggests:
+### Exercise C: Counting reads a second way {#exercise-c}
+
+:::: {.callout-question .callout-warning collapse="false" title="Tasks"}
+**Takeaway:** check a count with a second, simple count that you understand.
+
+I asked an LLM how to count the reads in a fastq.gz file (November 2026). One of its five suggestions was:
 
 ```{bash}
 zcat data/seq_project/barcode001_User1_ITS_1_L001/Sample-DUMMY1_R1.fastq.gz | grep -c "^@"
@@ -357,6 +381,8 @@ This prints:
 The reason: the fourth line of each read holds the quality scores, and `@` is one of the characters used for a quality score. In 36 reads, the quality line happens to start with `@`, so `grep` counts these lines as well.
 
 The command looked sensible, and the number looked plausible. Only the comparison with a second, simple count showed the problem.
+
+To be fair to the LLM: its answer did warn that this command can count too many reads, for exactly this reason. But the warning was one line in a long answer with five different ways to count, and the same line called the command fine "as a quick sanity check". A check that is off by 36 reads is not much of a check, and without the second count you don't know how far off it is. So read the whole answer, and when an LLM offers several ways to do something, try two of them and compare the results.
 :::
 ::::
 
@@ -419,7 +445,11 @@ echo "Done: ${SAMPLE}"
 
 It looks professional: tidy comments, a check on the input files, separate log files per sample. It uses a **job array**, which we only saw in an optional box on day 2: SLURM starts the same script many times (here 100 times), and each copy gets its own number in the variable `SLURM_ARRAY_TASK_ID`. The script uses the long names of the fastp options (`--in1` instead of `-i`, `--out1` instead of `-o`); both forms do the same thing.
 
-:::: {.callout-question .callout-warning collapse="false" title="Exercise"}
+### Exercise D: Reading a job script from an LLM {#exercise-d}
+
+:::: {.callout-question .callout-warning collapse="false" title="Tasks"}
+**Takeaway:** a script can look professional and still have problems. You find them by reading it line by line and by running it on one sample.
+
 Read the script carefully, as if you were going to run it on your own data. Write down everything you would check or change. Some questions to guide you:
 
 1.  Which fastp options will fastp actually receive? Look closely at the lines with a comment at the end
@@ -433,7 +463,7 @@ I sort the problems from most to least serious.
 
 **1. It runs, but does the wrong thing**
 
--   **The comments at the end of the lines break the command.** The `\` only joins two lines when it is the very last character on the line (we saw this on day 2). Here, spaces and a comment follow it. The `\` then only protects the space after it, and the command ends at the end of that line. fastp receives the input and output files, `--average_qual 20`, and one extra argument that is just a space. Bash then tries to run the lines that follow as commands of their own, and each attempt fails with `command not found`. The `--thread` line has no comment, so its `\` works again, and `--thread`, `--json` and `--html` end up together in one failing command. So fastp never gets the trimming options, `--thread`, `--json` or `--html`. I missed this myself when I first read the script, which shows that reading is not enough: you also have to run it on one sample and look at the output. See the next exercise for a small test.
+-   **The comments at the end of the lines break the command.** The `\` only joins two lines when it is the very last character on the line (we saw this on day 2). Here, spaces and a comment follow it. The `\` then only protects the space after it, and the command ends at the end of that line. fastp receives the input and output files, `--average_qual 20`, and one extra argument that is just a space. Bash then tries to run the lines that follow as commands of their own, and each attempt fails with `command not found`. The `--thread` line has no comment, so its `\` works again, and `--thread`, `--json` and `--html` end up together in one failing command. So fastp never gets the trimming options, `--thread`, `--json` or `--html`. I missed this myself when I first read the script, which shows that reading is not enough: you also have to run it on one sample and look at the output. See the small test below this box.
 -   **The job reports success anyway.** The last line, `echo "Done"`, always works. A job counts as successful when its last command works, so SLURM reports every task as finished without problems. The errors are only visible in the `.err` files. (With `set -euo pipefail` at the top of the script, it would have stopped at the first `command not found`, and SLURM would have reported the task as failed. fastp would still have run once with the incomplete options before that. See the tip on `set -euo pipefail` further down.)
 -   **The `logs` folder is made too late.** On most systems SLURM opens the log files before the script starts, so the `mkdir` for `logs` inside the script comes too late for such systems. On Crunchomics, SLURM  makes a missing `logs` folder itself, but inside the folder where you typed `sbatch`, which is not always where you expect your logs (we saw this on day 2). Make the folder before you run `sbatch`, as we did on day 2, so that you know where your logs end up.
 
@@ -455,7 +485,7 @@ The LLM used a job array, while we used a for-loop inside one job script. Both a
 :::
 ::::
 
-You can test the first problem without fastp and without an HPC. Put `echo` in front of the command, as in a dry run, and add comments at the end of the lines like the LLM did. Save these lines in a script called `comment_test.sh`:
+You can test the answer for the first task without fastp and without an HPC. Put `echo` in front of the command, as in a dry run, and add comments at the end of the lines like the LLM did. Save these lines in a script called `comment_test.sh`:
 
 ```{bash}
 echo fastp \
@@ -476,13 +506,69 @@ Done
 
 The first line shows the full command that fastp would receive: only the R1 file. The R2 file and `--thread` never reach it, and bash simply continues with the next lines. In the worked example, this is what makes the mistake dangerous: fastp still gets the input and output files and `--average_qual 20`, so it runs, writes trimmed files, and SLURM reports success. The output looks normal, but it was made without the trimming options you asked for.
 
+### Exercise E: Making the script your own {#exercise-e}
+
+Now that you have read and tested the script, the last step is to make it your own.
+
+:::: {.callout-question .callout-warning collapse="false" title="Tasks"}
+**Takeaway:** the best fix for code from an LLM is often to make it shorter. Keep the lines that you can explain and that fit your own files, and decide the settings yourself.
+
+Take the LLM script from this worked example, and change it into a script that works for the data of this workshop, in the style of day 2. Keep the job array if you like, or use a for-loop.
+
+Then answer: which lines did you remove, and why? Which lines did you add?
+
+::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
+There are several good answers. This one keeps the array, and takes the sample name from `samples.txt`. Make the `logs` folder before you submit it.
+
+```{bash}
+#!/bin/bash
+#SBATCH --job-name=fastp_array
+#SBATCH --output=logs/fastp_array_%A_%a.out
+#SBATCH --error=logs/fastp_array_%A_%a.err
+#SBATCH --array=1-4
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=5G
+#SBATCH --time=01:00:00
+
+# Make conda available in the job, and activate the environment with fastp
+source ~/.bashrc
+conda activate fastp_1.4.0
+
+# Take the line with the number of this task from samples.txt
+sample=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)
+echo "Start fastp for: $sample"
+
+fastp \
+    -i data/seq_project/*/${sample}_R1.fastq.gz \
+    -I data/seq_project/*/${sample}_R2.fastq.gz \
+    -o results/fastp_array/${sample}_R1.trimmed.fastq.gz \
+    -O results/fastp_array/${sample}_R2.trimmed.fastq.gz \
+    -h results/fastp_array/${sample}.html \
+    -j results/fastp_array/${sample}.json \
+    --average_qual 20 \
+    --thread ${SLURM_CPUS_PER_TASK}
+```
+
+-   `--array=1-4`: one task per line in `samples.txt`. Check the number with `wc -l samples.txt`: a task with a higher number than the file has lines gets an empty sample name
+-   `sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt`: prints only line number `SLURM_ARRAY_TASK_ID` of the file. Task 1 gets the first sample, task 2 the second, and so on
+-   `--thread ${SLURM_CPUS_PER_TASK}`: SLURM stores the number of CPUs you requested with `--cpus-per-task` in this variable. fastp now always uses as many CPUs as the job has, also if you change the number later
+-   Removed: `DATA_DIR`, `OUT_DIR`, the check on the input files (check the inputs before you submit instead), the comments at the end of the lines and `echo "Done"`
+-   Left out on purpose: the quality trimming. The prompt asked for it, but not for a specific method. fastp has three ways to trim reads by quality (`--cut_front`, `--cut_tail` and `--cut_right`, see the answer above and `fastp --help`). Read about them first, decide which one fits your data, and only then add it, with a note in your notebook on why you chose it
+-   Added: `conda activate`, `samples.txt`, and our own names for the reports
+-   Make the output folder before you submit: `mkdir -p logs results/fastp_array`
+
+Before you run it on all samples: set `--array=1` to run only the first sample, and check the output and the fastp report.
+:::
+::::
+
 ::: {.callout-tip title="Tip: Same question, different script (optional)" collapse="true"}
 An LLM does not give the same answer twice. The same question can give a different script, and a small change in the wording can change what the script does to your data. To see how much, I asked ChatGPT (without any memory of earlier chats, November 2026) two more times:
 
 -   Run 1: the same question as in the worked example
 -   Run 2: a vaguer question: "I work with samples S1-S100. I want to run fastp for quality cleaning. Can you write a script to process all these samples at once on a HPC with slurm?"
 
-This is what the three scripts asked fastp to do. The default values come from the help page of fastp 1.4.0 (see the exercise on default filtering above):
+This is what the three scripts asked fastp to do. The default values come from the help page of fastp 1.4.0 (see [Exercise A](#exercise-a)):
 
 |                           | Quality trimming                                                    | `-q` (default 15)                    | `-e` (default 0) | `-l` (default 15) |
 |---------------------------|---------------------------------------------------------------------|--------------------------------------|------------------|-------------------|
@@ -494,7 +580,7 @@ A few things stand out:
 
 -   **Same question, two different scripts.** The worked example trims from both ends. The script of run 1 doesn't trim at all, although the question asked for it. The answer even says that `-q` "alone does not perform quality trimming", and offers trimming only as an extra
 -   **Two versions in one answer, and they filter differently.** With `-q 20`, a base only counts as good from Q20 on, and a read is still removed if more than 40% of its bases are not good (`-u`). So the first version removes more reads. The second version drops `-q 20` again, without saying so
--   **"Cleaning" was left to the LLM.** In run 2, I didn't say what cleaning means, so the LLM decided. It did no quality trimming, but it changed two defaults (`-q` and `-l`) and added `--detect_adapter_for_pe`, without any reason from my data (see the exercise on default filtering for what `-q` and `-l` do). But I could only have asked for trimming if I knew that it exists. This is the same problem as in the exercise on default filtering: you can't ask about something you don't know about, and the answer won't tell you what is missing
+-   **"Cleaning" was left to the LLM.** In run 2, I didn't say what cleaning means, so the LLM decided. It did no quality trimming, but it changed two defaults (`-q` and `-l`) and added `--detect_adapter_for_pe`, without any reason from my data (see [Exercise A](#exercise-a) for what `-q` and `-l` do). But I could only have asked for trimming if I knew that it exists. This is the same problem as in [Exercise A](#exercise-a): you can't ask about something you don't know about, and the answer won't tell you what is missing
 
 So a question that once gave a good script can give a worse one next time. Check every script you get, every time: look up the options in the help page, and run it on one sample first. And write down in your notebook which options you used and why. "I ran fastp" can mean three quite different things.
 :::
@@ -503,7 +589,7 @@ So a question that once gave a good script can give a worse one next time. Check
 
 LLMs have learned from a lot of code written for large, automated software systems. There, a script should keep running no matter what goes wrong. In a scientific analysis, you usually want the opposite: if something goes wrong, you want to know.
 
-A common example is a check that skips a sample when its input file is missing. Here, I made a typo in `samples.txt` (`Sample-DUMY3` instead of `Sample-DUMMY3`) and ran a loop in the style that LLMs often write. To keep it short, the loop only prints which sample it would work on:
+So when you ask an LLM for a loop or a job script, it often adds lines that you didn't ask for. A common example is a check that skips a sample when its input file is missing. I made a typo in `samples.txt` (`Sample-DUMY3` instead of `Sample-DUMMY3`) and ran a loop in the style that LLMs often write. To keep it short, the loop only prints which sample it would work on:
 
 ```{bash}
 for sample in $(cat samples.txt); do
@@ -553,8 +639,37 @@ The simple loop has no check at all, and that is exactly why the problem is visi
 
 So knowing your own data and checking it with basic commands often works better than adding checks to the code. Before you submit a job, check the inputs with `cat samples.txt`, `wc -l samples.txt` and an `ls` loop like the one above. After the job, count the outputs.
 
-::: {.callout-tip title="Tip: Skipping samples that are already done (optional)" collapse="true"}
-Sometimes a check in the loop does make sense. Say a job stopped halfway, and you don't want to run fastp again for the samples that are already done. Then write the check so that you can read it, and so that every skip shows up in the log:
+The check with `continue` is one of several lines that LLMs often add. The table lists the ones I see most. All of them run without an error message, also when they don't fit your case, and that makes them hard to notice. In the table, `||` means: run the next command only if the command before it failed.
+
+| You see | What it does | What can go wrong |
+|------------------------|------------------------|------------------------|
+| `set -euo pipefail`, often at the top | Stops the script at many errors, but not at all of them | It also stops for things that are not errors, for example a `grep` that finds nothing. On Crunchomics, it can even stop a job before your first command (see the optional box below the table) |
+| `if [ -f file ]` or `if [ -s file ]`, then skip | Skips a sample if its output file exists (`-f`), or exists and is not empty (`-s`) | A file from a run that stopped halfway also exists and is not empty. So does a `.gz` file with no reads in it. The sample then counts as done, but its result is incomplete |
+| `continue` or `\|\| continue` | Skips the rest of the loop for this sample, and goes on with the next one | If the script prints no message, the sample is simply missing from your results |
+| `exit 1` or `\|\| exit 1` | Stops the whole script, and reports that it failed | Often what you want: the log ends at the problem. The samples after it run only after you fix it |
+| `2>/dev/null` | Throws away the error messages of a command | You don't see why a step failed |
+| `rm`, `rm -f` or `find ... -delete` | Deletes files while the script runs | You can no longer look at what went wrong. If a name or wildcard matches more than intended, it deletes more than you want |
+
+For each such line, ask yourself two questions: what happens to my samples when this line is triggered? And do I need it for my analysis? If you can't answer, ask the LLM:
+
+```
+For every line in this script that checks a file, skips a sample or stops the script, explain what happens to my run when that line is triggered. Then tell me if I need it when I run this once, on 4 samples, and look at the output myself.
+```
+
+Or ask for less: "Give me the simplest version: a plain for loop, without extra checks."
+
+::: {.callout-tip title="Tip: The line set -euo pipefail (optional)" collapse="true"}
+`set -euo pipefail` is a line that LLMs often put at the top of a script. It makes a script stop at the first command that fails. That sounds like exactly the loud failure I recommend on this page, and in the worked example it would have helped.
+
+But it also stops a script for things that are not errors. For example, `grep` counts as failed when it finds no match, even if "no match" is a perfectly fine answer. While you develop a script, this makes it harder to see what is going on. On Crunchomics there is one more catch: a job script needs the line `source ~/.bashrc` before `conda activate` (day 2), and if `set -euo pipefail` stands above that line, the job stops at once, inside your `.bashrc`, before any of your own commands ran.
+
+So leave it out while you develop, and only consider adding it once the script works and you know which of your commands can "fail" without a real problem. If you only want the script to stop when one specific command fails, `|| exit 1` after that command does exactly that, and nothing more (the marker file template that is linked in the box on skipping samples below uses it).
+
+The IBED bioinformatics pages explain [`set -euo pipefail`](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html) in more detail, with a note on code written by LLMs.
+:::
+
+:::: {.callout-tip title="Tip: Skipping samples that are already done (optional)" collapse="true"}
+Sometimes a check in the loop does make sense. Say a job stopped halfway, and you don't want to run fastp again for the samples that are already done. I asked Claude Code (an LLM tool that works inside VS Code) to write such a check, and it gave me this loop. It is a good example of a readable check: every skip shows up in the log.
 
 ```{bash}
 for sample in $(cat samples.txt); do
@@ -566,77 +681,129 @@ for sample in $(cat samples.txt); do
 done
 ```
 
--   `if [ ... ]; then ... else ... fi`: if the test between the square brackets is true, bash runs the commands after `then`. Otherwise, it runs the commands after `else`. `fi` (if spelled backwards) closes the block
--   `-s`: true if the file exists *and* is not empty. A job that crashed can leave an empty file behind, which `-f` (true if the file exists) would accept
--   Neither `-s` nor `-f` checks that a file is complete. A job that ran out of time can leave a half-written file. When in doubt, delete the outputs of the sample that was running when the job stopped, and run it again
+-   `if [ ... ]; then ... else ... fi`: if the test between the square brackets is true, bash runs the commands after `then`. Otherwise, it runs the commands after `else`. `fi` (if spelled backwards) closes the block. You may also see double brackets, `[[ ... ]]`, for example in code from an LLM. For the checks on this page, both forms give the same answer. Double brackets are more forgiving in some cases, for example with spaces in file names
+-   `-s`: true if the file exists *and* is not empty (bigger than 0 bytes). A job that crashed can leave an empty file behind, which `-f` (true if the file exists) would accept
 
 Replace the `echo` after `else` with the fastp command once the dry run looks right.
 
-The IBED bioinformatics pages explain this in more detail, each with a note on code written by LLMs:
+**Try it: test your check with broken files**
 
--   [if/else, `continue` and `break`](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-input-validation.html): checking input files
--   [`set -euo pipefail`](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html): a line that LLMs often put at the top of a script. It makes a script stop at the first command that fails. That sounds like exactly the loud failure I recommend on this page, and in the worked example it would have helped. But it also stops a script for things that are not errors. For example, `grep` counts as failed when it finds no match, even if "no match" is a perfectly fine answer. While you develop a script, this makes it harder to see what is going on. So leave it out while you develop, and only consider adding it once the script works and you know which of your commands can "fail" without a real problem
-:::
-
-:::: {.callout-question .callout-warning collapse="false" title="Exercise"}
-Take the LLM script from the worked example, and change it into a script that works for the data of this workshop, in the style of day 2. Keep the job array if you like, or use a for-loop.
-
-Then answer: which lines did you remove, and why? Which lines did you add?
-
-::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
-There are several good answers. This one keeps the array, and takes the sample name from `samples.txt`. Make the `logs` folder before you submit it.
+A check is code too, and it can be wrong. Before you trust it, test it on small dummy files that are broken in the ways you worry about. In `data_analysis`, make four test files:
 
 ```{bash}
-#!/bin/bash
-#SBATCH --job-name=fastp_array
-#SBATCH --output=logs/fastp_array_%A_%a.out
-#SBATCH --error=logs/fastp_array_%A_%a.err
-#SBATCH --array=1-4
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=2
-#SBATCH --mem=5G
-#SBATCH --time=01:00:00
+mkdir -p results/skip_test
 
-# Make conda available in the job, and activate the environment with fastp
-source ~/.bashrc
-conda activate fastp_1.4.0
+# A complete file with two reads
+printf '@r1\nACGT\n+\nIIII\n@r2\nACGT\n+\nIIII\n' | gzip > results/skip_test/complete.fastq.gz
 
-# Take the line with the number of this task from samples.txt
-sample=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)
-echo "Start fastp for: $sample"
+# A file of 0 bytes, like a job that opened its output file and then crashed
+touch results/skip_test/zero_bytes.fastq.gz
 
-fastp \
-    -i data/seq_project/*/${sample}_R1.fastq.gz \
-    -I data/seq_project/*/${sample}_R2.fastq.gz \
-    -o results/fastp_array/${sample}_R1.trimmed.fastq.gz \
-    -O results/fastp_array/${sample}_R2.trimmed.fastq.gz \
-    -h results/fastp_array/${sample}.html \
-    -j results/fastp_array/${sample}.json \
-    --average_qual 20 \
-    --thread ${SLURM_CPUS_PER_TASK}
+# A gzip file with no reads in it
+printf '' | gzip > results/skip_test/no_reads.fastq.gz
+
+# The first 20 bytes of the complete file, like a file that was cut off while it was written
+head -c 20 results/skip_test/complete.fastq.gz > results/skip_test/truncated.fastq.gz
+
+ls -l results/skip_test
 ```
 
--   `--array=1-4`: one task per line in `samples.txt`. Check the number with `wc -l samples.txt`
--   `sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt`: prints only line number `SLURM_ARRAY_TASK_ID` of the file. Task 1 gets the first sample, task 2 the second, and so on
--   `--thread ${SLURM_CPUS_PER_TASK}`: SLURM stores the number of CPUs you requested with `--cpus-per-task` in this variable. fastp now always uses as many CPUs as the job has, also if you change the number later
--   Removed: `DATA_DIR`, `OUT_DIR`, the check on the input files (check the inputs before you submit instead), the comments at the end of the lines and `echo "Done"`
--   Left out on purpose: the quality trimming. The prompt asked for it, but not for a specific method. fastp has three ways to trim reads by quality (`--cut_front`, `--cut_tail` and `--cut_right`, see the answer to the worked example and `fastp --help`). Read about them first, decide which one fits your data, and only then add it, with a note in your notebook on why you chose it
--   Added: `conda activate`, `samples.txt`, and our own names for the reports
--   Make the output folder before you submit: `mkdir -p logs results/fastp_array`
+-   `printf` writes text, here two tiny reads in fastq format. `\n` starts a new line
+-   `printf '' | gzip` compresses nothing at all
+-   `head -c 20` keeps only the first 20 bytes (characters) of a file, instead of the first lines
 
-Before you run it on all samples: set `--array=1` to run only the first sample, and check the output and the fastp report.
+Now run the check on each test file. Before you press Enter, write down for each of the four files whether you expect "Skip" or "Run fastp".
+
+```{bash}
+for file in results/skip_test/*.fastq.gz; do
+    if [ -s $file ]; then
+        echo "Skip $file: output already exists"
+    else
+        echo "Run fastp for $file"
+    fi
+done
+```
+
+::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
+On my computer, `ls -l` prints:
+
+```
+total 3
+-rw-r--r-- 1 <user> 197609 39 Nov  9 14:57 complete.fastq.gz
+-rw-r--r-- 1 <user> 197609 20 Nov  9 14:57 no_reads.fastq.gz
+-rw-r--r-- 1 <user> 197609 20 Nov  9 14:57 truncated.fastq.gz
+-rw-r--r-- 1 <user> 197609  0 Nov  9 14:57 zero_bytes.fastq.gz
+```
+
+and the loop prints:
+
+```
+Skip results/skip_test/complete.fastq.gz: output already exists
+Skip results/skip_test/no_reads.fastq.gz: output already exists
+Skip results/skip_test/truncated.fastq.gz: output already exists
+Run fastp for results/skip_test/zero_bytes.fastq.gz
+```
+
+Only the file of 0 bytes would run again. The two other broken files are skipped, because they are not empty:
+
+-   `no_reads.fastq.gz` is 20 bytes, only the gzip header. This is not always a broken file: if fastp removes every read of a bad sample, its output looks exactly like this. Whether that is fine is a question about your data, and no check in the loop can answer it
+-   `truncated.fastq.gz` is also 20 bytes. A real cut-off file is much larger and still holds many reads, so `-s` has no chance to catch it
+
+You don't need to remember what `-s` does with each kind of file. The point is the method: make files that are broken in the ways you worry about, and look at what your check does with them. This works for any check, also for the checks an LLM writes for you.
+
+Note that the explanation of `-s` that came with this loop was correct. What was missing was how `-s` behaves with the files we actually use. I only found this later, while I reviewed a student's code and checked some of its steps. An LLM answer can be correct and still incomplete, and a quick test with broken files is how you find out. You don't need an LLM for this test, only a few dummy files.
+
+This is not only a problem of dummy files. For another course, I asked UvA AI Chat (November 2026) to make a job script safe to run a second time. It added a `-s` check and the line `set -euo pipefail`, and explained that this line stops a failed run from leaving an empty file behind. I tested it on Crunchomics with a sample whose input file was missing. The tool (chopper, which filters long reads) failed and the job stopped, but a 20-byte output file stayed behind. After I added the missing input file and submitted the job again, the script skipped that sample as "already complete", and the sample ended up with 0 reads. So an LLM's explanation of its own code can be wrong too. Look at the file sizes with `ls -l` after each run: a compressed fastq file of about 20 bytes has no reads in it.
 :::
+
+**Skipping is not the same as checking the output**
+
+The skip check runs inside the job, and only answers one question: should this sample run again? Whether the output is complete is a different question. You answer it after the job, by looking. Count the lines per file, as on day 1, and compare them with the reads in the fastp report. If you suspect that a file was cut off, `gzip -t` tests whether a `.gz` file is complete. It prints nothing if the file is fine, and `unexpected end of file` if it is not. You can try both on the test files, for example with `gzip -t results/skip_test/truncated.fastq.gz`. The IBED page [Skip finished samples safely](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html#checking-the-outputs) shows what they print for the same four files. If you find a cut-off file, delete the outputs of that sample and run it again.
+
+When you are done, clean up the test folder:
+
+```{bash}
+rm -r results/skip_test
+```
+
+**Another way: a marker file**
+
+Instead of testing the output itself, you can let the script make a small, empty marker file (for example `Sample-DUMMY1.done`) once a sample is done, and skip every sample that has one. Unlike `-s`, this also runs a cut-off sample again, because a job that stopped halfway never got to make the marker. A marker is only as good as the check before it: it must only be made if the tool worked. Writing `|| exit 1` after the tool command takes care of that, because it stops the script when the tool fails, before the marker is made. The same IBED page has a [template](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html#the-template) that you can copy, and shows what goes wrong without `|| exit 1`.
+
+**Skip checks in job arrays**
+
+In a job array, LLMs often skip a finished sample with `exit 0` ("stop here, all is fine"). That ends only one task of the array. Don't copy such a check into a for-loop: there, `exit 0` ends the whole script, and the samples after it never run. The IBED page explains the [difference between a loop and a job array](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html#in-a-loop-instead-of-a-job-array).
+
+The IBED bioinformatics pages explain checks like these in more detail, each with a note on code written by LLMs:
+
+-   [if/else, `continue` and `break`](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-input-validation.html): checking input files
+-   [Skip finished samples safely](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html): the long version of this box, with a template, the tests and a section "Checking GenAI-generated scripts"
+-   [`set -euo pipefail`](https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html): what this line does, and when it gets in the way (see also the optional box on this line above)
 ::::
 
 ## When your code does not work {#when-your-code-does-not-work}
 
 When your code crashes or gives strange results, it is tempting to paste everything into an LLM and ask it to fix it. I suggest a different order:
 
-1.  **Read the error message.** As on day 1: which command complains, and about which file? Often, the message already tells you what is wrong
-2.  **Narrow it down.** Bugs are almost always small and in one place. Run the steps one by one. Put `echo` in front of a command to see what bash actually runs, or `echo $sample` to see what is in a variable
-3.  **Then ask a specific question.** Give the LLM the one command that fails, the exact error message and a few lines of the input (replace anything sensitive, see above). Ask what the error means, not for a new script
+1.  **Read the error message.** As on day 1: which command complains, and about which file? Often, the message already tells you what is wrong. Start at the top: when you see several error lines, the first one is usually the cause and the others follow from it
+2.  **Narrow it down.** Bugs are almost always small and in one place. Run the steps one by one. Put `echo` in front of a command to see what bash actually runs, or `echo $sample` to see what is in a variable. If a program can't be found, run `which` with the name of the program, as on day 2, and look at which conda environment is active (its name is in brackets at the start of your prompt)
+3.  **Then ask a specific question.** Give the LLM the one command that fails, the exact error message, what you found in step 2 and a few lines of the input (replace anything sensitive, see above). Ask what the error means, not for a new script
 
 A rewritten script may run without errors, but you then have to check all of it again, and you have learned nothing about why the first version failed.
+
+Step 2 is not only for you, it also makes the LLM more useful. For another course, I tested this with a command that failed because the wrong conda environment was active, so the program could not be found. I asked UvA AI Chat and ChatGPT (November 2026) what the error meant. With only the command and the error message, they could not tell what was wrong in my case and listed possible causes, each with its own fixes. When I added the output of `which`, both found the cause. The few seconds of narrowing down gave them what they needed.
+
+Even then, the first fix in an answer is not always the right one. In the same test, both tools first suggested to install the program into the environment that was active. The real fix was one line, `conda activate` with the right environment, and their suggestion would have changed a setup that worked. So if an LLM gives you many things to try, don't try them all. Change one thing at a time, and ask for less:
+
+```
+Only explain the cause, in max 5 lines.
+```
+
+```
+Which one change should I make first?
+```
+
+Also keep in mind that the LLM doesn't know which HPC you work on. Most answers in this test suggested `module load`, a command that makes pre-installed software available on many HPCs. Crunchomics doesn't have modules, so this advice does not fit there, while it would fit on another HPC.
 
 ## New tools and websites made with LLMs
 
@@ -650,16 +817,20 @@ Before you use such a tool for your analysis, ask yourself:
 -   **Who made it, and is it maintained?** Is there a place to report errors? What happens to your work if the website disappears next year?
 -   **What does it check, and what does that prove?** "Every option exists in the help page" does not mean that the command does what you want. A command can use only real options and still point to the wrong files, or ask for far more CPUs, memory and time than it needs
 -   **Where can I check the steps in between?** A tool that goes from raw files to a finished figure in one click skips the places where you would normally look: how many reads were removed, which samples failed, which thresholds were used. If you can't see these, you can't check them, and you can't write them in your notebook
--   **Can I explain every line it gives me?** This includes lines that look like good practice, such as `set -euo pipefail` (see the optional box on skipping samples above), and the settings the tool picked for you, often without saying so. Check in the help page what they do to your data, as we did for fastp
+-   **Can I explain every line it gives me?** This includes lines that look like good practice, such as `set -euo pipefail` (see the optional box on this line above), and the settings the tool picked for you, often without saying so. Check in the help page what they do to your data, as we did for fastp
 -   **Where does my input go?** Code, error messages or papers that you paste may be sent to an LLM provider. The UvA rules above apply here too. This also goes for signing up: if a tool asks for an account or your email address before you can try it, think about who gets these details, and whether the tool is worth it
 -   **Does it help me understand, or does it replace understanding?** Be careful with promises like "you never need to read a help page again". For a beginner, the help page is where you learn what the options do, and where you find the options that are off
 
 Treat the output of such a tool like code from a chat: run it on one sample, and check the result with the commands from day 1.
 
-:::: {.callout-question .callout-warning collapse="false" title="Exercise"}
+### Exercise F: Code from two websites {#exercise-f}
+
+:::: {.callout-question .callout-warning collapse="false" title="Tasks"}
+**Takeaway:** a polished website says nothing about whether its code works. The basics from day 1 and day 2 are enough to find most of its problems.
+
 Below are two pieces of code from real websites made with the help of an LLM. Both websites look very polished. I typed the code over and left out the names of the websites so that we can focus on the content in this exercise.
 
-1.  A command builder website made this job script for FastQC (a tool that makes a quality report for each fastq file, see the optional FastQC box on day 2). In the website, `{sample}` was shown in a different colour, as a box to fill in. The website tells you to start it with `mkdir -p logs` and `sbatch run_fastqc.sh`. Predict what happens if you do exactly that, and check if you can find any problems in the script. Think of a check that you can test on your own computer, without FastQC
+1.  A command builder website made this job script for FastQC (a tool that makes a quality report for each fastq file, see the optional FastQC box on day 2). In the website, `{sample}` was shown in a different color, as a box to fill in. The website tells you to start it with `mkdir -p logs` and `sbatch run_fastqc.sh`. Predict what happens if you do exactly that, and check if you can find any problems in the script. Think of a check that you can test on your own computer, without FastQC
 
 ```{bash}
 #!/bin/bash
@@ -706,7 +877,7 @@ So FastQC looks for a file that is literally called `{sample}_R1.fq.gz`. And eve
 -   **The output folder is never made.** The script makes no `qc/` folder, and FastQC doesn't make it either. FastQC would stop with `[ERROR] Output dir qc/ does not exist`. Remember from day 2: make the output folder in the script, with `mkdir -p`.
 -   **No software is activated.** There is no `conda activate` and no `module load`, so which FastQC runs (if any) depends on your terminal at the moment you submit the job. See the worked example above.
 -   **The resources are guesses.** 32 GB of memory and 12 hours for two fastq files likely is too much. Asking for too much means a longer wait in the queue, and resources that others on Crunchomics can't use. Run one sample and check what it used (the optional `sacct` box on day 2). Whether FastQC can even use 8 CPUs depends on the version: check `fastqc --help` for how many threads one file can use.
--   **`set -euo pipefail`** stops the script at the first error. Here that helps, because the job fails instead of reporting "Done". But do you know why it is there? See the optional box on skipping samples above.
+-   **`set -euo pipefail`** stops the script at the first error. Here that helps, because the job fails instead of reporting "Done". But do you know why it is there? See the optional box on this line above.
 -   **The parts don't fit together.** In the log name, `%x` is replaced by the job name and `%j` by the job ID. So the script makes one log file per job, not one per sample. The log names and the single script say "one job for all samples", but the command handles one sample at most. Each line looks fine on its own. Reading the script as a whole is what shows the problem.
 
 I typed this script over from a screenshot of the website. The file you get with its download button might be different, for example with a loop or with real sample names. I didn't test that, because it needs an account, and I didn't want to give my details to a website that I don't know. But when a website shows you a script as ready to submit, and that script can't work, that is a good sign not to trust the rest of the website too readily.
@@ -717,15 +888,28 @@ I typed this script over from a screenshot of the website. The file you get with
 -   **The `trim/` folder is never made.** fastp doesn't make it either, and stops with `ERROR: Failed to open for pwrite: trim/S1_R1.fq.gz`.
 -   **`-w 8`** is the short form of `--thread 8` (we used `--thread 2` on day 2). Nothing in the snippet says where the 8 comes from. In a job script, it should match `--cpus-per-task`.
 -   **The input files must be in the folder where you run the loop.** Our files are in `data/seq_project/`, one folder per sample, so this loop finds none of them. For this website the files might be well inside the working directory but that is not a habit I recommend. Instead, I recommend that you use a clean folder organization to separate different parts of the analysis.
-
-**Key points**
-
--   A polished website says nothing about whether the code works
--   The basics from day 1 and day 2 are enough to find most of these problems: `echo`, `ls`, output folders and a test run with one sample
 :::
 ::::
 
 The same goes for tutorials, blog posts and courses, including this one. I revised this tutorial with help from an LLM, and the [readme of this course](https://github.com/ndombrowski/cli_workshop#use-of-ai-tools) describes how.
+
+## Writing down your use of an LLM in your notebook
+
+Being open about how you used an LLM is easiest if you write it down while you work, in the same notebook as your commands. Check first what your course or your research group allows. If you do use an LLM, add a short section to your `notes.md`, such as `## LLM use`. You don't need to write down every question. Write down:
+
+-   **Which tool and which model, and when.** Write down the model, not only the tool: the default model of a tool can change from one month to the next, and another model can give another answer to the same question
+-   **What you used it for**, for example to explain error messages, or to write a first version of a loop
+-   **How you checked the answers**, for example with the help page of the tool, or with a test on one sample
+
+An example:
+
+```` markdown
+## LLM use
+
+- UvA AI Chat (model: <model name>), <month and year>
+    - Used for: explaining error messages from my SLURM jobs, and a first version of the loop in `scripts/fastp.sh`
+    - Checked with: `fastp --help` of fastp 1.4.0, and a test run on one sample before I ran the loop on all samples
+````
 
 ## Further reading
 

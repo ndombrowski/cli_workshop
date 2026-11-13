@@ -247,7 +247,7 @@
 \makeatletter
 \makeatother
 \makeatletter
-\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[borderline west={3pt}{0pt}{shadecolor}, sharp corners, enhanced, breakable, interior hidden, frame hidden, boxrule=0pt]}{\end{tcolorbox}}\fi
+\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[borderline west={3pt}{0pt}{shadecolor}, interior hidden, breakable, sharp corners, boxrule=0pt, enhanced, frame hidden]}{\end{tcolorbox}}\fi
 \makeatother
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -357,6 +357,17 @@ All four need the skills from this workshop. An LLM can help with each
 of them, but it cannot take over the responsibility. That stays with
 you.
 
+In the tests I did for this page, a lot of what the LLMs answered was
+correct. That was also the problem: the wrong parts looked just as
+convincing as the right ones. What made it even more tricky was that the
+mistakes were hidden in details and some of them would have changed the
+results without any warning.
+
+I asked most of these questions only once, so the examples show what can
+happen, not what always happens. Try them yourself: your answers will
+likely be different. For most tests, I used UvA AI Chat with its default
+model (Sonnet 4.6), and ChatGPT (GPT-6).
+
 \section{Start with the basics, without an
 LLM}\label{start-with-the-basics-without-an-llm}
 
@@ -377,7 +388,7 @@ analyses, my advice is:
   make mistakes and read the error messages. This is how you learn what
   normal looks like, and you need exactly that later, to spot when
   something is wrong. Struggle is a normal part of the learning
-  experience and you don't want to outsource this to an LLM.
+  experience and you don't want to outsource this to an LLM
 \item
   \textbf{Use an LLM only when you don't understand something and can't
   ask anyone}: not your supervisor, not a colleague, not the instructor.
@@ -391,7 +402,7 @@ Once you are comfortable with the basics, the rest of this page applies.
 \subsection{Rules at the UvA}\label{rules-at-the-uva}
 
 Universities have their own rules for LLMs, mostly about privacy. At the
-UvA (checked in October 2026, rules may change):
+UvA (checked in November 2026, rules may change):
 
 \begin{itemize}
 \tightlist
@@ -406,9 +417,15 @@ UvA (checked in October 2026, rules may change):
   ChatGPT are
   \href{https://student.uva.nl/en/information/ai-tools-and-your-studies}{not
   allowed in the context of your studies}, because they don't meet the
-  UvA privacy rules. Your study programme and your course decide what
-  you may use an LLM for, and you are expected to be open about how you
-  used it
+  UvA privacy rules. Your study program and your course decide what you
+  may use an LLM for, and you are expected to be open about how you used
+  it
+\item
+  The same page says that you may use UvA AI Chat to support your
+  learning, but not to do your work. For work that you hand in, the use
+  of UvA AI Chat and other AI tools is forbidden unless explicitly
+  stated otherwise. So if your course or supervisor has not said that
+  you may use it, ask first
 \item
   For \textbf{everyone}, also in UvA AI Chat, the normal rules for
   privacy and research data still apply. The UvA's
@@ -420,7 +437,7 @@ UvA (checked in October 2026, rules may change):
 
 If you are not at the UvA, check the rules of your own institution.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Don't paste your data into an LLM}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-important-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-important-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-important-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Don't paste your data into an LLM}, bottomrule=.15mm, colbacktitle=quarto-callout-important-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
 
 Don't share confidential information, unpublished data, sequences or
 results with an LLM. You rarely need to. To ask about a problem, a few
@@ -428,6 +445,11 @@ lines are enough: the command you ran, the error message, and the first
 lines of a file (\texttt{head\ -n\ 8} shows the first two reads of a
 fastq file). Replace sample names or other details if they are
 sensitive.
+
+Keep in mind that the first lines of a file are not always typical for
+the rest. An LLM explains only what you show it, so check its
+explanation against the whole file, for example by counting lines with
+\texttt{wc\ -l} or \texttt{grep\ -c}.
 
 \end{tcolorbox}
 
@@ -449,12 +471,14 @@ important.
 LLM}\label{how-i-suggest-you-use-an-llm}
 
 These are the rules I give the students I supervise for how to interact
-with an LLM. As I mentioned above, I advise students to not let an LLM
-write their code and not outsource their learning. Your internships are
-not only for you to produce results, they give you the time and space to
-learn about the process of producing good and reliable results. However,
-I am also aware that everyone has access to these tools, so these
-recommendations also cover how I would use LLMs for coding:
+with an LLM. Your internships are not only for you to produce results,
+they give you the time and space to learn about the process of producing
+good and reliable results. However, I am also aware that everyone has
+access to these tools and that some of you might try them for your
+analyses, so these recommendations also cover how I would use LLMs for
+coding.
+
+\textbf{How to ask}
 
 \begin{itemize}
 \tightlist
@@ -463,15 +487,37 @@ recommendations also cover how I would use LLMs for coding:
   concept, you can even tell it not to write code, for example: ``Give
   advice and best practices, but do NOT give me a code solution''
 \item
-  \textbf{Ask specific questions.} Give it the actual command, the
-  actual error message and the biological context. The more specific the
-  question, the more useful the answer
+  \textbf{Ask specific questions, with the details of your data.} The
+  LLM only knows what you write. Give it the actual command, the actual
+  error message and the biological context. Also add the details that
+  you noticed when you looked at your files, for example: ``the forward
+  and reverse reads are in separate files'', ``one sample has far fewer
+  reads than the others'' or ``column 4 has empty fields for missing
+  values''. My
+  \href{https://ndombrowski.github.io/AWK_tutorial/source/check_llm_code.html}{AWK
+  tutorial} shows what that last sentence is worth: without it, an LLM
+  wrote code that ran without any error message and gave different
+  significance values. You can only add such details if you know your
+  data, which is one more reason to look at it first
+\item
+  \textbf{Ask one thing at a time.} Long answers are hard to check.
+  ``Only explain what \texttt{-q} does'' gives an answer you can
+  actually test
 \item
   \textbf{Ask for the simplest version.} LLMs tend to write more code
   than you need: error handling for every possible case, a variable for
   every path. The code is not always wrong, but it is harder to
   understand what it does. Ask for the simplest version first, and add
   complexity only when you understand why you need it
+\item
+  \textbf{Ask what you should check.} ``Which part of your answer should
+  I check myself, and how?'' is a good follow-up question
+\end{itemize}
+
+\textbf{How to treat the answer}
+
+\begin{itemize}
+\tightlist
 \item
   \textbf{Treat generated code as a first draft.} Run it on one sample,
   look at the output, and check that it makes biological sense before
@@ -484,10 +530,12 @@ recommendations also cover how I would use LLMs for coding:
 \item
   \textbf{Check suggested options against the help page of the version
   you use.} An LLM has learned from documentation of many versions of a
-  tool, often older ones. Remember from day 2: Crunchomics has fastp
-  1.0.1, and we installed 1.4.0. Options can change between versions.
-  \texttt{fastp\ -\/-help} on your own installation is always more
-  reliable than an LLM's suggestion
+  tool, often older ones, and it rarely says which version its answer is
+  about. Remember from day 2: Crunchomics has fastp 1.0.1, and we
+  installed 1.4.0. Options can change between versions. So tell the LLM
+  which version you use (\texttt{fastp\ -\/-version}), and still compare
+  its answer with \texttt{fastp\ -\/-help} on your own installation,
+  which is always more reliable than an LLM's suggestion
 \item
   \textbf{Look at your data before you accept the settings.} An LLM has
   not seen your data, but it still picks settings for you: sometimes the
@@ -495,6 +543,12 @@ recommendations also cover how I would use LLMs for coding:
   wording of your question (see the tip after the worked example below).
   Only your own data, for example the fastp report, tells you which
   settings you need
+\end{itemize}
+
+\textbf{What stays yours}
+
+\begin{itemize}
+\tightlist
 \item
   \textbf{Write down what each result means, in your own words.} Your
   notebook is not only a record of what you did. It is also a place to
@@ -507,13 +561,18 @@ recommendations also cover how I would use LLMs for coding:
 
 And the most important rule: \textbf{if you can't explain a step, don't
 use it yet.} It is completely fine to ask for help with a step you don't
-understand, from a person or from an LLM. Struggling with code is a
-normal part of learning.
+understand, from a person or from an LLM.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\subsection{Exercise A: The help page of your version}\label{exercise-a}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Tasks}, bottomrule=.15mm, colbacktitle=quarto-callout-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
+
+\textbf{Takeaway:} check what an LLM says about a tool against the help
+page of your own version. An LLM answers only what you ask, while the
+help page also lists what you didn't ask about.
 
 On day 2, we ran fastp without any filtering options. Let's use an LLM
-to find out whether it filtered all reads anyway:
+to find out whether it removed any reads anyway:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -596,32 +655,28 @@ a paper.
 
 I asked this question to UvA AI Chat (with its default model) and to
 ChatGPT, and compared both answers with the help page of fastp 1.4.0. I
-used ChatGPT on purpose, without any memory of earlier chats, because it
-knows nothing about me. UvA AI Chat does remember my earlier
-conversations (see point 5 below). As a student, use UvA AI Chat (see
-the UvA rules above).
+used ChatGPT without any memory of earlier chats on purpose, so that it
+knew nothing about me except what I wrote in the question. UvA AI Chat
+does remember my earlier conversations (see point 5 below). As a
+student, use UvA AI Chat (see the UvA rules above).
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Both got every default value right, but they also didn't give me the
-  full output of the help function. Checking this took me a few minutes,
-  and that is the point: often the LLM is right and often it might only
-  give you a partial answer based on what you asked. A quick look at the
-  help page is how you know
+  Both got every default value right. Checking this took me a few
+  minutes, and that is the point: an LLM is often right, but a quick
+  look at the help page is how you \emph{know}
 \item
-  Quality trimming was hidden in one answer, in a side note near the
-  end, and missing from the other. Both answered the question I asked,
-  which was about filtering. But for most of us, another relevant
-  question is ``were my reads trimmed?''. With Illumina data, the
-  quality often drops towards the end of the read, so you may want to
-  cut those ends off. To ask about that, though, you first need to know
-  it. As I mentioned in point 1, an LLM answers only what you ask. It
-  may tell you only part of what matters for your data, and nothing in
-  the answer tells you that something is missing. The help page doesn't
-  depend on your question: it lists every option, including the ones
-  that are off and the ones you didn't know to ask about.
+  Both answered only the question I asked, which was about filtering.
+  Quality trimming was hidden in a side note near the end of one answer,
+  and missing from the other. But with Illumina data, the quality often
+  drops towards the end of the read, so ``were my reads trimmed?''
+  matters just as much, and you can only ask about it if you already
+  know that trimming exists. Nothing in an answer tells you that
+  something is missing. The help page doesn't depend on your question:
+  it lists every option, including the ones that are off and the ones
+  you didn't know to ask about
 \item
   Both wrote that fastp removes reads shorter than 15 bases ``after
   trimming''. That may well be true, but the help page doesn't say it.
@@ -638,20 +693,13 @@ the UvA rules above).
   for that is that depending on your settings an LLM can remember
   earlier conversations. This can be useful for some things but you have
   to decide if this is what you want and whether this fits into the
-  privacy rules of your organisation.
+  privacy rules of your organization.
 \end{enumerate}
 
 \textbf{Key points}
 
 \begin{itemize}
 \tightlist
-\item
-  Often the LLM is right but it might also blur things in its response.
-  A quick look at the help page is how you \emph{know}
-\item
-  An LLM answers only what you ask, and it won't tell you what you
-  didn't ask. The help page lists every option, also the ones that are
-  off
 \item
   ``Default settings'' only means something if you know what is on and
   what is off
@@ -663,10 +711,10 @@ the UvA rules above).
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Compare the help pages of two versions (optional)}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-tip-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Compare the help pages of two versions (optional)}, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
 
 Crunchomics has fastp 1.0.1, and on day 2 we installed fastp 1.4.0. Are
-the filtering options from the exercise above the same in both versions?
+the filtering options from Exercise A the same in both versions?
 
 Scrolling through two long help pages is tiring. Instead, we can save
 both in a file and let the computer compare them. \texttt{diff} compares
@@ -716,14 +764,23 @@ for version 1.4.0 doesn't list this option at all (checked in October
 program. If the LLM, the online documentation and your help page differ,
 the help page of your own installation wins.
 
+And if the help page itself doesn't explain something? Most tools on
+GitHub have an \textbf{issues} page, where users ask questions and
+report problems, and the developers answer. For fastp, it is
+\href{https://github.com/OpenGene/fastp/issues}{here}. Search it for the
+option or the error message, and remove the \texttt{is:open} filter so
+that you also see the closed issues, because a question that was
+answered is usually closed. The developers and other users of a tool
+often know more than an LLM.
+
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: An LLM that looks something up has not always read the page
-(optional)}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-tip-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: An LLM that looks something up has not always read the page
+(optional)}, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
 
 Some LLM tools can search the web or open a link you give them. That
 sounds like they read the page, but often they don't read all of it.
-Some tools pass the page through a second, smaller model that summarises
+Some tools pass the page through a second, smaller model that summarizes
 it, and the main model only sees that summary. Claude Code works like
 this, for example (checked in October 2026; other tools may work
 differently). An answer can also be based only on the short snippets
@@ -772,7 +829,13 @@ Keep in mind that the answer you get can still be wrong. An explanation
 is easier to check than a full script, though: you can test each claim
 with a small command or by looking at the help function yourself.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\subsection{Exercise B: Checking an explanation}\label{exercise-b}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Tasks}, bottomrule=.15mm, colbacktitle=quarto-callout-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
+
+\textbf{Takeaway:} you can check an explanation of code that you could
+not have written yourself. Compare the input with the output, and check
+the detail that matters to you, not the first one you can check.
 
 In the optional box at the end of the fastp section on day 2, we used
 this awk command:
@@ -819,7 +882,7 @@ header. You can check this by comparing the input with the output:
 \end{Shaded}
 
 You don't need to know awk to do this. You only need to know what the
-output \emph{should} look like. This is also a good example for how
+output \emph{should} look like. This is also a good example of how
 knowing basic bash commands allows you to perform the suggested checks
 yourself, no LLM needed.
 
@@ -866,15 +929,14 @@ file yourself, for example with \texttt{head}.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: When the answer is longer than you want to read (optional)}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-tip-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: When the answer is longer than you want to read (optional)}, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
 
 LLM answers are often long. When I asked ChatGPT (October 2026) to
-explain the one-line awk command from the exercise above line by line, I
-got seven sections, two tables, example files and a summary at the end.
-I used ChatGPT without any memory of earlier chats on purpose, so it
-knew nothing about me except what I wrote in the question. Most of it
-was correct (the answer above shows one detail that was not). But the
-part I actually needed fits in one sentence, and it was near the top:
+explain the one-line awk command from Exercise B line by line, I got
+seven sections, two tables, example files and a summary at the end. Most
+of it was correct (the answer above shows one detail that was not). But
+the part I actually needed fits in one sentence, and it was near the
+top:
 
 \begin{verbatim}
 Read two files, skip the first line of each file, and print columns 1, 4, and 7 from every remaining line.
@@ -914,12 +976,6 @@ Shorter please, max 5 lines.
 Only explain what FNR > 1 does.
 \end{verbatim}
 
-\begin{verbatim}
-Which part of your answer should I check myself, and how?
-\end{verbatim}
-
-Asking about one part at a time also makes each answer easier to check.
-
 \end{tcolorbox}
 
 \section{Checking code with the commands from day
@@ -936,14 +992,14 @@ of understanding:
   removed, and how much of each read is trimmed. These are scientific
   choices. The options you don't type matter just as much: fastp, and
   other tools, also apply defaults, for example quality and length
-  filtering, and leaves other steps off unless you switch them on (see
-  the exercise on default filtering above). You need to know what each
-  option does and why you use it, whether you or an LLM wrote the
-  command. Look them up with \texttt{fastp\ -\/-help} or in the manual,
-  and ask an LLM to explain an option if the manual is unclear
+  filtering, and leave other steps off unless you switch them on (see
+  \hyperref[exercise-a]{Exercise A}). You need to know what each option
+  does and why you use it, whether you or an LLM wrote the command. Look
+  them up with \texttt{fastp\ -\/-help} or in the manual, and ask an LLM
+  to explain an option if the manual is unclear
 \item
   \textbf{The code around it: know what it should do, then check.} Some
-  code only organises the work: an \texttt{if}/\texttt{else} block that
+  code only organizes the work: an \texttt{if}/\texttt{else} block that
   skips finished samples, or a \texttt{sed} or \texttt{awk} command that
   picks lines from a file. You may not understand every detail of how it
   works. But you must know what it is supposed to do to your files, and
@@ -979,6 +1035,9 @@ How many reads are in a file? &
 Does the output look right? & \texttt{head}, \texttt{less\ -S} \\
 Did every sample show up in the log? &
 \texttt{grep\ -c\ "Start\ fastp"\ logs/fastp\_*.out} \\
+Which version of a tool does my job use? & \texttt{which\ fastp} and
+\texttt{fastp\ -\/-version} in the job script (the answer ends up in the
+log) \\
 What will the loop do, before it does it? & put \texttt{echo} in front
 of the command (a dry run) \\
 \end{longtable}
@@ -988,10 +1047,15 @@ how many files, roughly how many reads. Then compare. If the numbers
 don't match, you have found a problem, even if you can't yet say where
 it is.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\subsection{Exercise C: Counting reads a second way}\label{exercise-c}
 
-Imagine you ask an LLM how to count the reads in a fastq file, and it
-suggests:
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Tasks}, bottomrule=.15mm, colbacktitle=quarto-callout-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
+
+\textbf{Takeaway:} check a count with a second, simple count that you
+understand.
+
+I asked an LLM how to count the reads in a fastq.gz file (November
+2026). One of its five suggestions was:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1050,6 +1114,15 @@ reads, the quality line happens to start with \texttt{@}, so
 
 The command looked sensible, and the number looked plausible. Only the
 comparison with a second, simple count showed the problem.
+
+To be fair to the LLM: its answer did warn that this command can count
+too many reads, for exactly this reason. But the warning was one line in
+a long answer with five different ways to count, and the same line
+called the command fine ``as a quick sanity check''. A check that is off
+by 36 reads is not much of a check, and without the second count you
+don't know how far off it is. So read the whole answer, and when an LLM
+offers several ways to do something, try two of them and compare the
+results.
 \end{quote}
 
 \end{tcolorbox}
@@ -1124,7 +1197,14 @@ variable \texttt{SLURM\_ARRAY\_TASK\_ID}. The script uses the long names
 of the fastp options (\texttt{-\/-in1} instead of \texttt{-i},
 \texttt{-\/-out1} instead of \texttt{-o}); both forms do the same thing.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\subsection{Exercise D: Reading a job script from an
+LLM}\label{exercise-d}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Tasks}, bottomrule=.15mm, colbacktitle=quarto-callout-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
+
+\textbf{Takeaway:} a script can look professional and still have
+problems. You find them by reading it line by line and by running it on
+one sample.
 
 Read the script carefully, as if you were going to run it on your own
 data. Write down everything you would check or change. Some questions to
@@ -1174,7 +1254,7 @@ I sort the problems from most to least serious.
   \texttt{-\/-thread}, \texttt{-\/-json} or \texttt{-\/-html}. I missed
   this myself when I first read the script, which shows that reading is
   not enough: you also have to run it on one sample and look at the
-  output. See the next exercise for a small test.
+  output. See the small test below this box.
 \item
   \textbf{The job reports success anyway.} The last line,
   \texttt{echo\ "Done"}, always works. A job counts as successful when
@@ -1276,10 +1356,10 @@ use it. Also be careful with arrays on a shared HPC:
 
 \end{tcolorbox}
 
-You can test the first problem without fastp and without an HPC. Put
-\texttt{echo} in front of the command, as in a dry run, and add comments
-at the end of the lines like the LLM did. Save these lines in a script
-called \texttt{comment\_test.sh}:
+You can test the answer for the first task without fastp and without an
+HPC. Put \texttt{echo} in front of the command, as in a dry run, and add
+comments at the end of the lines like the LLM did. Save these lines in a
+script called \texttt{comment\_test.sh}:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1309,7 +1389,105 @@ files and \texttt{-\/-average\_qual\ 20}, so it runs, writes trimmed
 files, and SLURM reports success. The output looks normal, but it was
 made without the trimming options you asked for.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Same question, different script (optional)}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-tip-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\subsection{Exercise E: Making the script your own}\label{exercise-e}
+
+Now that you have read and tested the script, the last step is to make
+it your own.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Tasks}, bottomrule=.15mm, colbacktitle=quarto-callout-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
+
+\textbf{Takeaway:} the best fix for code from an LLM is often to make it
+shorter. Keep the lines that you can explain and that fit your own
+files, and decide the settings yourself.
+
+Take the LLM script from this worked example, and change it into a
+script that works for the data of this workshop, in the style of day 2.
+Keep the job array if you like, or use a for-loop.
+
+Then answer: which lines did you remove, and why? Which lines did you
+add?
+
+\begin{quote}
+\textbf{Click me to see an answer}
+
+There are several good answers. This one keeps the array, and takes the
+sample name from \texttt{samples.txt}. Make the \texttt{logs} folder
+before you submit it.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#!/bin/bash}
+\CommentTok{\#SBATCH {-}{-}job{-}name=fastp\_array}
+\CommentTok{\#SBATCH {-}{-}output=logs/fastp\_array\_\%A\_\%a.out}
+\CommentTok{\#SBATCH {-}{-}error=logs/fastp\_array\_\%A\_\%a.err}
+\CommentTok{\#SBATCH {-}{-}array=1{-}4}
+\CommentTok{\#SBATCH {-}{-}ntasks=1}
+\CommentTok{\#SBATCH {-}{-}cpus{-}per{-}task=2}
+\CommentTok{\#SBATCH {-}{-}mem=5G}
+\CommentTok{\#SBATCH {-}{-}time=01:00:00}
+
+\CommentTok{\# Make conda available in the job, and activate the environment with fastp}
+\BuiltInTok{source}\NormalTok{ \textasciitilde{}/.bashrc}
+\ExtensionTok{conda}\NormalTok{ activate fastp\_1.4.0}
+
+\CommentTok{\# Take the line with the number of this task from samples.txt}
+\VariableTok{sample}\OperatorTok{=}\VariableTok{$(}\FunctionTok{sed} \AttributeTok{{-}n} \StringTok{"}\VariableTok{$\{SLURM\_ARRAY\_TASK\_ID\}}\StringTok{p"}\NormalTok{ samples.txt}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"Start fastp for: }\VariableTok{$sample}\StringTok{"}
+
+\ExtensionTok{fastp} \DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}i}\NormalTok{ data/seq\_project/}\PreprocessorTok{*}\NormalTok{/}\VariableTok{$\{sample\}}\NormalTok{\_R1.fastq.gz }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}I}\NormalTok{ data/seq\_project/}\PreprocessorTok{*}\NormalTok{/}\VariableTok{$\{sample\}}\NormalTok{\_R2.fastq.gz }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}o}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{\_R1.trimmed.fastq.gz }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}O}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{\_R2.trimmed.fastq.gz }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}h}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{.html }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}j}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{.json }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}{-}average\_qual}\NormalTok{ 20 }\DataTypeTok{\textbackslash{}}
+    \AttributeTok{{-}{-}thread} \VariableTok{$\{SLURM\_CPUS\_PER\_TASK\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{-\/-array=1-4}: one task per line in \texttt{samples.txt}.
+  Check the number with \texttt{wc\ -l\ samples.txt}: a task with a
+  higher number than the file has lines gets an empty sample name
+\item
+  \texttt{sed\ -n\ "\$\{SLURM\_ARRAY\_TASK\_ID\}p"\ samples.txt}: prints
+  only line number \texttt{SLURM\_ARRAY\_TASK\_ID} of the file. Task 1
+  gets the first sample, task 2 the second, and so on
+\item
+  \texttt{-\/-thread\ \$\{SLURM\_CPUS\_PER\_TASK\}}: SLURM stores the
+  number of CPUs you requested with \texttt{-\/-cpus-per-task} in this
+  variable. fastp now always uses as many CPUs as the job has, also if
+  you change the number later
+\item
+  Removed: \texttt{DATA\_DIR}, \texttt{OUT\_DIR}, the check on the input
+  files (check the inputs before you submit instead), the comments at
+  the end of the lines and \texttt{echo\ "Done"}
+\item
+  Left out on purpose: the quality trimming. The prompt asked for it,
+  but not for a specific method. fastp has three ways to trim reads by
+  quality (\texttt{-\/-cut\_front}, \texttt{-\/-cut\_tail} and
+  \texttt{-\/-cut\_right}, see the answer above and
+  \texttt{fastp\ -\/-help}). Read about them first, decide which one
+  fits your data, and only then add it, with a note in your notebook on
+  why you chose it
+\item
+  Added: \texttt{conda\ activate}, \texttt{samples.txt}, and our own
+  names for the reports
+\item
+  Make the output folder before you submit:
+  \texttt{mkdir\ -p\ logs\ results/fastp\_array}
+\end{itemize}
+
+Before you run it on all samples: set \texttt{-\/-array=1} to run only
+the first sample, and check the output and the fastp report.
+\end{quote}
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Same question, different script (optional)}, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
 
 An LLM does not give the same answer twice. The same question can give a
 different script, and a small change in the wording can change what the
@@ -1327,8 +1505,8 @@ memory of earlier chats, November 2026) two more times:
 \end{itemize}
 
 This is what the three scripts asked fastp to do. The default values
-come from the help page of fastp 1.4.0 (see the exercise on default
-filtering above):
+come from the help page of fastp 1.4.0 (see
+\hyperref[exercise-a]{Exercise A}):
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
@@ -1380,11 +1558,11 @@ A few things stand out:
   cleaning means, so the LLM decided. It did no quality trimming, but it
   changed two defaults (\texttt{-q} and \texttt{-l}) and added
   \texttt{-\/-detect\_adapter\_for\_pe}, without any reason from my data
-  (see the exercise on default filtering for what \texttt{-q} and
+  (see \hyperref[exercise-a]{Exercise A} for what \texttt{-q} and
   \texttt{-l} do). But I could only have asked for trimming if I knew
-  that it exists. This is the same problem as in the exercise on default
-  filtering: you can't ask about something you don't know about, and the
-  answer won't tell you what is missing
+  that it exists. This is the same problem as in
+  \hyperref[exercise-a]{Exercise A}: you can't ask about something you
+  don't know about, and the answer won't tell you what is missing
 \end{itemize}
 
 So a question that once gave a good script can give a worse one next
@@ -1402,8 +1580,9 @@ software systems. There, a script should keep running no matter what
 goes wrong. In a scientific analysis, you usually want the opposite: if
 something goes wrong, you want to know.
 
-A common example is a check that skips a sample when its input file is
-missing. Here, I made a typo in \texttt{samples.txt}
+So when you ask an LLM for a loop or a job script, it often adds lines
+that you didn't ask for. A common example is a check that skips a sample
+when its input file is missing. I made a typo in \texttt{samples.txt}
 (\texttt{Sample-DUMY3} instead of \texttt{Sample-DUMMY3}) and ran a loop
 in the style that LLMs often write. To keep it short, the loop only
 prints which sample it would work on:
@@ -1474,12 +1653,104 @@ the inputs with \texttt{cat\ samples.txt}, \texttt{wc\ -l\ samples.txt}
 and an \texttt{ls} loop like the one above. After the job, count the
 outputs.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Skipping samples that are already done (optional)}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-tip-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+The check with \texttt{continue} is one of several lines that LLMs often
+add. The table lists the ones I see most. All of them run without an
+error message, also when they don't fit your case, and that makes them
+hard to notice. In the table, \texttt{\textbar{}\textbar{}} means: run
+the next command only if the command before it failed.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+You see
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it does
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What can go wrong
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{set\ -euo\ pipefail}, often at the top & Stops the script at
+many errors, but not at all of them & It also stops for things that are
+not errors, for example a \texttt{grep} that finds nothing. On
+Crunchomics, it can even stop a job before your first command (see the
+optional box below the table) \\
+\texttt{if\ {[}\ -f\ file\ {]}} or \texttt{if\ {[}\ -s\ file\ {]}}, then
+skip & Skips a sample if its output file exists (\texttt{-f}), or exists
+and is not empty (\texttt{-s}) & A file from a run that stopped halfway
+also exists and is not empty. So does a \texttt{.gz} file with no reads
+in it. The sample then counts as done, but its result is incomplete \\
+\texttt{continue} or
+\texttt{\textbackslash{}\textbar{}\textbackslash{}\textbar{}\ continue}
+& Skips the rest of the loop for this sample, and goes on with the next
+one & If the script prints no message, the sample is simply missing from
+your results \\
+\texttt{exit\ 1} or
+\texttt{\textbackslash{}\textbar{}\textbackslash{}\textbar{}\ exit\ 1} &
+Stops the whole script, and reports that it failed & Often what you
+want: the log ends at the problem. The samples after it run only after
+you fix it \\
+\texttt{2\textgreater{}/dev/null} & Throws away the error messages of a
+command & You don't see why a step failed \\
+\texttt{rm}, \texttt{rm\ -f} or \texttt{find\ ...\ -delete} & Deletes
+files while the script runs & You can no longer look at what went wrong.
+If a name or wildcard matches more than intended, it deletes more than
+you want \\
+\end{longtable}
+
+For each such line, ask yourself two questions: what happens to my
+samples when this line is triggered? And do I need it for my analysis?
+If you can't answer, ask the LLM:
+
+\begin{verbatim}
+For every line in this script that checks a file, skips a sample or stops the script, explain what happens to my run when that line is triggered. Then tell me if I need it when I run this once, on 4 samples, and look at the output myself.
+\end{verbatim}
+
+Or ask for less: ``Give me the simplest version: a plain for loop,
+without extra checks.''
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: The line set -euo pipefail (optional)}, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
+
+\texttt{set\ -euo\ pipefail} is a line that LLMs often put at the top of
+a script. It makes a script stop at the first command that fails. That
+sounds like exactly the loud failure I recommend on this page, and in
+the worked example it would have helped.
+
+But it also stops a script for things that are not errors. For example,
+\texttt{grep} counts as failed when it finds no match, even if ``no
+match'' is a perfectly fine answer. While you develop a script, this
+makes it harder to see what is going on. On Crunchomics there is one
+more catch: a job script needs the line
+\texttt{source\ \textasciitilde{}/.bashrc} before
+\texttt{conda\ activate} (day 2), and if \texttt{set\ -euo\ pipefail}
+stands above that line, the job stops at once, inside your
+\texttt{.bashrc}, before any of your own commands ran.
+
+So leave it out while you develop, and only consider adding it once the
+script works and you know which of your commands can ``fail'' without a
+real problem. If you only want the script to stop when one specific
+command fails, \texttt{\textbar{}\textbar{}\ exit\ 1} after that command
+does exactly that, and nothing more (the marker file template that is
+linked in the box on skipping samples below uses it).
+
+The IBED bioinformatics pages explain
+\href{https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html}{\texttt{set\ -euo\ pipefail}}
+in more detail, with a note on code written by LLMs.
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-tip-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Skipping samples that are already done (optional)}, bottomrule=.15mm, colbacktitle=quarto-callout-tip-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
 
 Sometimes a check in the loop does make sense. Say a job stopped
 halfway, and you don't want to run fastp again for the samples that are
-already done. Then write the check so that you can read it, and so that
-every skip shows up in the log:
+already done. I asked Claude Code (an LLM tool that works inside VS
+Code) to write such a check, and it gave me this loop. It is a good
+example of a readable check: every skip shows up in the log.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1499,23 +1770,189 @@ every skip shows up in the log:
   \texttt{if\ {[}\ ...\ {]};\ then\ ...\ else\ ...\ fi}: if the test
   between the square brackets is true, bash runs the commands after
   \texttt{then}. Otherwise, it runs the commands after \texttt{else}.
-  \texttt{fi} (if spelled backwards) closes the block
+  \texttt{fi} (if spelled backwards) closes the block. You may also see
+  double brackets, \texttt{{[}{[}\ ...\ {]}{]}}, for example in code
+  from an LLM. For the checks on this page, both forms give the same
+  answer. Double brackets are more forgiving in some cases, for example
+  with spaces in file names
 \item
-  \texttt{-s}: true if the file exists \emph{and} is not empty. A job
-  that crashed can leave an empty file behind, which \texttt{-f} (true
-  if the file exists) would accept
-\item
-  Neither \texttt{-s} nor \texttt{-f} checks that a file is complete. A
-  job that ran out of time can leave a half-written file. When in doubt,
-  delete the outputs of the sample that was running when the job
-  stopped, and run it again
+  \texttt{-s}: true if the file exists \emph{and} is not empty (bigger
+  than 0 bytes). A job that crashed can leave an empty file behind,
+  which \texttt{-f} (true if the file exists) would accept
 \end{itemize}
 
 Replace the \texttt{echo} after \texttt{else} with the fastp command
 once the dry run looks right.
 
-The IBED bioinformatics pages explain this in more detail, each with a
-note on code written by LLMs:
+\textbf{Try it: test your check with broken files}
+
+A check is code too, and it can be wrong. Before you trust it, test it
+on small dummy files that are broken in the ways you worry about. In
+\texttt{data\_analysis}, make four test files:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ results/skip\_test}
+
+\CommentTok{\# A complete file with two reads}
+\BuiltInTok{printf} \StringTok{\textquotesingle{}@r1\textbackslash{}nACGT\textbackslash{}n+\textbackslash{}nIIII\textbackslash{}n@r2\textbackslash{}nACGT\textbackslash{}n+\textbackslash{}nIIII\textbackslash{}n\textquotesingle{}} \KeywordTok{|} \FunctionTok{gzip} \OperatorTok{\textgreater{}}\NormalTok{ results/skip\_test/complete.fastq.gz}
+
+\CommentTok{\# A file of 0 bytes, like a job that opened its output file and then crashed}
+\FunctionTok{touch}\NormalTok{ results/skip\_test/zero\_bytes.fastq.gz}
+
+\CommentTok{\# A gzip file with no reads in it}
+\BuiltInTok{printf} \StringTok{\textquotesingle{}\textquotesingle{}} \KeywordTok{|} \FunctionTok{gzip} \OperatorTok{\textgreater{}}\NormalTok{ results/skip\_test/no\_reads.fastq.gz}
+
+\CommentTok{\# The first 20 bytes of the complete file, like a file that was cut off while it was written}
+\FunctionTok{head} \AttributeTok{{-}c}\NormalTok{ 20 results/skip\_test/complete.fastq.gz }\OperatorTok{\textgreater{}}\NormalTok{ results/skip\_test/truncated.fastq.gz}
+
+\FunctionTok{ls} \AttributeTok{{-}l}\NormalTok{ results/skip\_test}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{printf} writes text, here two tiny reads in fastq format.
+  \texttt{\textbackslash{}n} starts a new line
+\item
+  \texttt{printf\ \textquotesingle{}\textquotesingle{}\ \textbar{}\ gzip}
+  compresses nothing at all
+\item
+  \texttt{head\ -c\ 20} keeps only the first 20 bytes (characters) of a
+  file, instead of the first lines
+\end{itemize}
+
+Now run the check on each test file. Before you press Enter, write down
+for each of the four files whether you expect ``Skip'' or ``Run fastp''.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{for}\NormalTok{ file }\KeywordTok{in}\NormalTok{ results/skip\_test/}\PreprocessorTok{*}\NormalTok{.fastq.gz}\KeywordTok{;} \ControlFlowTok{do}
+    \ControlFlowTok{if} \BuiltInTok{[} \OtherTok{{-}s} \VariableTok{$file} \BuiltInTok{]}\KeywordTok{;} \ControlFlowTok{then}
+        \BuiltInTok{echo} \StringTok{"Skip }\VariableTok{$file}\StringTok{: output already exists"}
+    \ControlFlowTok{else}
+        \BuiltInTok{echo} \StringTok{"Run fastp for }\VariableTok{$file}\StringTok{"}
+    \ControlFlowTok{fi}
+\ControlFlowTok{done}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Click me to see an answer}
+
+On my computer, \texttt{ls\ -l} prints:
+
+\begin{verbatim}
+total 3
+-rw-r--r-- 1 <user> 197609 39 Nov  9 14:57 complete.fastq.gz
+-rw-r--r-- 1 <user> 197609 20 Nov  9 14:57 no_reads.fastq.gz
+-rw-r--r-- 1 <user> 197609 20 Nov  9 14:57 truncated.fastq.gz
+-rw-r--r-- 1 <user> 197609  0 Nov  9 14:57 zero_bytes.fastq.gz
+\end{verbatim}
+
+and the loop prints:
+
+\begin{verbatim}
+Skip results/skip_test/complete.fastq.gz: output already exists
+Skip results/skip_test/no_reads.fastq.gz: output already exists
+Skip results/skip_test/truncated.fastq.gz: output already exists
+Run fastp for results/skip_test/zero_bytes.fastq.gz
+\end{verbatim}
+
+Only the file of 0 bytes would run again. The two other broken files are
+skipped, because they are not empty:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{no\_reads.fastq.gz} is 20 bytes, only the gzip header. This is
+  not always a broken file: if fastp removes every read of a bad sample,
+  its output looks exactly like this. Whether that is fine is a question
+  about your data, and no check in the loop can answer it
+\item
+  \texttt{truncated.fastq.gz} is also 20 bytes. A real cut-off file is
+  much larger and still holds many reads, so \texttt{-s} has no chance
+  to catch it
+\end{itemize}
+
+You don't need to remember what \texttt{-s} does with each kind of file.
+The point is the method: make files that are broken in the ways you
+worry about, and look at what your check does with them. This works for
+any check, also for the checks an LLM writes for you.
+
+Note that the explanation of \texttt{-s} that came with this loop was
+correct. What was missing was how \texttt{-s} behaves with the files we
+actually use. I only found this later, while I reviewed a student's code
+and checked some of its steps. An LLM answer can be correct and still
+incomplete, and a quick test with broken files is how you find out. You
+don't need an LLM for this test, only a few dummy files.
+
+This is not only a problem of dummy files. For another course, I asked
+UvA AI Chat (November 2026) to make a job script safe to run a second
+time. It added a \texttt{-s} check and the line
+\texttt{set\ -euo\ pipefail}, and explained that this line stops a
+failed run from leaving an empty file behind. I tested it on Crunchomics
+with a sample whose input file was missing. The tool (chopper, which
+filters long reads) failed and the job stopped, but a 20-byte output
+file stayed behind. After I added the missing input file and submitted
+the job again, the script skipped that sample as ``already complete'',
+and the sample ended up with 0 reads. So an LLM's explanation of its own
+code can be wrong too. Look at the file sizes with \texttt{ls\ -l} after
+each run: a compressed fastq file of about 20 bytes has no reads in it.
+\end{quote}
+
+\textbf{Skipping is not the same as checking the output}
+
+The skip check runs inside the job, and only answers one question:
+should this sample run again? Whether the output is complete is a
+different question. You answer it after the job, by looking. Count the
+lines per file, as on day 1, and compare them with the reads in the
+fastp report. If you suspect that a file was cut off, \texttt{gzip\ -t}
+tests whether a \texttt{.gz} file is complete. It prints nothing if the
+file is fine, and \texttt{unexpected\ end\ of\ file} if it is not. You
+can try both on the test files, for example with
+\texttt{gzip\ -t\ results/skip\_test/truncated.fastq.gz}. The IBED page
+\href{https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html\#checking-the-outputs}{Skip
+finished samples safely} shows what they print for the same four files.
+If you find a cut-off file, delete the outputs of that sample and run it
+again.
+
+When you are done, clean up the test folder:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{rm} \AttributeTok{{-}r}\NormalTok{ results/skip\_test}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Another way: a marker file}
+
+Instead of testing the output itself, you can let the script make a
+small, empty marker file (for example \texttt{Sample-DUMMY1.done}) once
+a sample is done, and skip every sample that has one. Unlike
+\texttt{-s}, this also runs a cut-off sample again, because a job that
+stopped halfway never got to make the marker. A marker is only as good
+as the check before it: it must only be made if the tool worked. Writing
+\texttt{\textbar{}\textbar{}\ exit\ 1} after the tool command takes care
+of that, because it stops the script when the tool fails, before the
+marker is made. The same IBED page has a
+\href{https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html\#the-template}{template}
+that you can copy, and shows what goes wrong without
+\texttt{\textbar{}\textbar{}\ exit\ 1}.
+
+\textbf{Skip checks in job arrays}
+
+In a job array, LLMs often skip a finished sample with \texttt{exit\ 0}
+(``stop here, all is fine''). That ends only one task of the array.
+Don't copy such a check into a for-loop: there, \texttt{exit\ 0} ends
+the whole script, and the samples after it never run. The IBED page
+explains the
+\href{https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html\#in-a-loop-instead-of-a-job-array}{difference
+between a loop and a job array}.
+
+The IBED bioinformatics pages explain checks like these in more detail,
+each with a note on code written by LLMs:
 
 \begin{itemize}
 \tightlist
@@ -1523,106 +1960,14 @@ note on code written by LLMs:
   \href{https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-input-validation.html}{if/else,
   \texttt{continue} and \texttt{break}}: checking input files
 \item
+  \href{https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html}{Skip
+  finished samples safely}: the long version of this box, with a
+  template, the tests and a section ``Checking GenAI-generated scripts''
+\item
   \href{https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html}{\texttt{set\ -euo\ pipefail}}:
-  a line that LLMs often put at the top of a script. It makes a script
-  stop at the first command that fails. That sounds like exactly the
-  loud failure I recommend on this page, and in the worked example it
-  would have helped. But it also stops a script for things that are not
-  errors. For example, \texttt{grep} counts as failed when it finds no
-  match, even if ``no match'' is a perfectly fine answer. While you
-  develop a script, this makes it harder to see what is going on. So
-  leave it out while you develop, and only consider adding it once the
-  script works and you know which of your commands can ``fail'' without
-  a real problem
+  what this line does, and when it gets in the way (see also the
+  optional box on this line above)
 \end{itemize}
-
-\end{tcolorbox}
-
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
-
-Take the LLM script from the worked example, and change it into a script
-that works for the data of this workshop, in the style of day 2. Keep
-the job array if you like, or use a for-loop.
-
-Then answer: which lines did you remove, and why? Which lines did you
-add?
-
-\begin{quote}
-\textbf{Click me to see an answer}
-
-There are several good answers. This one keeps the array, and takes the
-sample name from \texttt{samples.txt}. Make the \texttt{logs} folder
-before you submit it.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\CommentTok{\#!/bin/bash}
-\CommentTok{\#SBATCH {-}{-}job{-}name=fastp\_array}
-\CommentTok{\#SBATCH {-}{-}output=logs/fastp\_array\_\%A\_\%a.out}
-\CommentTok{\#SBATCH {-}{-}error=logs/fastp\_array\_\%A\_\%a.err}
-\CommentTok{\#SBATCH {-}{-}array=1{-}4}
-\CommentTok{\#SBATCH {-}{-}ntasks=1}
-\CommentTok{\#SBATCH {-}{-}cpus{-}per{-}task=2}
-\CommentTok{\#SBATCH {-}{-}mem=5G}
-\CommentTok{\#SBATCH {-}{-}time=01:00:00}
-
-\CommentTok{\# Make conda available in the job, and activate the environment with fastp}
-\BuiltInTok{source}\NormalTok{ \textasciitilde{}/.bashrc}
-\ExtensionTok{conda}\NormalTok{ activate fastp\_1.4.0}
-
-\CommentTok{\# Take the line with the number of this task from samples.txt}
-\VariableTok{sample}\OperatorTok{=}\VariableTok{$(}\FunctionTok{sed} \AttributeTok{{-}n} \StringTok{"}\VariableTok{$\{SLURM\_ARRAY\_TASK\_ID\}}\StringTok{p"}\NormalTok{ samples.txt}\VariableTok{)}
-\BuiltInTok{echo} \StringTok{"Start fastp for: }\VariableTok{$sample}\StringTok{"}
-
-\ExtensionTok{fastp} \DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}i}\NormalTok{ data/seq\_project/}\PreprocessorTok{*}\NormalTok{/}\VariableTok{$\{sample\}}\NormalTok{\_R1.fastq.gz }\DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}I}\NormalTok{ data/seq\_project/}\PreprocessorTok{*}\NormalTok{/}\VariableTok{$\{sample\}}\NormalTok{\_R2.fastq.gz }\DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}o}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{\_R1.trimmed.fastq.gz }\DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}O}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{\_R2.trimmed.fastq.gz }\DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}h}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{.html }\DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}j}\NormalTok{ results/fastp\_array/}\VariableTok{$\{sample\}}\NormalTok{.json }\DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}{-}average\_qual}\NormalTok{ 20 }\DataTypeTok{\textbackslash{}}
-    \AttributeTok{{-}{-}thread} \VariableTok{$\{SLURM\_CPUS\_PER\_TASK\}}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{itemize}
-\tightlist
-\item
-  \texttt{-\/-array=1-4}: one task per line in \texttt{samples.txt}.
-  Check the number with \texttt{wc\ -l\ samples.txt}
-\item
-  \texttt{sed\ -n\ "\$\{SLURM\_ARRAY\_TASK\_ID\}p"\ samples.txt}: prints
-  only line number \texttt{SLURM\_ARRAY\_TASK\_ID} of the file. Task 1
-  gets the first sample, task 2 the second, and so on
-\item
-  \texttt{-\/-thread\ \$\{SLURM\_CPUS\_PER\_TASK\}}: SLURM stores the
-  number of CPUs you requested with \texttt{-\/-cpus-per-task} in this
-  variable. fastp now always uses as many CPUs as the job has, also if
-  you change the number later
-\item
-  Removed: \texttt{DATA\_DIR}, \texttt{OUT\_DIR}, the check on the input
-  files (check the inputs before you submit instead), the comments at
-  the end of the lines and \texttt{echo\ "Done"}
-\item
-  Left out on purpose: the quality trimming. The prompt asked for it,
-  but not for a specific method. fastp has three ways to trim reads by
-  quality (\texttt{-\/-cut\_front}, \texttt{-\/-cut\_tail} and
-  \texttt{-\/-cut\_right}, see the answer to the worked example and
-  \texttt{fastp\ -\/-help}). Read about them first, decide which one
-  fits your data, and only then add it, with a note in your notebook on
-  why you chose it
-\item
-  Added: \texttt{conda\ activate}, \texttt{samples.txt}, and our own
-  names for the reports
-\item
-  Make the output folder before you submit:
-  \texttt{mkdir\ -p\ logs\ results/fastp\_array}
-\end{itemize}
-
-Before you run it on all samples: set \texttt{-\/-array=1} to run only
-the first sample, and check the output and the fastp report.
-\end{quote}
 
 \end{tcolorbox}
 
@@ -1639,22 +1984,57 @@ order:
 \item
   \textbf{Read the error message.} As on day 1: which command complains,
   and about which file? Often, the message already tells you what is
-  wrong
+  wrong. Start at the top: when you see several error lines, the first
+  one is usually the cause and the others follow from it
 \item
   \textbf{Narrow it down.} Bugs are almost always small and in one
   place. Run the steps one by one. Put \texttt{echo} in front of a
   command to see what bash actually runs, or \texttt{echo\ \$sample} to
-  see what is in a variable
+  see what is in a variable. If a program can't be found, run
+  \texttt{which} with the name of the program, as on day 2, and look at
+  which conda environment is active (its name is in brackets at the
+  start of your prompt)
 \item
   \textbf{Then ask a specific question.} Give the LLM the one command
-  that fails, the exact error message and a few lines of the input
-  (replace anything sensitive, see above). Ask what the error means, not
-  for a new script
+  that fails, the exact error message, what you found in step 2 and a
+  few lines of the input (replace anything sensitive, see above). Ask
+  what the error means, not for a new script
 \end{enumerate}
 
 A rewritten script may run without errors, but you then have to check
 all of it again, and you have learned nothing about why the first
 version failed.
+
+Step 2 is not only for you, it also makes the LLM more useful. For
+another course, I tested this with a command that failed because the
+wrong conda environment was active, so the program could not be found. I
+asked UvA AI Chat and ChatGPT (November 2026) what the error meant. With
+only the command and the error message, they could not tell what was
+wrong in my case and listed possible causes, each with its own fixes.
+When I added the output of \texttt{which}, both found the cause. The few
+seconds of narrowing down gave them what they needed.
+
+Even then, the first fix in an answer is not always the right one. In
+the same test, both tools first suggested to install the program into
+the environment that was active. The real fix was one line,
+\texttt{conda\ activate} with the right environment, and their
+suggestion would have changed a setup that worked. So if an LLM gives
+you many things to try, don't try them all. Change one thing at a time,
+and ask for less:
+
+\begin{verbatim}
+Only explain the cause, in max 5 lines.
+\end{verbatim}
+
+\begin{verbatim}
+Which one change should I make first?
+\end{verbatim}
+
+Also keep in mind that the LLM doesn't know which HPC you work on. Most
+answers in this test suggested \texttt{module\ load}, a command that
+makes pre-installed software available on many HPCs. Crunchomics doesn't
+have modules, so this advice does not fit there, while it would fit on
+another HPC.
 
 \section{New tools and websites made with
 LLMs}\label{new-tools-and-websites-made-with-llms}
@@ -1697,9 +2077,9 @@ Before you use such a tool for your analysis, ask yourself:
 \item
   \textbf{Can I explain every line it gives me?} This includes lines
   that look like good practice, such as \texttt{set\ -euo\ pipefail}
-  (see the optional box on skipping samples above), and the settings the
-  tool picked for you, often without saying so. Check in the help page
-  what they do to your data, as we did for fastp
+  (see the optional box on this line above), and the settings the tool
+  picked for you, often without saying so. Check in the help page what
+  they do to your data, as we did for fastp
 \item
   \textbf{Where does my input go?} Code, error messages or papers that
   you paste may be sent to an LLM provider. The UvA rules above apply
@@ -1716,7 +2096,13 @@ Before you use such a tool for your analysis, ask yourself:
 Treat the output of such a tool like code from a chat: run it on one
 sample, and check the result with the commands from day 1.
 
-\begin{tcolorbox}[enhanced jigsaw, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, rightrule=.15mm, titlerule=0mm, colframe=quarto-callout-color-frame, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white, bottomtitle=1mm, toptitle=1mm, arc=.35mm, opacitybacktitle=0.6, left=2mm, bottomrule=.15mm, breakable, opacityback=0, colback=white, coltitle=black]
+\subsection{Exercise F: Code from two websites}\label{exercise-f}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, breakable, colframe=quarto-callout-color-frame, toptitle=1mm, toprule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Tasks}, bottomrule=.15mm, colbacktitle=quarto-callout-color!10!white, opacitybacktitle=0.6, bottomtitle=1mm, coltitle=black, titlerule=0mm, colback=white, rightrule=.15mm, leftrule=.75mm, opacityback=0]
+
+\textbf{Takeaway:} a polished website says nothing about whether its
+code works. The basics from day 1 and day 2 are enough to find most of
+its problems.
 
 Below are two pieces of code from real websites made with the help of an
 LLM. Both websites look very polished. I typed the code over and left
@@ -1730,7 +2116,7 @@ this exercise.
   A command builder website made this job script for FastQC (a tool that
   makes a quality report for each fastq file, see the optional FastQC
   box on day 2). In the website, \texttt{\{sample\}} was shown in a
-  different colour, as a box to fill in. The website tells you to start
+  different color, as a box to fill in. The website tells you to start
   it with \texttt{mkdir\ -p\ logs} and \texttt{sbatch\ run\_fastqc.sh}.
   Predict what happens if you do exactly that, and check if you can find
   any problems in the script. Think of a check that you can test on your
@@ -1830,7 +2216,7 @@ the one from day 2.
   \textbf{\texttt{set\ -euo\ pipefail}} stops the script at the first
   error. Here that helps, because the job fails instead of reporting
   ``Done''. But do you know why it is there? See the optional box on
-  skipping samples above.
+  this line above.
 \item
   \textbf{The parts don't fit together.} In the log name, \texttt{\%x}
   is replaced by the job name and \texttt{\%j} by the job ID. So the
@@ -1876,18 +2262,6 @@ website too readily.
   Instead, I recommend that you use a clean folder organization to
   separate different parts of the analysis.
 \end{itemize}
-
-\textbf{Key points}
-
-\begin{itemize}
-\tightlist
-\item
-  A polished website says nothing about whether the code works
-\item
-  The basics from day 1 and day 2 are enough to find most of these
-  problems: \texttt{echo}, \texttt{ls}, output folders and a test run
-  with one sample
-\end{itemize}
 \end{quote}
 
 \end{tcolorbox}
@@ -1896,6 +2270,43 @@ The same goes for tutorials, blog posts and courses, including this one.
 I revised this tutorial with help from an LLM, and the
 \href{https://github.com/ndombrowski/cli_workshop\#use-of-ai-tools}{readme
 of this course} describes how.
+
+\section{Writing down your use of an LLM in your
+notebook}\label{writing-down-your-use-of-an-llm-in-your-notebook}
+
+Being open about how you used an LLM is easiest if you write it down
+while you work, in the same notebook as your commands. Check first what
+your course or your research group allows. If you do use an LLM, add a
+short section to your \texttt{notes.md}, such as
+\texttt{\#\#\ LLM\ use}. You don't need to write down every question.
+Write down:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Which tool and which model, and when.} Write down the model,
+  not only the tool: the default model of a tool can change from one
+  month to the next, and another model can give another answer to the
+  same question
+\item
+  \textbf{What you used it for}, for example to explain error messages,
+  or to write a first version of a loop
+\item
+  \textbf{How you checked the answers}, for example with the help page
+  of the tool, or with a test on one sample
+\end{itemize}
+
+An example:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\#\# LLM use}
+
+\SpecialStringTok{{-} }\NormalTok{UvA AI Chat (model: }\DataTypeTok{\textless{}}\KeywordTok{model}\OtherTok{ name}\DataTypeTok{\textgreater{}}\NormalTok{), }\DataTypeTok{\textless{}}\KeywordTok{month}\OtherTok{ and year}\DataTypeTok{\textgreater{}}
+\SpecialStringTok{    {-} }\NormalTok{Used for: explaining error messages from my SLURM jobs, and a first version of the loop in }\InformationTok{\textasciigrave{}scripts/fastp.sh\textasciigrave{}}
+\SpecialStringTok{    {-} }\NormalTok{Checked with: }\InformationTok{\textasciigrave{}fastp {-}{-}help\textasciigrave{}}\NormalTok{ of fastp 1.4.0, and a test run on one sample before I ran the loop on all samples}
+\end{Highlighting}
+\end{Shaded}
 
 \section{Further reading}\label{further-reading}
 

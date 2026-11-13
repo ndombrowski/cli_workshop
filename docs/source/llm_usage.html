@@ -413,13 +413,30 @@ div.csl-indent {
   <li><a href="#rules-at-the-uva" id="toc-rules-at-the-uva" class="nav-link" data-scroll-target="#rules-at-the-uva">Rules at the UvA</a></li>
   <li><a href="#different-tools-same-advice" id="toc-different-tools-same-advice" class="nav-link" data-scroll-target="#different-tools-same-advice">Different tools, same advice</a></li>
   </ul></li>
-  <li><a href="#how-i-suggest-you-use-an-llm" id="toc-how-i-suggest-you-use-an-llm" class="nav-link" data-scroll-target="#how-i-suggest-you-use-an-llm">How I suggest you use an LLM</a></li>
-  <li><a href="#using-an-llm-to-understand-code" id="toc-using-an-llm-to-understand-code" class="nav-link" data-scroll-target="#using-an-llm-to-understand-code">Using an LLM to understand code</a></li>
-  <li><a href="#checking-code-with-the-commands-from-day-1" id="toc-checking-code-with-the-commands-from-day-1" class="nav-link" data-scroll-target="#checking-code-with-the-commands-from-day-1">Checking code with the commands from day 1</a></li>
-  <li><a href="#worked-example-an-llm-writes-a-fastp-job-script" id="toc-worked-example-an-llm-writes-a-fastp-job-script" class="nav-link" data-scroll-target="#worked-example-an-llm-writes-a-fastp-job-script">Worked example: an LLM writes a fastp job script</a></li>
+  <li><a href="#how-i-suggest-you-use-an-llm" id="toc-how-i-suggest-you-use-an-llm" class="nav-link" data-scroll-target="#how-i-suggest-you-use-an-llm">How I suggest you use an LLM</a>
+  <ul class="collapse">
+  <li><a href="#exercise-a" id="toc-exercise-a" class="nav-link" data-scroll-target="#exercise-a">Exercise A: The help page of your version</a></li>
+  </ul></li>
+  <li><a href="#using-an-llm-to-understand-code" id="toc-using-an-llm-to-understand-code" class="nav-link" data-scroll-target="#using-an-llm-to-understand-code">Using an LLM to understand code</a>
+  <ul class="collapse">
+  <li><a href="#exercise-b" id="toc-exercise-b" class="nav-link" data-scroll-target="#exercise-b">Exercise B: Checking an explanation</a></li>
+  </ul></li>
+  <li><a href="#checking-code-with-the-commands-from-day-1" id="toc-checking-code-with-the-commands-from-day-1" class="nav-link" data-scroll-target="#checking-code-with-the-commands-from-day-1">Checking code with the commands from day 1</a>
+  <ul class="collapse">
+  <li><a href="#exercise-c" id="toc-exercise-c" class="nav-link" data-scroll-target="#exercise-c">Exercise C: Counting reads a second way</a></li>
+  </ul></li>
+  <li><a href="#worked-example-an-llm-writes-a-fastp-job-script" id="toc-worked-example-an-llm-writes-a-fastp-job-script" class="nav-link" data-scroll-target="#worked-example-an-llm-writes-a-fastp-job-script">Worked example: an LLM writes a fastp job script</a>
+  <ul class="collapse">
+  <li><a href="#exercise-d" id="toc-exercise-d" class="nav-link" data-scroll-target="#exercise-d">Exercise D: Reading a job script from an LLM</a></li>
+  <li><a href="#exercise-e" id="toc-exercise-e" class="nav-link" data-scroll-target="#exercise-e">Exercise E: Making the script your own</a></li>
+  </ul></li>
   <li><a href="#less-code-is-often-better" id="toc-less-code-is-often-better" class="nav-link" data-scroll-target="#less-code-is-often-better">Less code is often better</a></li>
   <li><a href="#when-your-code-does-not-work" id="toc-when-your-code-does-not-work" class="nav-link" data-scroll-target="#when-your-code-does-not-work">When your code does not work</a></li>
-  <li><a href="#new-tools-and-websites-made-with-llms" id="toc-new-tools-and-websites-made-with-llms" class="nav-link" data-scroll-target="#new-tools-and-websites-made-with-llms">New tools and websites made with LLMs</a></li>
+  <li><a href="#new-tools-and-websites-made-with-llms" id="toc-new-tools-and-websites-made-with-llms" class="nav-link" data-scroll-target="#new-tools-and-websites-made-with-llms">New tools and websites made with LLMs</a>
+  <ul class="collapse">
+  <li><a href="#exercise-f" id="toc-exercise-f" class="nav-link" data-scroll-target="#exercise-f">Exercise F: Code from two websites</a></li>
+  </ul></li>
+  <li><a href="#writing-down-your-use-of-an-llm-in-your-notebook" id="toc-writing-down-your-use-of-an-llm-in-your-notebook" class="nav-link" data-scroll-target="#writing-down-your-use-of-an-llm-in-your-notebook">Writing down your use of an LLM in your notebook</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   </ul></li>
   </ul>
@@ -459,13 +476,15 @@ div.csl-indent {
 <li><strong>Explain and justify</strong> your choices: to your supervisor, to your co-authors, in the methods section of a paper. “The LLM chose this cutoff” is not really an acceptable answer if someone asks you about your choices</li>
 </ul>
 <p>All four need the skills from this workshop. An LLM can help with each of them, but it cannot take over the responsibility. That stays with you.</p>
+<p>In the tests I did for this page, a lot of what the LLMs answered was correct. That was also the problem: the wrong parts looked just as convincing as the right ones. What made it even more tricky was that the mistakes were hidden in details and some of them would have changed the results without any warning.</p>
+<p>I asked most of these questions only once, so the examples show what can happen, not what always happens. Try them yourself: your answers will likely be different. For most tests, I used UvA AI Chat with its default model (Sonnet 4.6), and ChatGPT (GPT-6).</p>
 </section>
 <section id="start-with-the-basics-without-an-llm" class="level2">
 <h2 class="anchored" data-anchor-id="start-with-the-basics-without-an-llm">Start with the basics, without an LLM</h2>
 <p>All the advice on this page depends on the basics from this tutorial. To check code you need to be able to navigate the file system with the terminal and know about basic commands like <code>ls</code>, <code>wc -l</code> or <code>head</code>. To notice that a loop skipped a sample, you need to have written a few loops yourself. And to see that an output looks wrong, you need to know what a normal output looks like.</p>
 <p>So while you learn the basics, with this tutorial and your first own analyses, my advice is:</p>
 <ul>
-<li><strong>Don’t use an LLM to write code.</strong> Type the commands yourself, make mistakes and read the error messages. This is how you learn what normal looks like, and you need exactly that later, to spot when something is wrong. Struggle is a normal part of the learning experience and you don’t want to outsource this to an LLM.</li>
+<li><strong>Don’t use an LLM to write code.</strong> Type the commands yourself, make mistakes and read the error messages. This is how you learn what normal looks like, and you need exactly that later, to spot when something is wrong. Struggle is a normal part of the learning experience and you don’t want to outsource this to an LLM</li>
 <li><strong>Use an LLM only when you don’t understand something and can’t ask anyone</strong>: not your supervisor, not a colleague, not the instructor. Even then, ask it to explain, not to give you the solution</li>
 </ul>
 <p>Once you are comfortable with the basics, the rest of this page applies.</p>
@@ -474,10 +493,11 @@ div.csl-indent {
 <h2 class="anchored" data-anchor-id="which-tool-can-you-use">Which tool can you use?</h2>
 <section id="rules-at-the-uva" class="level3">
 <h3 class="anchored" data-anchor-id="rules-at-the-uva">Rules at the UvA</h3>
-<p>Universities have their own rules for LLMs, mostly about privacy. At the UvA (checked in October 2026, rules may change):</p>
+<p>Universities have their own rules for LLMs, mostly about privacy. At the UvA (checked in November 2026, rules may change):</p>
 <ul>
 <li>The UvA offers its own tool, <a href="https://www.uva.nl/en/about-the-uva/about-the-university/ai/ai-in-education/uva-ai-chat/uva-ai-chat.html">UvA AI Chat</a>, to students and staff. It is free with your UvAnetID and works much like ChatGPT. According to UvA, what you type stays within the UvA environment and is not used to train the models</li>
-<li>For <strong>students</strong>, UvA writes that commercial tools such as ChatGPT are <a href="https://student.uva.nl/en/information/ai-tools-and-your-studies">not allowed in the context of your studies</a>, because they don’t meet the UvA privacy rules. Your study programme and your course decide what you may use an LLM for, and you are expected to be open about how you used it</li>
+<li>For <strong>students</strong>, UvA writes that commercial tools such as ChatGPT are <a href="https://student.uva.nl/en/information/ai-tools-and-your-studies">not allowed in the context of your studies</a>, because they don’t meet the UvA privacy rules. Your study program and your course decide what you may use an LLM for, and you are expected to be open about how you used it</li>
+<li>The same page says that you may use UvA AI Chat to support your learning, but not to do your work. For work that you hand in, the use of UvA AI Chat and other AI tools is forbidden unless explicitly stated otherwise. So if your course or supervisor has not said that you may use it, ask first</li>
 <li>For <strong>everyone</strong>, also in UvA AI Chat, the normal rules for privacy and research data still apply. The UvA’s <a href="https://www.uva.nl/en/about-the-uva/about-the-university/ai/ai-in-education/uva-ai-chat/uva-ai-chat-rai.html">page on responsible use</a> says, for example, never to upload lists of names of students, patients or research participants, and to contact your faculty’s data steward when in doubt</li>
 </ul>
 <p>If you are not at the UvA, check the rules of your own institution.</p>
@@ -494,6 +514,7 @@ div.csl-indent {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Don’t share confidential information, unpublished data, sequences or results with an LLM. You rarely need to. To ask about a problem, a few lines are enough: the command you ran, the error message, and the first lines of a file (<code>head -n 8</code> shows the first two reads of a fastq file). Replace sample names or other details if they are sensitive.</p>
+<p>Keep in mind that the first lines of a file are not always typical for the rest. An LLM explains only what you show it, so check its explanation against the whole file, for example by counting lines with <code>wc -l</code> or <code>grep -c</code>.</p>
 </div>
 </div>
 </div>
@@ -506,31 +527,43 @@ div.csl-indent {
 </section>
 <section id="how-i-suggest-you-use-an-llm" class="level2">
 <h2 class="anchored" data-anchor-id="how-i-suggest-you-use-an-llm">How I suggest you use an LLM</h2>
-<p>These are the rules I give the students I supervise for how to interact with an LLM. As I mentioned above, I advise students to not let an LLM write their code and not outsource their learning. Your internships are not only for you to produce results, they give you the time and space to learn about the process of producing good and reliable results. However, I am also aware that everyone has access to these tools, so these recommendations also cover how I would use LLMs for coding:</p>
+<p>These are the rules I give the students I supervise for how to interact with an LLM. Your internships are not only for you to produce results, they give you the time and space to learn about the process of producing good and reliable results. However, I am also aware that everyone has access to these tools and that some of you might try them for your analyses, so these recommendations also cover how I would use LLMs for coding.</p>
+<p><strong>How to ask</strong></p>
 <ul>
 <li><strong>Ask it to explain, not only to write.</strong> When you learn a new concept, you can even tell it not to write code, for example: “Give advice and best practices, but do NOT give me a code solution”</li>
-<li><strong>Ask specific questions.</strong> Give it the actual command, the actual error message and the biological context. The more specific the question, the more useful the answer</li>
+<li><strong>Ask specific questions, with the details of your data.</strong> The LLM only knows what you write. Give it the actual command, the actual error message and the biological context. Also add the details that you noticed when you looked at your files, for example: “the forward and reverse reads are in separate files”, “one sample has far fewer reads than the others” or “column 4 has empty fields for missing values”. My <a href="https://ndombrowski.github.io/AWK_tutorial/source/check_llm_code.html">AWK tutorial</a> shows what that last sentence is worth: without it, an LLM wrote code that ran without any error message and gave different significance values. You can only add such details if you know your data, which is one more reason to look at it first</li>
+<li><strong>Ask one thing at a time.</strong> Long answers are hard to check. “Only explain what <code>-q</code> does” gives an answer you can actually test</li>
 <li><strong>Ask for the simplest version.</strong> LLMs tend to write more code than you need: error handling for every possible case, a variable for every path. The code is not always wrong, but it is harder to understand what it does. Ask for the simplest version first, and add complexity only when you understand why you need it</li>
+<li><strong>Ask what you should check.</strong> “Which part of your answer should I check myself, and how?” is a good follow-up question</li>
+</ul>
+<p><strong>How to treat the answer</strong></p>
+<ul>
 <li><strong>Treat generated code as a first draft.</strong> Run it on one sample, look at the output, and check that it makes biological sense before you run it on all samples</li>
 <li><strong>Don’t let it rewrite code that fails.</strong> This usually replaces code you don’t understand with more code you don’t understand. Ask it to explain the error or a specific line instead (more on this <a href="#when-your-code-does-not-work">below</a>)</li>
-<li><strong>Check suggested options against the help page of the version you use.</strong> An LLM has learned from documentation of many versions of a tool, often older ones. Remember from day 2: Crunchomics has fastp 1.0.1, and we installed 1.4.0. Options can change between versions. <code>fastp --help</code> on your own installation is always more reliable than an LLM’s suggestion</li>
+<li><strong>Check suggested options against the help page of the version you use.</strong> An LLM has learned from documentation of many versions of a tool, often older ones, and it rarely says which version its answer is about. Remember from day 2: Crunchomics has fastp 1.0.1, and we installed 1.4.0. Options can change between versions. So tell the LLM which version you use (<code>fastp --version</code>), and still compare its answer with <code>fastp --help</code> on your own installation, which is always more reliable than an LLM’s suggestion</li>
 <li><strong>Look at your data before you accept the settings.</strong> An LLM has not seen your data, but it still picks settings for you: sometimes the defaults, sometimes other values, and the choice can change with the wording of your question (see the tip after the worked example below). Only your own data, for example the fastp report, tells you which settings you need</li>
+</ul>
+<p><strong>What stays yours</strong></p>
+<ul>
 <li><strong>Write down what each result means, in your own words.</strong> Your notebook is not only a record of what you did. It is also a place to slow down and think. After each analysis step, write at least one sentence about what the result means for your data, for example: “fastp removed 3% of the reads” and also think about whether that number is something that you expected. Make sure to write this yourself, not with an LLM</li>
 </ul>
-<p>And the most important rule: <strong>if you can’t explain a step, don’t use it yet.</strong> It is completely fine to ask for help with a step you don’t understand, from a person or from an LLM. Struggling with code is a normal part of learning.</p>
-<div class="callout callout-style-default callout-question callout-titled" title="Exercise">
+<p>And the most important rule: <strong>if you can’t explain a step, don’t use it yet.</strong> It is completely fine to ask for help with a step you don’t understand, from a person or from an LLM.</p>
+<section id="exercise-a" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-a">Exercise A: The help page of your version</h3>
+<div class="callout callout-style-default callout-question callout-titled" title="Tasks">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Exercise
+<span class="screen-reader-only">Question</span>Tasks
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>On day 2, we ran fastp without any filtering options. Let’s use an LLM to find out whether it filtered all reads anyway:</p>
+<p><strong>Takeaway:</strong> check what an LLM says about a tool against the help page of your own version. An LLM answers only what you ask, while the help page also lists what you didn’t ask about.</p>
+<p>On day 2, we ran fastp without any filtering options. Let’s use an LLM to find out whether it removed any reads anyway:</p>
 <ol type="1">
 <li>Ask in UvA AI Chat (or another chat tool that you are allowed to use): “What does fastp do by default to filter reads? Which options control this, and what are their default values?” Write down its answer</li>
 <li>On Crunchomics, activate the <code>fastp_1.4.0</code> environment and look at the help page. Find the options the LLM mentioned. Do the descriptions and default values match?</li>
@@ -573,18 +606,16 @@ div.csl-indent {
 <p>So yes: even without options, fastp filtered the reads on day 2. Your fastp report from day 2 shows how many reads were removed, and by which filter.</p>
 <p>Filtering is not the only thing that is on by default. The same help page says that adapter trimming is on by default (<code>-A</code> switches it off), while quality trimming with <code>--cut_front</code>, <code>--cut_tail</code> or <code>--cut_right</code> is off until you ask for it. So “fastp trims and filters my reads” is only half true, and which half depends on the option. This decides what “I ran fastp with default settings” actually means, for example in the methods section of a paper.</p>
 <p><strong>What two LLMs answered (question 1, October 2026)</strong></p>
-<p>I asked this question to UvA AI Chat (with its default model) and to ChatGPT, and compared both answers with the help page of fastp 1.4.0. I used ChatGPT on purpose, without any memory of earlier chats, because it knows nothing about me. UvA AI Chat does remember my earlier conversations (see point 5 below). As a student, use UvA AI Chat (see the UvA rules above).</p>
+<p>I asked this question to UvA AI Chat (with its default model) and to ChatGPT, and compared both answers with the help page of fastp 1.4.0. I used ChatGPT without any memory of earlier chats on purpose, so that it knew nothing about me except what I wrote in the question. UvA AI Chat does remember my earlier conversations (see point 5 below). As a student, use UvA AI Chat (see the UvA rules above).</p>
 <ol type="1">
-<li>Both got every default value right, but they also didn’t give me the full output of the help function. Checking this took me a few minutes, and that is the point: often the LLM is right and often it might only give you a partial answer based on what you asked. A quick look at the help page is how you know</li>
-<li>Quality trimming was hidden in one answer, in a side note near the end, and missing from the other. Both answered the question I asked, which was about filtering. But for most of us, another relevant question is “were my reads trimmed?”. With Illumina data, the quality often drops towards the end of the read, so you may want to cut those ends off. To ask about that, though, you first need to know it. As I mentioned in point 1, an LLM answers only what you ask. It may tell you only part of what matters for your data, and nothing in the answer tells you that something is missing. The help page doesn’t depend on your question: it lists every option, including the ones that are off and the ones you didn’t know to ask about.</li>
+<li>Both got every default value right. Checking this took me a few minutes, and that is the point: an LLM is often right, but a quick look at the help page is how you <em>know</em></li>
+<li>Both answered only the question I asked, which was about filtering. Quality trimming was hidden in a side note near the end of one answer, and missing from the other. But with Illumina data, the quality often drops towards the end of the read, so “were my reads trimmed?” matters just as much, and you can only ask about it if you already know that trimming exists. Nothing in an answer tells you that something is missing. The help page doesn’t depend on your question: it lists every option, including the ones that are off and the ones you didn’t know to ask about</li>
 <li>Both wrote that fastp removes reads shorter than 15 bases “after trimming”. That may well be true, but the help page doesn’t say it. One answer also stayed vague (“fastp <em>can</em> discard a pair … depending on …”) about what happens to the other read of a pair when one read fails, while the help page says clearly that it is discarded by default</li>
 <li>Neither answer said which version of fastp it described</li>
-<li>One answer ended with advice tailored to one of my own research projects, which I had not mentioned in the question. It assumed a different kind of data than the data I was asking about. The reason for that is that depending on your settings an LLM can remember earlier conversations. This can be useful for some things but you have to decide if this is what you want and whether this fits into the privacy rules of your organisation.</li>
+<li>One answer ended with advice tailored to one of my own research projects, which I had not mentioned in the question. It assumed a different kind of data than the data I was asking about. The reason for that is that depending on your settings an LLM can remember earlier conversations. This can be useful for some things but you have to decide if this is what you want and whether this fits into the privacy rules of your organization.</li>
 </ol>
 <p><strong>Key points</strong></p>
 <ul>
-<li>Often the LLM is right but it might also blur things in its response. A quick look at the help page is how you <em>know</em></li>
-<li>An LLM answers only what you ask, and it won’t tell you what you didn’t ask. The help page lists every option, also the ones that are off</li>
 <li>“Default settings” only means something if you know what is on and what is off</li>
 <li>If the LLM and the help page of your own installation differ, the help page wins</li>
 </ul>
@@ -606,7 +637,7 @@ div.csl-indent {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Crunchomics has fastp 1.0.1, and on day 2 we installed fastp 1.4.0. Are the filtering options from the exercise above the same in both versions?</p>
+<p>Crunchomics has fastp 1.0.1, and on day 2 we installed fastp 1.4.0. Are the filtering options from Exercise A the same in both versions?</p>
 <p>Scrolling through two long help pages is tiring. Instead, we can save both in a file and let the computer compare them. <code>diff</code> compares two files line by line and prints only the lines that differ:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the help page of each version in a file</span></span>
@@ -631,6 +662,7 @@ div.csl-indent {
 &gt;       --dup_calc_accuracy              accuracy level to calculate duplication (1~6), higher level uses more memory (1G, 2G, 4G, 8G, 16G, 32G). Default 1 for no-dedup mode, and 3 for dedup mode. (int [=0])</code></pre>
 <p>Lines that start with <code>&lt;</code> come from the first file (1.0.1), lines with <code>&gt;</code> from the second file (1.4.0). The numbers above them say where in each file the lines are.</p>
 <p>So for the filtering options, nothing changed between 1.0.1 and 1.4.0. That is a good outcome too: the point of the check is to <em>know</em>, not to find a difference. Three other lines did change. The most interesting one is <code>--dimer_max_len</code>, a new option for adapter trimming in 1.4.0. Reads of 2 bases or less would be removed by the length filter anyway, but the help page doesn’t say whether the new option changes anything else. Interestingly, the fastp README on GitHub for version 1.4.0 doesn’t list this option at all (checked in October 2026). So even the official documentation online can lag behind the program. If the LLM, the online documentation and your help page differ, the help page of your own installation wins.</p>
+<p>And if the help page itself doesn’t explain something? Most tools on GitHub have an <strong>issues</strong> page, where users ask questions and report problems, and the developers answer. For fastp, it is <a href="https://github.com/OpenGene/fastp/issues">here</a>. Search it for the option or the error message, and remove the <code>is:open</code> filter so that you also see the closed issues, because a question that was answered is usually closed. The developers and other users of a tool often know more than an LLM.</p>
 </div>
 </div>
 </div>
@@ -646,12 +678,13 @@ div.csl-indent {
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Some LLM tools can search the web or open a link you give them. That sounds like they read the page, but often they don’t read all of it. Some tools pass the page through a second, smaller model that summarises it, and the main model only sees that summary. Claude Code works like this, for example (checked in October 2026; other tools may work differently). An answer can also be based only on the short snippets that a search engine shows for each result.</p>
+<p>Some LLM tools can search the web or open a link you give them. That sounds like they read the page, but often they don’t read all of it. Some tools pass the page through a second, smaller model that summarizes it, and the main model only sees that summary. Claude Code works like this, for example (checked in October 2026; other tools may work differently). An answer can also be based only on the short snippets that a search engine shows for each result.</p>
 <p>There is a good reason for this: a long web page is a lot of text to process, and a summary makes the answer faster and cheaper. So I don’t expect this to disappear, even if the details change from tool to tool. And for many questions, a summary is all you need, for example “What is fastp used for?” or “Which tools are often used to trim reads?”.</p>
 <p>It becomes a problem when the detail is the point. A summary can drop a detail, mix up two options, or smooth over exactly the sentence that matters, and it reads just as convincingly as a correct answer. So when you need a default value, an option name or the version a page describes, open the page or the help page yourself and read the lines in question. Ask the LLM to quote the exact sentence it relies on, so you can find it and check it.</p>
 </div>
 </div>
 </div>
+</section>
 </section>
 <section id="using-an-llm-to-understand-code" class="level2">
 <h2 class="anchored" data-anchor-id="using-an-llm-to-understand-code">Using an LLM to understand code</h2>
@@ -664,18 +697,21 @@ div.csl-indent {
 What happens if one of the input files is missing?</code></pre>
 <pre><code>What is the difference between the -o and the -h option of fastp?</code></pre>
 <p>Keep in mind that the answer you get can still be wrong. An explanation is easier to check than a full script, though: you can test each claim with a small command or by looking at the help function yourself.</p>
-<div class="callout callout-style-default callout-question callout-titled" title="Exercise">
+<section id="exercise-b" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-b">Exercise B: Checking an explanation</h3>
+<div class="callout callout-style-default callout-question callout-titled" title="Tasks">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Exercise
+<span class="screen-reader-only">Question</span>Tasks
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
+<p><strong>Takeaway:</strong> you can check an explanation of code that you could not have written yourself. Compare the input with the output, and check the detail that matters to you, not the first one you can check.</p>
 <p>In the optional box at the end of the fastp section on day 2, we used this awk command:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'FNR &gt; 1 {print $1, $4, $7}'</span> results/seqkit/stats_raw.txt results/seqkit/stats_trimmed.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -708,7 +744,7 @@ What happens if one of the input files is missing?</code></pre>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> results/seqkit/stats_raw.txt</span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'FNR &gt; 1 {print $1, $4, $7}'</span> results/seqkit/stats_raw.txt <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>You don’t need to know awk to do this. You only need to know what the output <em>should</em> look like. This is also a good example for how knowing basic bash commands allows you to perform the suggested checks yourself, no LLM needed.</p>
+<p>You don’t need to know awk to do this. You only need to know what the output <em>should</em> look like. This is also a good example of how knowing basic bash commands allows you to perform the suggested checks yourself, no LLM needed.</p>
 <p>Another claim worth checking is what columns 1, 4 and 7 contain. When I asked ChatGPT (October 2026), its first answer showed an example row where column 7 was <code>Q30</code>. Further down, it did say that its examples were only illustrative. But if you skim a long answer, it is easy to miss that sentence and remember the example as a fact.</p>
 <p>The header line of the file tells you what each column really is:</p>
 <div class="cell">
@@ -738,7 +774,7 @@ What happens if one of the input files is missing?</code></pre>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>LLM answers are often long. When I asked ChatGPT (October 2026) to explain the one-line awk command from the exercise above line by line, I got seven sections, two tables, example files and a summary at the end. I used ChatGPT without any memory of earlier chats on purpose, so it knew nothing about me except what I wrote in the question. Most of it was correct (the answer above shows one detail that was not). But the part I actually needed fits in one sentence, and it was near the top:</p>
+<p>LLM answers are often long. When I asked ChatGPT (October 2026) to explain the one-line awk command from Exercise B line by line, I got seven sections, two tables, example files and a summary at the end. Most of it was correct (the answer above shows one detail that was not). But the part I actually needed fits in one sentence, and it was near the top:</p>
 <pre><code>Read two files, skip the first line of each file, and print columns 1, 4, and 7 from every remaining line.</code></pre>
 <p>The rest explained things like what the folder <code>results/</code> is, and why a biologist might want to use this command. The few details that really matter, such as how <code>FNR</code> is different from <code>NR</code>, were somewhere in the middle. If you are new to the command line, it is hard to tell which parts are important and which are filler. And scrolling through a long, well-written answer can feel like learning, even when not much of it sticks.</p>
 <p>You don’t need a perfect prompt to avoid this. You can simply say what is wrong with the answer. I replied that most students would not read through this much text, and the second answer was much shorter. Its core was this table:</p>
@@ -752,18 +788,17 @@ stats_trimmed.txt   Second input file.</code></pre>
 <p>That fits on one screen, and every line is something you can check. Other short follow-ups that work:</p>
 <pre><code>Shorter please, max 5 lines.</code></pre>
 <pre><code>Only explain what FNR &gt; 1 does.</code></pre>
-<pre><code>Which part of your answer should I check myself, and how?</code></pre>
-<p>Asking about one part at a time also makes each answer easier to check.</p>
 </div>
 </div>
 </div>
+</section>
 </section>
 <section id="checking-code-with-the-commands-from-day-1" class="level2">
 <h2 class="anchored" data-anchor-id="checking-code-with-the-commands-from-day-1">Checking code with the commands from day 1</h2>
 <p>This is the main point of this page. Not all code needs the same level of understanding:</p>
 <ul>
-<li><strong>The analysis itself: understand every option.</strong> The options of a tool like fastp decide what happens to your data: which reads are removed, and how much of each read is trimmed. These are scientific choices. The options you don’t type matter just as much: fastp, and other tools, also apply defaults, for example quality and length filtering, and leaves other steps off unless you switch them on (see the exercise on default filtering above). You need to know what each option does and why you use it, whether you or an LLM wrote the command. Look them up with <code>fastp --help</code> or in the manual, and ask an LLM to explain an option if the manual is unclear</li>
-<li><strong>The code around it: know what it should do, then check.</strong> Some code only organises the work: an <code>if</code>/<code>else</code> block that skips finished samples, or a <code>sed</code> or <code>awk</code> command that picks lines from a file. You may not understand every detail of how it works. But you must know what it is supposed to do to your files, and check that it really does the correct thing</li>
+<li><strong>The analysis itself: understand every option.</strong> The options of a tool like fastp decide what happens to your data: which reads are removed, and how much of each read is trimmed. These are scientific choices. The options you don’t type matter just as much: fastp, and other tools, also apply defaults, for example quality and length filtering, and leave other steps off unless you switch them on (see <a href="#exercise-a">Exercise A</a>). You need to know what each option does and why you use it, whether you or an LLM wrote the command. Look them up with <code>fastp --help</code> or in the manual, and ask an LLM to explain an option if the manual is unclear</li>
+<li><strong>The code around it: know what it should do, then check.</strong> Some code only organizes the work: an <code>if</code>/<code>else</code> block that skips finished samples, or a <code>sed</code> or <code>awk</code> command that picks lines from a file. You may not understand every detail of how it works. But you must know what it is supposed to do to your files, and check that it really does the correct thing</li>
 </ul>
 <p>For these checks, the commands from day 1 are enough:</p>
 <table class="caption-top table">
@@ -807,27 +842,34 @@ stats_trimmed.txt   Second input file.</code></pre>
 <td><code>grep -c "Start fastp" logs/fastp_*.out</code></td>
 </tr>
 <tr class="even">
+<td>Which version of a tool does my job use?</td>
+<td><code>which fastp</code> and <code>fastp --version</code> in the job script (the answer ends up in the log)</td>
+</tr>
+<tr class="odd">
 <td>What will the loop do, before it does it?</td>
 <td>put <code>echo</code> in front of the command (a dry run)</td>
 </tr>
 </tbody>
 </table>
 <p>Before you run anything, think about what you expect: how many samples, how many files, roughly how many reads. Then compare. If the numbers don’t match, you have found a problem, even if you can’t yet say where it is.</p>
-<div class="callout callout-style-default callout-question callout-titled" title="Exercise">
+<section id="exercise-c" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-c">Exercise C: Counting reads a second way</h3>
+<div class="callout callout-style-default callout-question callout-titled" title="Tasks">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Exercise
+<span class="screen-reader-only">Question</span>Tasks
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Imagine you ask an LLM how to count the reads in a fastq file, and it suggests:</p>
+<p><strong>Takeaway:</strong> check a count with a second, simple count that you understand.</p>
+<p>I asked an LLM how to count the reads in a fastq.gz file (November 2026). One of its five suggestions was:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">zcat</span> data/seq_project/barcode001_User1_ITS_1_L001/Sample-DUMMY1_R1.fastq.gz <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> <span class="st">"^@"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">zcat</span> data/seq_project/barcode001_User1_ITS_1_L001/Sample-DUMMY1_R1.fastq.gz <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> <span class="st">"^@"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The idea: each read starts with a header line that begins with <code>@</code>, so counting those lines should count the reads (<code>^@</code> means “a line that starts with @”).</p>
 <ol type="1">
@@ -851,19 +893,21 @@ stats_trimmed.txt   Second input file.</code></pre>
 <pre><code>44882</code></pre>
 <p>The day 1 way:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">zcat</span> data/seq_project/barcode001_User1_ITS_1_L001/Sample-DUMMY1_R1.fastq.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">zcat</span> data/seq_project/barcode001_User1_ITS_1_L001/Sample-DUMMY1_R1.fastq.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This prints:</p>
 <pre><code>179384</code></pre>
 <p>179,384 lines divided by 4 is 44,846 reads. So the <code>grep</code> command counts 36 reads too many.</p>
 <p>The reason: the fourth line of each read holds the quality scores, and <code>@</code> is one of the characters used for a quality score. In 36 reads, the quality line happens to start with <code>@</code>, so <code>grep</code> counts these lines as well.</p>
 <p>The command looked sensible, and the number looked plausible. Only the comparison with a second, simple count showed the problem.</p>
+<p>To be fair to the LLM: its answer did warn that this command can count too many reads, for exactly this reason. But the warning was one line in a long answer with five different ways to count, and the same line called the command fine “as a quick sanity check”. A check that is off by 36 reads is not much of a check, and without the second count you don’t know how far off it is. So read the whole answer, and when an LLM offers several ways to do something, try two of them and compare the results.</p>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
+</section>
 </section>
 <section id="worked-example-an-llm-writes-a-fastp-job-script" class="level2">
 <h2 class="anchored" data-anchor-id="worked-example-an-llm-writes-a-fastp-job-script">Worked example: an LLM writes a fastp job script</h2>
@@ -874,61 +918,64 @@ for quality trimming of the reads themselves. Can you write a script to
 process all these samples at once on a HPC with slurm?</code></pre>
 <p>The prompt could be better, but it is roughly what many of us would type. This is the script it wrote (I only shortened the decorative lines in the comments):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fastp_trim</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --array=1-100</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=8</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=16G</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=04:00:00</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/fastp_%A_%a.out</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --error=logs/fastp_%A_%a.err</span></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Paths --</span></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="va">DATA_DIR</span><span class="op">=</span><span class="st">"data"</span></span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="va">OUT_DIR</span><span class="op">=</span><span class="st">"trimmed"</span></span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">"</span> logs</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Sample name derived from array index --</span></span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a><span class="va">SAMPLE</span><span class="op">=</span><span class="st">"S</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">"</span></span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="va">R1</span><span class="op">=</span><span class="st">"</span><span class="va">${DATA_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R1.fastq.gz"</span></span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a><span class="va">R2</span><span class="op">=</span><span class="st">"</span><span class="va">${DATA_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R2.fastq.gz"</span></span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Guard: skip if input files are missing --</span></span>
-<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">${R1}</span><span class="st">"</span> <span class="kw">||</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">${R2}</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"ERROR: Input files not found for </span><span class="va">${SAMPLE}</span><span class="st">: </span><span class="va">${R1}</span><span class="st"> / </span><span class="va">${R2}</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
-<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 1</span>
-<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
-<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Run fastp --</span></span>
-<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="dt">\</span></span>
-<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">--in1</span>  <span class="st">"</span><span class="va">${R1}</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">--in2</span>  <span class="st">"</span><span class="va">${R2}</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out1</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R1_trimmed.fastq.gz"</span> <span class="dt">\</span></span>
-<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out2</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R2_trimmed.fastq.gz"</span> <span class="dt">\</span></span>
-<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">--average_qual</span>        20 <span class="dt">\ </span>  <span class="co"># discard reads with mean quality &lt; 20</span></span>
-<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--cut_mean_quality</span>    20 <span class="dt">\ </span>  <span class="co"># sliding-window trimming threshold</span></span>
-<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--cut_front</span>              <span class="dt">\ </span>  <span class="co"># trim low-quality bases from 5' end</span></span>
-<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--cut_tail</span>               <span class="dt">\ </span>  <span class="co"># trim low-quality bases from 3' end</span></span>
-<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--thread</span>              8  <span class="dt">\</span></span>
-<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">--json</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_fastp.json"</span> <span class="dt">\</span></span>
-<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">--html</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_fastp.html"</span></span>
-<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Done: </span><span class="va">${SAMPLE}</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fastp_trim</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --array=1-100</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=8</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=16G</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=04:00:00</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/fastp_%A_%a.out</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --error=logs/fastp_%A_%a.err</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Paths --</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="va">DATA_DIR</span><span class="op">=</span><span class="st">"data"</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="va">OUT_DIR</span><span class="op">=</span><span class="st">"trimmed"</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">"</span> logs</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Sample name derived from array index --</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="va">SAMPLE</span><span class="op">=</span><span class="st">"S</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">"</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="va">R1</span><span class="op">=</span><span class="st">"</span><span class="va">${DATA_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R1.fastq.gz"</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="va">R2</span><span class="op">=</span><span class="st">"</span><span class="va">${DATA_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R2.fastq.gz"</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Guard: skip if input files are missing --</span></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">${R1}</span><span class="st">"</span> <span class="kw">||</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">${R2}</span><span class="st">"</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"ERROR: Input files not found for </span><span class="va">${SAMPLE}</span><span class="st">: </span><span class="va">${R1}</span><span class="st"> / </span><span class="va">${R2}</span><span class="st">"</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 1</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a><span class="co"># -- Run fastp --</span></span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="dt">\</span></span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">--in1</span>  <span class="st">"</span><span class="va">${R1}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">--in2</span>  <span class="st">"</span><span class="va">${R2}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out1</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R1_trimmed.fastq.gz"</span> <span class="dt">\</span></span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out2</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_R2_trimmed.fastq.gz"</span> <span class="dt">\</span></span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">--average_qual</span>        20 <span class="dt">\ </span>  <span class="co"># discard reads with mean quality &lt; 20</span></span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--cut_mean_quality</span>    20 <span class="dt">\ </span>  <span class="co"># sliding-window trimming threshold</span></span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--cut_front</span>              <span class="dt">\ </span>  <span class="co"># trim low-quality bases from 5' end</span></span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--cut_tail</span>               <span class="dt">\ </span>  <span class="co"># trim low-quality bases from 3' end</span></span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--thread</span>              8  <span class="dt">\</span></span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">--json</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_fastp.json"</span> <span class="dt">\</span></span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">--html</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">/</span><span class="va">${SAMPLE}</span><span class="st">_fastp.html"</span></span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Done: </span><span class="va">${SAMPLE}</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>It looks professional: tidy comments, a check on the input files, separate log files per sample. It uses a <strong>job array</strong>, which we only saw in an optional box on day 2: SLURM starts the same script many times (here 100 times), and each copy gets its own number in the variable <code>SLURM_ARRAY_TASK_ID</code>. The script uses the long names of the fastp options (<code>--in1</code> instead of <code>-i</code>, <code>--out1</code> instead of <code>-o</code>); both forms do the same thing.</p>
-<div class="callout callout-style-default callout-question callout-titled" title="Exercise">
+<section id="exercise-d" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-d">Exercise D: Reading a job script from an LLM</h3>
+<div class="callout callout-style-default callout-question callout-titled" title="Tasks">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Exercise
+<span class="screen-reader-only">Question</span>Tasks
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
+<p><strong>Takeaway:</strong> a script can look professional and still have problems. You find them by reading it line by line and by running it on one sample.</p>
 <p>Read the script carefully, as if you were going to run it on your own data. Write down everything you would check or change. Some questions to guide you:</p>
 <ol type="1">
 <li>Which fastp options will fastp actually receive? Look closely at the lines with a comment at the end</li>
@@ -952,7 +999,7 @@ process all these samples at once on a HPC with slurm?</code></pre>
 <p>I sort the problems from most to least serious.</p>
 <p><strong>1. It runs, but does the wrong thing</strong></p>
 <ul>
-<li><strong>The comments at the end of the lines break the command.</strong> The <code>\</code> only joins two lines when it is the very last character on the line (we saw this on day 2). Here, spaces and a comment follow it. The <code>\</code> then only protects the space after it, and the command ends at the end of that line. fastp receives the input and output files, <code>--average_qual 20</code>, and one extra argument that is just a space. Bash then tries to run the lines that follow as commands of their own, and each attempt fails with <code>command not found</code>. The <code>--thread</code> line has no comment, so its <code>\</code> works again, and <code>--thread</code>, <code>--json</code> and <code>--html</code> end up together in one failing command. So fastp never gets the trimming options, <code>--thread</code>, <code>--json</code> or <code>--html</code>. I missed this myself when I first read the script, which shows that reading is not enough: you also have to run it on one sample and look at the output. See the next exercise for a small test.</li>
+<li><strong>The comments at the end of the lines break the command.</strong> The <code>\</code> only joins two lines when it is the very last character on the line (we saw this on day 2). Here, spaces and a comment follow it. The <code>\</code> then only protects the space after it, and the command ends at the end of that line. fastp receives the input and output files, <code>--average_qual 20</code>, and one extra argument that is just a space. Bash then tries to run the lines that follow as commands of their own, and each attempt fails with <code>command not found</code>. The <code>--thread</code> line has no comment, so its <code>\</code> works again, and <code>--thread</code>, <code>--json</code> and <code>--html</code> end up together in one failing command. So fastp never gets the trimming options, <code>--thread</code>, <code>--json</code> or <code>--html</code>. I missed this myself when I first read the script, which shows that reading is not enough: you also have to run it on one sample and look at the output. See the small test below this box.</li>
 <li><strong>The job reports success anyway.</strong> The last line, <code>echo "Done"</code>, always works. A job counts as successful when its last command works, so SLURM reports every task as finished without problems. The errors are only visible in the <code>.err</code> files. (With <code>set -euo pipefail</code> at the top of the script, it would have stopped at the first <code>command not found</code>, and SLURM would have reported the task as failed. fastp would still have run once with the incomplete options before that. See the tip on <code>set -euo pipefail</code> further down.)</li>
 <li><strong>The <code>logs</code> folder is made too late.</strong> On most systems SLURM opens the log files before the script starts, so the <code>mkdir</code> for <code>logs</code> inside the script comes too late for such systems. On Crunchomics, SLURM makes a missing <code>logs</code> folder itself, but inside the folder where you typed <code>sbatch</code>, which is not always where you expect your logs (we saw this on day 2). Make the folder before you run <code>sbatch</code>, as we did on day 2, so that you know where your logs end up.</li>
 </ul>
@@ -976,13 +1023,13 @@ process all these samples at once on a HPC with slurm?</code></pre>
 </div>
 </div>
 </div>
-<p>You can test the first problem without fastp and without an HPC. Put <code>echo</code> in front of the command, as in a dry run, and add comments at the end of the lines like the LLM did. Save these lines in a script called <code>comment_test.sh</code>:</p>
+<p>You can test the answer for the first task without fastp and without an HPC. Put <code>echo</code> in front of the command, as in a dry run, and add comments at the end of the lines like the LLM did. Save these lines in a script called <code>comment_test.sh</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> fastp <span class="dt">\</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--in1</span> Sample-DUMMY1_R1.fastq.gz <span class="dt">\ </span>  <span class="co"># the R1 file</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--in2</span> Sample-DUMMY1_R2.fastq.gz <span class="dt">\ </span>  <span class="co"># the R2 file</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--thread</span> 2</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Done"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> fastp <span class="dt">\</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--in1</span> Sample-DUMMY1_R1.fastq.gz <span class="dt">\ </span>  <span class="co"># the R1 file</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--in2</span> Sample-DUMMY1_R2.fastq.gz <span class="dt">\ </span>  <span class="co"># the R2 file</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">--thread</span> 2</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Done"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Then run it with <code>bash comment_test.sh</code>. On my computer (WSL with Ubuntu), this prints:</p>
 <pre><code>fastp --in1 Sample-DUMMY1_R1.fastq.gz
@@ -990,8 +1037,85 @@ comment_test.sh: line 3: --in2: command not found
 comment_test.sh: line 4: --thread: command not found
 Done</code></pre>
 <p>The first line shows the full command that fastp would receive: only the R1 file. The R2 file and <code>--thread</code> never reach it, and bash simply continues with the next lines. In the worked example, this is what makes the mistake dangerous: fastp still gets the input and output files and <code>--average_qual 20</code>, so it runs, writes trimmed files, and SLURM reports success. The output looks normal, but it was made without the trimming options you asked for.</p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Tip: Same question, different script (optional)">
+</section>
+<section id="exercise-e" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-e">Exercise E: Making the script your own</h3>
+<p>Now that you have read and tested the script, the last step is to make it your own.</p>
+<div class="callout callout-style-default callout-question callout-titled" title="Tasks">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Tasks
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p><strong>Takeaway:</strong> the best fix for code from an LLM is often to make it shorter. Keep the lines that you can explain and that fit your own files, and decide the settings yourself.</p>
+<p>Take the LLM script from this worked example, and change it into a script that works for the data of this workshop, in the style of day 2. Keep the job array if you like, or use a for-loop.</p>
+<p>Then answer: which lines did you remove, and why? Which lines did you add?</p>
+<div class="callout callout-style-default callout-answer callout-titled" title="Click me to see an answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Click me to see an answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There are several good answers. This one keeps the array, and takes the sample name from <code>samples.txt</code>. Make the <code>logs</code> folder before you submit it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fastp_array</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/fastp_array_%A_%a.out</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --error=logs/fastp_array_%A_%a.err</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --array=1-4</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --ntasks=1</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=2</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=5G</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=01:00:00</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Make conda available in the job, and activate the environment with fastp</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate fastp_1.4.0</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Take the line with the number of this task from samples.txt</span></span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a><span class="va">sample</span><span class="op">=</span><span class="va">$(</span><span class="fu">sed</span> <span class="at">-n</span> <span class="st">"</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">p"</span> samples.txt<span class="va">)</span></span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Start fastp for: </span><span class="va">$sample</span><span class="st">"</span></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="dt">\</span></span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">-i</span> data/seq_project/<span class="pp">*</span>/<span class="va">${sample}</span>_R1.fastq.gz <span class="dt">\</span></span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">-I</span> data/seq_project/<span class="pp">*</span>/<span class="va">${sample}</span>_R2.fastq.gz <span class="dt">\</span></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> results/fastp_array/<span class="va">${sample}</span>_R1.trimmed.fastq.gz <span class="dt">\</span></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">-O</span> results/fastp_array/<span class="va">${sample}</span>_R2.trimmed.fastq.gz <span class="dt">\</span></span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">-h</span> results/fastp_array/<span class="va">${sample}</span>.html <span class="dt">\</span></span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">-j</span> results/fastp_array/<span class="va">${sample}</span>.json <span class="dt">\</span></span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">--average_qual</span> 20 <span class="dt">\</span></span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">--thread</span> <span class="va">${SLURM_CPUS_PER_TASK}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><code>--array=1-4</code>: one task per line in <code>samples.txt</code>. Check the number with <code>wc -l samples.txt</code>: a task with a higher number than the file has lines gets an empty sample name</li>
+<li><code>sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt</code>: prints only line number <code>SLURM_ARRAY_TASK_ID</code> of the file. Task 1 gets the first sample, task 2 the second, and so on</li>
+<li><code>--thread ${SLURM_CPUS_PER_TASK}</code>: SLURM stores the number of CPUs you requested with <code>--cpus-per-task</code> in this variable. fastp now always uses as many CPUs as the job has, also if you change the number later</li>
+<li>Removed: <code>DATA_DIR</code>, <code>OUT_DIR</code>, the check on the input files (check the inputs before you submit instead), the comments at the end of the lines and <code>echo "Done"</code></li>
+<li>Left out on purpose: the quality trimming. The prompt asked for it, but not for a specific method. fastp has three ways to trim reads by quality (<code>--cut_front</code>, <code>--cut_tail</code> and <code>--cut_right</code>, see the answer above and <code>fastp --help</code>). Read about them first, decide which one fits your data, and only then add it, with a note in your notebook on why you chose it</li>
+<li>Added: <code>conda activate</code>, <code>samples.txt</code>, and our own names for the reports</li>
+<li>Make the output folder before you submit: <code>mkdir -p logs results/fastp_array</code></li>
+</ul>
+<p>Before you run it on all samples: set <code>--array=1</code> to run only the first sample, and check the output and the fastp report.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Tip: Same question, different script (optional)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1000,14 +1124,14 @@ Done</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>An LLM does not give the same answer twice. The same question can give a different script, and a small change in the wording can change what the script does to your data. To see how much, I asked ChatGPT (without any memory of earlier chats, November 2026) two more times:</p>
 <ul>
 <li>Run 1: the same question as in the worked example</li>
 <li>Run 2: a vaguer question: “I work with samples S1-S100. I want to run fastp for quality cleaning. Can you write a script to process all these samples at once on a HPC with slurm?”</li>
 </ul>
-<p>This is what the three scripts asked fastp to do. The default values come from the help page of fastp 1.4.0 (see the exercise on default filtering above):</p>
+<p>This is what the three scripts asked fastp to do. The default values come from the help page of fastp 1.4.0 (see <a href="#exercise-a">Exercise A</a>):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -1053,17 +1177,18 @@ Done</code></pre>
 <ul>
 <li><strong>Same question, two different scripts.</strong> The worked example trims from both ends. The script of run 1 doesn’t trim at all, although the question asked for it. The answer even says that <code>-q</code> “alone does not perform quality trimming”, and offers trimming only as an extra</li>
 <li><strong>Two versions in one answer, and they filter differently.</strong> With <code>-q 20</code>, a base only counts as good from Q20 on, and a read is still removed if more than 40% of its bases are not good (<code>-u</code>). So the first version removes more reads. The second version drops <code>-q 20</code> again, without saying so</li>
-<li><strong>“Cleaning” was left to the LLM.</strong> In run 2, I didn’t say what cleaning means, so the LLM decided. It did no quality trimming, but it changed two defaults (<code>-q</code> and <code>-l</code>) and added <code>--detect_adapter_for_pe</code>, without any reason from my data (see the exercise on default filtering for what <code>-q</code> and <code>-l</code> do). But I could only have asked for trimming if I knew that it exists. This is the same problem as in the exercise on default filtering: you can’t ask about something you don’t know about, and the answer won’t tell you what is missing</li>
+<li><strong>“Cleaning” was left to the LLM.</strong> In run 2, I didn’t say what cleaning means, so the LLM decided. It did no quality trimming, but it changed two defaults (<code>-q</code> and <code>-l</code>) and added <code>--detect_adapter_for_pe</code>, without any reason from my data (see <a href="#exercise-a">Exercise A</a> for what <code>-q</code> and <code>-l</code> do). But I could only have asked for trimming if I knew that it exists. This is the same problem as in <a href="#exercise-a">Exercise A</a>: you can’t ask about something you don’t know about, and the answer won’t tell you what is missing</li>
 </ul>
 <p>So a question that once gave a good script can give a worse one next time. Check every script you get, every time: look up the options in the help page, and run it on one sample first. And write down in your notebook which options you used and why. “I ran fastp” can mean three quite different things.</p>
 </div>
 </div>
 </div>
 </section>
+</section>
 <section id="less-code-is-often-better" class="level2">
 <h2 class="anchored" data-anchor-id="less-code-is-often-better">Less code is often better</h2>
 <p>LLMs have learned from a lot of code written for large, automated software systems. There, a script should keep running no matter what goes wrong. In a scientific analysis, you usually want the opposite: if something goes wrong, you want to know.</p>
-<p>A common example is a check that skips a sample when its input file is missing. Here, I made a typo in <code>samples.txt</code> (<code>Sample-DUMY3</code> instead of <code>Sample-DUMMY3</code>) and ran a loop in the style that LLMs often write. To keep it short, the loop only prints which sample it would work on:</p>
+<p>So when you ask an LLM for a loop or a job script, it often adds lines that you didn’t ask for. A common example is a check that skips a sample when its input file is missing. I made a typo in <code>samples.txt</code> (<code>Sample-DUMY3</code> instead of <code>Sample-DUMMY3</code>) and ran a loop in the style that LLMs often write. To keep it short, the loop only prints which sample it would work on:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sample <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> samples.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">R1</span><span class="op">=</span><span class="va">$(</span><span class="fu">ls</span> data/seq_project/<span class="pp">*</span>/<span class="va">${sample}</span>_R1.fastq.gz <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="va">)</span></span>
@@ -1098,8 +1223,77 @@ Start: Sample-DUMMY4
 data/seq_project/barcode004_User2_ITS_9_L001/Sample-DUMMY4_R1.fastq.gz</code></pre>
 <p>The simple loop has no check at all, and that is exactly why the problem is visible: the error message appears right below the sample name, and ends up in the log file of a job. Together with a check of the output (4 samples in, 16 files out), you would notice the missing sample right away.</p>
 <p>So knowing your own data and checking it with basic commands often works better than adding checks to the code. Before you submit a job, check the inputs with <code>cat samples.txt</code>, <code>wc -l samples.txt</code> and an <code>ls</code> loop like the one above. After the job, count the outputs.</p>
+<p>The check with <code>continue</code> is one of several lines that LLMs often add. The table lists the ones I see most. All of them run without an error message, also when they don’t fit your case, and that makes them hard to notice. In the table, <code>||</code> means: run the next command only if the command before it failed.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You see</th>
+<th>What it does</th>
+<th>What can go wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>set -euo pipefail</code>, often at the top</td>
+<td>Stops the script at many errors, but not at all of them</td>
+<td>It also stops for things that are not errors, for example a <code>grep</code> that finds nothing. On Crunchomics, it can even stop a job before your first command (see the optional box below the table)</td>
+</tr>
+<tr class="even">
+<td><code>if [ -f file ]</code> or <code>if [ -s file ]</code>, then skip</td>
+<td>Skips a sample if its output file exists (<code>-f</code>), or exists and is not empty (<code>-s</code>)</td>
+<td>A file from a run that stopped halfway also exists and is not empty. So does a <code>.gz</code> file with no reads in it. The sample then counts as done, but its result is incomplete</td>
+</tr>
+<tr class="odd">
+<td><code>continue</code> or <code>\|\| continue</code></td>
+<td>Skips the rest of the loop for this sample, and goes on with the next one</td>
+<td>If the script prints no message, the sample is simply missing from your results</td>
+</tr>
+<tr class="even">
+<td><code>exit 1</code> or <code>\|\| exit 1</code></td>
+<td>Stops the whole script, and reports that it failed</td>
+<td>Often what you want: the log ends at the problem. The samples after it run only after you fix it</td>
+</tr>
+<tr class="odd">
+<td><code>2&gt;/dev/null</code></td>
+<td>Throws away the error messages of a command</td>
+<td>You don’t see why a step failed</td>
+</tr>
+<tr class="even">
+<td><code>rm</code>, <code>rm -f</code> or <code>find ... -delete</code></td>
+<td>Deletes files while the script runs</td>
+<td>You can no longer look at what went wrong. If a name or wildcard matches more than intended, it deletes more than you want</td>
+</tr>
+</tbody>
+</table>
+<p>For each such line, ask yourself two questions: what happens to my samples when this line is triggered? And do I need it for my analysis? If you can’t answer, ask the LLM:</p>
+<pre><code>For every line in this script that checks a file, skips a sample or stops the script, explain what happens to my run when that line is triggered. Then tell me if I need it when I run this once, on 4 samples, and look at the output myself.</code></pre>
+<p>Or ask for less: “Give me the simplest version: a plain for loop, without extra checks.”</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Tip: The line set -euo pipefail (optional)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Tip: The line set -euo pipefail (optional)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>set -euo pipefail</code> is a line that LLMs often put at the top of a script. It makes a script stop at the first command that fails. That sounds like exactly the loud failure I recommend on this page, and in the worked example it would have helped.</p>
+<p>But it also stops a script for things that are not errors. For example, <code>grep</code> counts as failed when it finds no match, even if “no match” is a perfectly fine answer. While you develop a script, this makes it harder to see what is going on. On Crunchomics there is one more catch: a job script needs the line <code>source ~/.bashrc</code> before <code>conda activate</code> (day 2), and if <code>set -euo pipefail</code> stands above that line, the job stops at once, inside your <code>.bashrc</code>, before any of your own commands ran.</p>
+<p>So leave it out while you develop, and only consider adding it once the script works and you know which of your commands can “fail” without a real problem. If you only want the script to stop when one specific command fails, <code>|| exit 1</code> after that command does exactly that, and nothing more (the marker file template that is linked in the box on skipping samples below uses it).</p>
+<p>The IBED bioinformatics pages explain <a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html"><code>set -euo pipefail</code></a> in more detail, with a note on code written by LLMs.</p>
+</div>
+</div>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Tip: Skipping samples that are already done (optional)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1108,167 +1302,56 @@ data/seq_project/barcode004_User2_ITS_9_L001/Sample-DUMMY4_R1.fastq.gz</code></p
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Sometimes a check in the loop does make sense. Say a job stopped halfway, and you don’t want to run fastp again for the samples that are already done. Then write the check so that you can read it, and so that every skip shows up in the log:</p>
+<p>Sometimes a check in the loop does make sense. Say a job stopped halfway, and you don’t want to run fastp again for the samples that are already done. I asked Claude Code (an LLM tool that works inside VS Code) to write such a check, and it gave me this loop. It is a good example of a readable check: every skip shows up in the log.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sample <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> samples.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">-s</span> results/fastp/<span class="va">${sample}</span>_R1.trimmed.fastq.gz <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"Skip </span><span class="va">$sample</span><span class="st">: output already exists"</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"Run fastp for </span><span class="va">$sample</span><span class="st">"</span></span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sample <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> samples.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">-s</span> results/fastp/<span class="va">${sample}</span>_R1.trimmed.fastq.gz <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"Skip </span><span class="va">$sample</span><span class="st">: output already exists"</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"Run fastp for </span><span class="va">$sample</span><span class="st">"</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>if [ ... ]; then ... else ... fi</code>: if the test between the square brackets is true, bash runs the commands after <code>then</code>. Otherwise, it runs the commands after <code>else</code>. <code>fi</code> (if spelled backwards) closes the block</li>
-<li><code>-s</code>: true if the file exists <em>and</em> is not empty. A job that crashed can leave an empty file behind, which <code>-f</code> (true if the file exists) would accept</li>
-<li>Neither <code>-s</code> nor <code>-f</code> checks that a file is complete. A job that ran out of time can leave a half-written file. When in doubt, delete the outputs of the sample that was running when the job stopped, and run it again</li>
+<li><code>if [ ... ]; then ... else ... fi</code>: if the test between the square brackets is true, bash runs the commands after <code>then</code>. Otherwise, it runs the commands after <code>else</code>. <code>fi</code> (if spelled backwards) closes the block. You may also see double brackets, <code>[[ ... ]]</code>, for example in code from an LLM. For the checks on this page, both forms give the same answer. Double brackets are more forgiving in some cases, for example with spaces in file names</li>
+<li><code>-s</code>: true if the file exists <em>and</em> is not empty (bigger than 0 bytes). A job that crashed can leave an empty file behind, which <code>-f</code> (true if the file exists) would accept</li>
 </ul>
 <p>Replace the <code>echo</code> after <code>else</code> with the fastp command once the dry run looks right.</p>
-<p>The IBED bioinformatics pages explain this in more detail, each with a note on code written by LLMs:</p>
-<ul>
-<li><a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-input-validation.html">if/else, <code>continue</code> and <code>break</code></a>: checking input files</li>
-<li><a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html"><code>set -euo pipefail</code></a>: a line that LLMs often put at the top of a script. It makes a script stop at the first command that fails. That sounds like exactly the loud failure I recommend on this page, and in the worked example it would have helped. But it also stops a script for things that are not errors. For example, <code>grep</code> counts as failed when it finds no match, even if “no match” is a perfectly fine answer. While you develop a script, this makes it harder to see what is going on. So leave it out while you develop, and only consider adding it once the script works and you know which of your commands can “fail” without a real problem</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-question callout-titled" title="Exercise">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Exercise
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<p>Take the LLM script from the worked example, and change it into a script that works for the data of this workshop, in the style of day 2. Keep the job array if you like, or use a for-loop.</p>
-<p>Then answer: which lines did you remove, and why? Which lines did you add?</p>
-<div class="callout callout-style-default callout-answer callout-titled" title="Click me to see an answer">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Click me to see an answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>There are several good answers. This one keeps the array, and takes the sample name from <code>samples.txt</code>. Make the <code>logs</code> folder before you submit it.</p>
+<p><strong>Try it: test your check with broken files</strong></p>
+<p>A check is code too, and it can be wrong. Before you trust it, test it on small dummy files that are broken in the ways you worry about. In <code>data_analysis</code>, make four test files:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fastp_array</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/fastp_array_%A_%a.out</span></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --error=logs/fastp_array_%A_%a.err</span></span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --array=1-4</span></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --ntasks=1</span></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=2</span></span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=5G</span></span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=01:00:00</span></span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Make conda available in the job, and activate the environment with fastp</span></span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate fastp_1.4.0</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Take the line with the number of this task from samples.txt</span></span>
-<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="va">sample</span><span class="op">=</span><span class="va">$(</span><span class="fu">sed</span> <span class="at">-n</span> <span class="st">"</span><span class="va">${SLURM_ARRAY_TASK_ID}</span><span class="st">p"</span> samples.txt<span class="va">)</span></span>
-<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Start fastp for: </span><span class="va">$sample</span><span class="st">"</span></span>
-<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="dt">\</span></span>
-<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">-i</span> data/seq_project/<span class="pp">*</span>/<span class="va">${sample}</span>_R1.fastq.gz <span class="dt">\</span></span>
-<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">-I</span> data/seq_project/<span class="pp">*</span>/<span class="va">${sample}</span>_R2.fastq.gz <span class="dt">\</span></span>
-<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> results/fastp_array/<span class="va">${sample}</span>_R1.trimmed.fastq.gz <span class="dt">\</span></span>
-<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">-O</span> results/fastp_array/<span class="va">${sample}</span>_R2.trimmed.fastq.gz <span class="dt">\</span></span>
-<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">-h</span> results/fastp_array/<span class="va">${sample}</span>.html <span class="dt">\</span></span>
-<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">-j</span> results/fastp_array/<span class="va">${sample}</span>.json <span class="dt">\</span></span>
-<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">--average_qual</span> 20 <span class="dt">\</span></span>
-<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">--thread</span> <span class="va">${SLURM_CPUS_PER_TASK}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li><code>--array=1-4</code>: one task per line in <code>samples.txt</code>. Check the number with <code>wc -l samples.txt</code></li>
-<li><code>sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt</code>: prints only line number <code>SLURM_ARRAY_TASK_ID</code> of the file. Task 1 gets the first sample, task 2 the second, and so on</li>
-<li><code>--thread ${SLURM_CPUS_PER_TASK}</code>: SLURM stores the number of CPUs you requested with <code>--cpus-per-task</code> in this variable. fastp now always uses as many CPUs as the job has, also if you change the number later</li>
-<li>Removed: <code>DATA_DIR</code>, <code>OUT_DIR</code>, the check on the input files (check the inputs before you submit instead), the comments at the end of the lines and <code>echo "Done"</code></li>
-<li>Left out on purpose: the quality trimming. The prompt asked for it, but not for a specific method. fastp has three ways to trim reads by quality (<code>--cut_front</code>, <code>--cut_tail</code> and <code>--cut_right</code>, see the answer to the worked example and <code>fastp --help</code>). Read about them first, decide which one fits your data, and only then add it, with a note in your notebook on why you chose it</li>
-<li>Added: <code>conda activate</code>, <code>samples.txt</code>, and our own names for the reports</li>
-<li>Make the output folder before you submit: <code>mkdir -p logs results/fastp_array</code></li>
-</ul>
-<p>Before you run it on all samples: set <code>--array=1</code> to run only the first sample, and check the output and the fastp report.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="when-your-code-does-not-work" class="level2">
-<h2 class="anchored" data-anchor-id="when-your-code-does-not-work">When your code does not work</h2>
-<p>When your code crashes or gives strange results, it is tempting to paste everything into an LLM and ask it to fix it. I suggest a different order:</p>
-<ol type="1">
-<li><strong>Read the error message.</strong> As on day 1: which command complains, and about which file? Often, the message already tells you what is wrong</li>
-<li><strong>Narrow it down.</strong> Bugs are almost always small and in one place. Run the steps one by one. Put <code>echo</code> in front of a command to see what bash actually runs, or <code>echo $sample</code> to see what is in a variable</li>
-<li><strong>Then ask a specific question.</strong> Give the LLM the one command that fails, the exact error message and a few lines of the input (replace anything sensitive, see above). Ask what the error means, not for a new script</li>
-</ol>
-<p>A rewritten script may run without errors, but you then have to check all of it again, and you have learned nothing about why the first version failed.</p>
-</section>
-<section id="new-tools-and-websites-made-with-llms" class="level2">
-<h2 class="anchored" data-anchor-id="new-tools-and-websites-made-with-llms">New tools and websites made with LLMs</h2>
-<p>LLMs don’t only write code. They also make it much cheaper to build a website or an app for others. I expect that you will come across more and more of these: tools that build a command for you, explain every option, write your job script, or turn a paper into a workflow. Many are made with good intentions, often by people who struggled with the same problems as you. Some of these might be useful but all require a careful look.</p>
-<p>Before LLMs, a polished look was a sign that someone had put a lot of time into a tool. Now a clean design, well-written text and green check marks are easy to make, and none of them tell you whether the content is correct.</p>
-<p>Before you use such a tool for your analysis, ask yourself:</p>
-<ul>
-<li><strong>What do I actually need?</strong> Often the answer is a for-loop in a job script, as on day 2. A new tool may try to solve a problem you don’t have</li>
-<li><strong>Who made it, and is it maintained?</strong> Is there a place to report errors? What happens to your work if the website disappears next year?</li>
-<li><strong>What does it check, and what does that prove?</strong> “Every option exists in the help page” does not mean that the command does what you want. A command can use only real options and still point to the wrong files, or ask for far more CPUs, memory and time than it needs</li>
-<li><strong>Where can I check the steps in between?</strong> A tool that goes from raw files to a finished figure in one click skips the places where you would normally look: how many reads were removed, which samples failed, which thresholds were used. If you can’t see these, you can’t check them, and you can’t write them in your notebook</li>
-<li><strong>Can I explain every line it gives me?</strong> This includes lines that look like good practice, such as <code>set -euo pipefail</code> (see the optional box on skipping samples above), and the settings the tool picked for you, often without saying so. Check in the help page what they do to your data, as we did for fastp</li>
-<li><strong>Where does my input go?</strong> Code, error messages or papers that you paste may be sent to an LLM provider. The UvA rules above apply here too. This also goes for signing up: if a tool asks for an account or your email address before you can try it, think about who gets these details, and whether the tool is worth it</li>
-<li><strong>Does it help me understand, or does it replace understanding?</strong> Be careful with promises like “you never need to read a help page again”. For a beginner, the help page is where you learn what the options do, and where you find the options that are off</li>
-</ul>
-<p>Treat the output of such a tool like code from a chat: run it on one sample, and check the result with the commands from day 1.</p>
-<div class="callout callout-style-default callout-question callout-titled" title="Exercise">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Exercise
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<p>Below are two pieces of code from real websites made with the help of an LLM. Both websites look very polished. I typed the code over and left out the names of the websites so that we can focus on the content in this exercise.</p>
-<ol type="1">
-<li>A command builder website made this job script for FastQC (a tool that makes a quality report for each fastq file, see the optional FastQC box on day 2). In the website, <code>{sample}</code> was shown in a different colour, as a box to fill in. The website tells you to start it with <code>mkdir -p logs</code> and <code>sbatch run_fastqc.sh</code>. Predict what happens if you do exactly that, and check if you can find any problems in the script. Think of a check that you can test on your own computer, without FastQC</li>
-</ol>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fastqc</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=8</span></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=32G</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=12:00:00</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x_%j.out</span></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 8 <span class="at">--outdir</span> qc/ raw/{sample}_R1.fq.gz raw/{sample}_R2.fq.gz</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/skip_test</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="co"># A complete file with two reads</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'@r1\nACGT\n+\nIIII\n@r2\nACGT\n+\nIIII\n'</span> <span class="kw">|</span> <span class="fu">gzip</span> <span class="op">&gt;</span> results/skip_test/complete.fastq.gz</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="co"># A file of 0 bytes, like a job that opened its output file and then crashed</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> results/skip_test/zero_bytes.fastq.gz</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="co"># A gzip file with no reads in it</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">''</span> <span class="kw">|</span> <span class="fu">gzip</span> <span class="op">&gt;</span> results/skip_test/no_reads.fastq.gz</span>
 <span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Done"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="co"># The first 20 bytes of the complete file, like a file that was cut off while it was written</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-c</span> 20 results/skip_test/complete.fastq.gz <span class="op">&gt;</span> results/skip_test/truncated.fastq.gz</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> results/skip_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<ol start="2" type="1">
-<li>A website for saving commands shows this loop to run fastp on many samples. Compare it with the fastp loop from day 2. What is missing, and what would happen to your results?</li>
-</ol>
+<ul>
+<li><code>printf</code> writes text, here two tiny reads in fastq format. <code>\n</code> starts a new line</li>
+<li><code>printf '' | gzip</code> compresses nothing at all</li>
+<li><code>head -c 20</code> keeps only the first 20 bytes (characters) of a file, instead of the first lines</li>
+</ul>
+<p>Now run the check on each test file. Before you press Enter, write down for each of the four files whether you expect “Skip” or “Run fastp”.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> samples.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">fastp</span> <span class="at">-i</span> <span class="va">${s}</span>_R1.fq.gz <span class="at">-I</span> <span class="va">${s}</span>_R2.fq.gz <span class="at">-o</span> trim/<span class="va">${s}</span>_R1.fq.gz <span class="at">-O</span> trim/<span class="va">${s}</span>_R2.fq.gz <span class="at">-w</span> 8</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> file <span class="kw">in</span> results/skip_test/<span class="pp">*</span>.fastq.gz<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">-s</span> <span class="va">$file</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"Skip </span><span class="va">$file</span><span class="st">: output already exists"</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"Run fastp for </span><span class="va">$file</span><span class="st">"</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-answer callout-titled" title="Click me to see an answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
@@ -1282,13 +1365,138 @@ data/seq_project/barcode004_User2_ITS_9_L001/Sample-DUMMY4_R1.fastq.gz</code></p
 </div>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>On my computer, <code>ls -l</code> prints:</p>
+<pre><code>total 3
+-rw-r--r-- 1 &lt;user&gt; 197609 39 Nov  9 14:57 complete.fastq.gz
+-rw-r--r-- 1 &lt;user&gt; 197609 20 Nov  9 14:57 no_reads.fastq.gz
+-rw-r--r-- 1 &lt;user&gt; 197609 20 Nov  9 14:57 truncated.fastq.gz
+-rw-r--r-- 1 &lt;user&gt; 197609  0 Nov  9 14:57 zero_bytes.fastq.gz</code></pre>
+<p>and the loop prints:</p>
+<pre><code>Skip results/skip_test/complete.fastq.gz: output already exists
+Skip results/skip_test/no_reads.fastq.gz: output already exists
+Skip results/skip_test/truncated.fastq.gz: output already exists
+Run fastp for results/skip_test/zero_bytes.fastq.gz</code></pre>
+<p>Only the file of 0 bytes would run again. The two other broken files are skipped, because they are not empty:</p>
+<ul>
+<li><code>no_reads.fastq.gz</code> is 20 bytes, only the gzip header. This is not always a broken file: if fastp removes every read of a bad sample, its output looks exactly like this. Whether that is fine is a question about your data, and no check in the loop can answer it</li>
+<li><code>truncated.fastq.gz</code> is also 20 bytes. A real cut-off file is much larger and still holds many reads, so <code>-s</code> has no chance to catch it</li>
+</ul>
+<p>You don’t need to remember what <code>-s</code> does with each kind of file. The point is the method: make files that are broken in the ways you worry about, and look at what your check does with them. This works for any check, also for the checks an LLM writes for you.</p>
+<p>Note that the explanation of <code>-s</code> that came with this loop was correct. What was missing was how <code>-s</code> behaves with the files we actually use. I only found this later, while I reviewed a student’s code and checked some of its steps. An LLM answer can be correct and still incomplete, and a quick test with broken files is how you find out. You don’t need an LLM for this test, only a few dummy files.</p>
+<p>This is not only a problem of dummy files. For another course, I asked UvA AI Chat (November 2026) to make a job script safe to run a second time. It added a <code>-s</code> check and the line <code>set -euo pipefail</code>, and explained that this line stops a failed run from leaving an empty file behind. I tested it on Crunchomics with a sample whose input file was missing. The tool (chopper, which filters long reads) failed and the job stopped, but a 20-byte output file stayed behind. After I added the missing input file and submitted the job again, the script skipped that sample as “already complete”, and the sample ended up with 0 reads. So an LLM’s explanation of its own code can be wrong too. Look at the file sizes with <code>ls -l</code> after each run: a compressed fastq file of about 20 bytes has no reads in it.</p>
+</div>
+</div>
+</div>
+<p><strong>Skipping is not the same as checking the output</strong></p>
+<p>The skip check runs inside the job, and only answers one question: should this sample run again? Whether the output is complete is a different question. You answer it after the job, by looking. Count the lines per file, as on day 1, and compare them with the reads in the fastp report. If you suspect that a file was cut off, <code>gzip -t</code> tests whether a <code>.gz</code> file is complete. It prints nothing if the file is fine, and <code>unexpected end of file</code> if it is not. You can try both on the test files, for example with <code>gzip -t results/skip_test/truncated.fastq.gz</code>. The IBED page <a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html#checking-the-outputs">Skip finished samples safely</a> shows what they print for the same four files. If you find a cut-off file, delete the outputs of that sample and run it again.</p>
+<p>When you are done, clean up the test folder:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-r</span> results/skip_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Another way: a marker file</strong></p>
+<p>Instead of testing the output itself, you can let the script make a small, empty marker file (for example <code>Sample-DUMMY1.done</code>) once a sample is done, and skip every sample that has one. Unlike <code>-s</code>, this also runs a cut-off sample again, because a job that stopped halfway never got to make the marker. A marker is only as good as the check before it: it must only be made if the tool worked. Writing <code>|| exit 1</code> after the tool command takes care of that, because it stops the script when the tool fails, before the marker is made. The same IBED page has a <a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html#the-template">template</a> that you can copy, and shows what goes wrong without <code>|| exit 1</code>.</p>
+<p><strong>Skip checks in job arrays</strong></p>
+<p>In a job array, LLMs often skip a finished sample with <code>exit 0</code> (“stop here, all is fine”). That ends only one task of the array. Don’t copy such a check into a for-loop: there, <code>exit 0</code> ends the whole script, and the samples after it never run. The IBED page explains the <a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html#in-a-loop-instead-of-a-job-array">difference between a loop and a job array</a>.</p>
+<p>The IBED bioinformatics pages explain checks like these in more detail, each with a note on code written by LLMs:</p>
+<ul>
+<li><a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-input-validation.html">if/else, <code>continue</code> and <code>break</code></a>: checking input files</li>
+<li><a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-skip-finished-samples.html">Skip finished samples safely</a>: the long version of this box, with a template, the tests and a section “Checking GenAI-generated scripts”</li>
+<li><a href="https://scienceparkstudygroup.github.io/ibed-bioinformatics-page/source/core_tools/bash-pipefail.html"><code>set -euo pipefail</code></a>: what this line does, and when it gets in the way (see also the optional box on this line above)</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="when-your-code-does-not-work" class="level2">
+<h2 class="anchored" data-anchor-id="when-your-code-does-not-work">When your code does not work</h2>
+<p>When your code crashes or gives strange results, it is tempting to paste everything into an LLM and ask it to fix it. I suggest a different order:</p>
+<ol type="1">
+<li><strong>Read the error message.</strong> As on day 1: which command complains, and about which file? Often, the message already tells you what is wrong. Start at the top: when you see several error lines, the first one is usually the cause and the others follow from it</li>
+<li><strong>Narrow it down.</strong> Bugs are almost always small and in one place. Run the steps one by one. Put <code>echo</code> in front of a command to see what bash actually runs, or <code>echo $sample</code> to see what is in a variable. If a program can’t be found, run <code>which</code> with the name of the program, as on day 2, and look at which conda environment is active (its name is in brackets at the start of your prompt)</li>
+<li><strong>Then ask a specific question.</strong> Give the LLM the one command that fails, the exact error message, what you found in step 2 and a few lines of the input (replace anything sensitive, see above). Ask what the error means, not for a new script</li>
+</ol>
+<p>A rewritten script may run without errors, but you then have to check all of it again, and you have learned nothing about why the first version failed.</p>
+<p>Step 2 is not only for you, it also makes the LLM more useful. For another course, I tested this with a command that failed because the wrong conda environment was active, so the program could not be found. I asked UvA AI Chat and ChatGPT (November 2026) what the error meant. With only the command and the error message, they could not tell what was wrong in my case and listed possible causes, each with its own fixes. When I added the output of <code>which</code>, both found the cause. The few seconds of narrowing down gave them what they needed.</p>
+<p>Even then, the first fix in an answer is not always the right one. In the same test, both tools first suggested to install the program into the environment that was active. The real fix was one line, <code>conda activate</code> with the right environment, and their suggestion would have changed a setup that worked. So if an LLM gives you many things to try, don’t try them all. Change one thing at a time, and ask for less:</p>
+<pre><code>Only explain the cause, in max 5 lines.</code></pre>
+<pre><code>Which one change should I make first?</code></pre>
+<p>Also keep in mind that the LLM doesn’t know which HPC you work on. Most answers in this test suggested <code>module load</code>, a command that makes pre-installed software available on many HPCs. Crunchomics doesn’t have modules, so this advice does not fit there, while it would fit on another HPC.</p>
+</section>
+<section id="new-tools-and-websites-made-with-llms" class="level2">
+<h2 class="anchored" data-anchor-id="new-tools-and-websites-made-with-llms">New tools and websites made with LLMs</h2>
+<p>LLMs don’t only write code. They also make it much cheaper to build a website or an app for others. I expect that you will come across more and more of these: tools that build a command for you, explain every option, write your job script, or turn a paper into a workflow. Many are made with good intentions, often by people who struggled with the same problems as you. Some of these might be useful but all require a careful look.</p>
+<p>Before LLMs, a polished look was a sign that someone had put a lot of time into a tool. Now a clean design, well-written text and green check marks are easy to make, and none of them tell you whether the content is correct.</p>
+<p>Before you use such a tool for your analysis, ask yourself:</p>
+<ul>
+<li><strong>What do I actually need?</strong> Often the answer is a for-loop in a job script, as on day 2. A new tool may try to solve a problem you don’t have</li>
+<li><strong>Who made it, and is it maintained?</strong> Is there a place to report errors? What happens to your work if the website disappears next year?</li>
+<li><strong>What does it check, and what does that prove?</strong> “Every option exists in the help page” does not mean that the command does what you want. A command can use only real options and still point to the wrong files, or ask for far more CPUs, memory and time than it needs</li>
+<li><strong>Where can I check the steps in between?</strong> A tool that goes from raw files to a finished figure in one click skips the places where you would normally look: how many reads were removed, which samples failed, which thresholds were used. If you can’t see these, you can’t check them, and you can’t write them in your notebook</li>
+<li><strong>Can I explain every line it gives me?</strong> This includes lines that look like good practice, such as <code>set -euo pipefail</code> (see the optional box on this line above), and the settings the tool picked for you, often without saying so. Check in the help page what they do to your data, as we did for fastp</li>
+<li><strong>Where does my input go?</strong> Code, error messages or papers that you paste may be sent to an LLM provider. The UvA rules above apply here too. This also goes for signing up: if a tool asks for an account or your email address before you can try it, think about who gets these details, and whether the tool is worth it</li>
+<li><strong>Does it help me understand, or does it replace understanding?</strong> Be careful with promises like “you never need to read a help page again”. For a beginner, the help page is where you learn what the options do, and where you find the options that are off</li>
+</ul>
+<p>Treat the output of such a tool like code from a chat: run it on one sample, and check the result with the commands from day 1.</p>
+<section id="exercise-f" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-f">Exercise F: Code from two websites</h3>
+<div class="callout callout-style-default callout-question callout-titled" title="Tasks">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Tasks
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p><strong>Takeaway:</strong> a polished website says nothing about whether its code works. The basics from day 1 and day 2 are enough to find most of its problems.</p>
+<p>Below are two pieces of code from real websites made with the help of an LLM. Both websites look very polished. I typed the code over and left out the names of the websites so that we can focus on the content in this exercise.</p>
+<ol type="1">
+<li>A command builder website made this job script for FastQC (a tool that makes a quality report for each fastq file, see the optional FastQC box on day 2). In the website, <code>{sample}</code> was shown in a different color, as a box to fill in. The website tells you to start it with <code>mkdir -p logs</code> and <code>sbatch run_fastqc.sh</code>. Predict what happens if you do exactly that, and check if you can find any problems in the script. Think of a check that you can test on your own computer, without FastQC</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fastqc</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=8</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=32G</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=12:00:00</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x_%j.out</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 8 <span class="at">--outdir</span> qc/ raw/{sample}_R1.fq.gz raw/{sample}_R2.fq.gz</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Done"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="2" type="1">
+<li>A website for saving commands shows this loop to run fastp on many samples. Compare it with the fastp loop from day 2. What is missing, and what would happen to your results?</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s <span class="kw">in</span> <span class="va">$(</span><span class="fu">cat</span> samples.txt<span class="va">)</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">fastp</span> <span class="at">-i</span> <span class="va">${s}</span>_R1.fq.gz <span class="at">-I</span> <span class="va">${s}</span>_R2.fq.gz <span class="at">-o</span> trim/<span class="va">${s}</span>_R1.fq.gz <span class="at">-O</span> trim/<span class="va">${s}</span>_R2.fq.gz <span class="at">-w</span> 8</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-answer callout-titled" title="Click me to see an answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Click me to see an answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>Question 1</strong></p>
 <ul>
 <li><strong><code>{sample}</code> is not filled in.</strong> On the website, <code>{sample}</code> is a box to fill in. In bash, it means nothing special, and bash leaves it as it is. You can test this with <code>echo</code> and <code>ls</code>, as on day 1:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> raw/{sample}_R1.fq.gz</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw/{sample}_R1.fq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> raw/{sample}_R1.fq.gz</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw/{sample}_R1.fq.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>On my computer, this prints:</p>
 <pre><code>raw/{sample}_R1.fq.gz
@@ -1298,7 +1506,7 @@ ls: cannot access 'raw/{sample}_R1.fq.gz': No such file or directory</code></pre
 <li><strong>The output folder is never made.</strong> The script makes no <code>qc/</code> folder, and FastQC doesn’t make it either. FastQC would stop with <code>[ERROR] Output dir qc/ does not exist</code>. Remember from day 2: make the output folder in the script, with <code>mkdir -p</code>.</li>
 <li><strong>No software is activated.</strong> There is no <code>conda activate</code> and no <code>module load</code>, so which FastQC runs (if any) depends on your terminal at the moment you submit the job. See the worked example above.</li>
 <li><strong>The resources are guesses.</strong> 32 GB of memory and 12 hours for two fastq files likely is too much. Asking for too much means a longer wait in the queue, and resources that others on Crunchomics can’t use. Run one sample and check what it used (the optional <code>sacct</code> box on day 2). Whether FastQC can even use 8 CPUs depends on the version: check <code>fastqc --help</code> for how many threads one file can use.</li>
-<li><strong><code>set -euo pipefail</code></strong> stops the script at the first error. Here that helps, because the job fails instead of reporting “Done”. But do you know why it is there? See the optional box on skipping samples above.</li>
+<li><strong><code>set -euo pipefail</code></strong> stops the script at the first error. Here that helps, because the job fails instead of reporting “Done”. But do you know why it is there? See the optional box on this line above.</li>
 <li><strong>The parts don’t fit together.</strong> In the log name, <code>%x</code> is replaced by the job name and <code>%j</code> by the job ID. So the script makes one log file per job, not one per sample. The log names and the single script say “one job for all samples”, but the command handles one sample at most. Each line looks fine on its own. Reading the script as a whole is what shows the problem.</li>
 </ul>
 <p>I typed this script over from a screenshot of the website. The file you get with its download button might be different, for example with a loop or with real sample names. I didn’t test that, because it needs an account, and I didn’t want to give my details to a website that I don’t know. But when a website shows you a script as ready to submit, and that script can’t work, that is a good sign not to trust the rest of the website too readily.</p>
@@ -1309,11 +1517,6 @@ ls: cannot access 'raw/{sample}_R1.fq.gz': No such file or directory</code></pre
 <li><strong><code>-w 8</code></strong> is the short form of <code>--thread 8</code> (we used <code>--thread 2</code> on day 2). Nothing in the snippet says where the 8 comes from. In a job script, it should match <code>--cpus-per-task</code>.</li>
 <li><strong>The input files must be in the folder where you run the loop.</strong> Our files are in <code>data/seq_project/</code>, one folder per sample, so this loop finds none of them. For this website the files might be well inside the working directory but that is not a habit I recommend. Instead, I recommend that you use a clean folder organization to separate different parts of the analysis.</li>
 </ul>
-<p><strong>Key points</strong></p>
-<ul>
-<li>A polished website says nothing about whether the code works</li>
-<li>The basics from day 1 and day 2 are enough to find most of these problems: <code>echo</code>, <code>ls</code>, output folders and a test run with one sample</li>
-</ul>
 </div>
 </div>
 </div>
@@ -1321,6 +1524,22 @@ ls: cannot access 'raw/{sample}_R1.fq.gz': No such file or directory</code></pre
 </div>
 </div>
 <p>The same goes for tutorials, blog posts and courses, including this one. I revised this tutorial with help from an LLM, and the <a href="https://github.com/ndombrowski/cli_workshop#use-of-ai-tools">readme of this course</a> describes how.</p>
+</section>
+</section>
+<section id="writing-down-your-use-of-an-llm-in-your-notebook" class="level2">
+<h2 class="anchored" data-anchor-id="writing-down-your-use-of-an-llm-in-your-notebook">Writing down your use of an LLM in your notebook</h2>
+<p>Being open about how you used an LLM is easiest if you write it down while you work, in the same notebook as your commands. Check first what your course or your research group allows. If you do use an LLM, add a short section to your <code>notes.md</code>, such as <code>## LLM use</code>. You don’t need to write down every question. Write down:</p>
+<ul>
+<li><strong>Which tool and which model, and when.</strong> Write down the model, not only the tool: the default model of a tool can change from one month to the next, and another model can give another answer to the same question</li>
+<li><strong>What you used it for</strong>, for example to explain error messages, or to write a first version of a loop</li>
+<li><strong>How you checked the answers</strong>, for example with the help page of the tool, or with a test on one sample</li>
+</ul>
+<p>An example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## LLM use</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>UvA AI Chat (model: <span class="dt">&lt;</span><span class="kw">model</span><span class="ot"> name</span><span class="dt">&gt;</span>), <span class="dt">&lt;</span><span class="kw">month</span><span class="ot"> and year</span><span class="dt">&gt;</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>Used for: explaining error messages from my SLURM jobs, and a first version of the loop in <span class="in">`scripts/fastp.sh`</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>Checked with: <span class="in">`fastp --help`</span> of fastp 1.4.0, and a test run on one sample before I ran the loop on all samples</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="further-reading" class="level2">
 <h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
@@ -1777,7 +1996,7 @@ Auslander, Noam. 2026. <span>“Ten Simple Rules for Responsible Use of <span>AI
     </div>   
     <div class="nav-footer-center">
 <p>© 2024-2026 Nina Dombrowski, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
-Last modified: 2026-11-05</p>
+Last modified: 2026-11-13</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ndombrowski/cli_workshop/blob/main/source/llm_usage.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/ndombrowski/cli_workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
