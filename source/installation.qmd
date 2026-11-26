@@ -142,7 +142,7 @@ On my computer (WSL with Ubuntu), this prints:
 /bin/bash
 ```
 
-Your output may look a bit different. What matters is that you see a line that ends with `bash` or `zsh` (for example `/bin/zsh` on a newer Mac). If you see this, your terminal works and Check 1 is complete.
+Your output may look a bit different. What matters is that you see `bash` or `zsh` at the end of the line, for example `/bin/zsh` on a newer Mac or `/bin/bash.exe` in MobaXterm. If you see this, your terminal works and Check 1 is complete.
 
 ## Step 4: Check 2, log in to Crunchomics
 
