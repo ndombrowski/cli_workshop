@@ -6,9 +6,12 @@ toc-depth: 2
 
 ## An example notebook
 
-If you want to see what documented code can look like, have a look at [an example project](https://github.com/ndombrowski/cli_workshop/tree/main/example_doc) that I made for the analysis we do in this tutorial. It is a folder on GitHub with a `README.md`, a notebook and the job scripts. You can think of the notebook as a cleaned-up version of the notes.md file that you kept during the workshop.
+If you want to see what documented code can look like, I made two examples for the analysis we do in this tutorial:
 
-The link above shows you:
+-   [My own notes from the workshop](https://github.com/ndombrowski/cli_workshop/blob/main/example_doc/notes.md): a `notes.md` file like the one you kept during the two days. Its headings follow the notebook checkpoints, so you can compare it with your own notes section by section. Your notes will look different, and that is fine, as long as future you understands them.
+-   [An example project](https://github.com/ndombrowski/cli_workshop/tree/main/example_doc): the same analysis, written up as I would share it with others. It is a folder on GitHub with a `README.md`, a notebook and the job scripts. You can think of the notebook as a cleaned-up version of the notes.
+
+Start with the notes, then look at the example project. The example project shows you:
 
 -   How I use GitHub to make my code available to others
 -   How I organize a project folder, with a `README.md` file that explains what is in the folder and where to start
@@ -16,7 +19,7 @@ The link above shows you:
 
 In the example, the notebook has its own folder, `notebook/`, next to the `scripts/` folder. In the tutorial, you kept your `notes.md` directly in `data_analysis/`. Both work. A separate folder keeps a bigger project tidy, but all commands still run from the project folder itself.
 
-The example also leaves out some steps that you wrote down during the workshop. This is on purpose. In the workshop, you worked on two computers: you downloaded the data on your own computer and copied it to Crunchomics with `scp`. In the example, I download the data directly on Crunchomics, so everything runs in one place. That is why the example has no `# On my computer` or `# On Crunchomics` comments, no `ssh` and `scp` commands, and no "Setting up on Crunchomics" section. I also moved a few steps: the line counts from day 1 and the `samples.txt` list are both part of "Looking at the data", because I like to make all list files and first checks in one place. In your own notes, keep the location comments whenever you work on more than one computer.
+If you put my notes next to the notebook, you see what changes when notes become a notebook for others. In the notes, I worked on two computers, like you did. In the notebook, I download the data directly on Crunchomics, so everything runs in one place. That is why the notebook has no `# On my computer` or `# On Crunchomics` comments, no `ssh` and `scp` commands, and no "Setting up on Crunchomics" section. I also moved a few steps: the line counts from day 1 and the `samples.txt` list are both part of "Looking at the data", because I like to make all list files and first checks in one place. In your own notes, keep the location comments whenever you work on more than one computer.
 
 This is just one example to get you started. Your own notebook might look different, depending on your needs.
 

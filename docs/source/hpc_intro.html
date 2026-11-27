@@ -374,8 +374,8 @@ ul.task-list li input[type="checkbox"] {
 <li>The analyses run on the <strong>compute nodes</strong>. These computers have many more CPUs and much more memory.
 <ul>
 <li>A <strong>CPU</strong> is what does the calculations, so more CPUs means more work can get done at the same time.</li>
-<li><strong>Memory (RAM)</strong> is the working space a program uses while it runs.</li>
-<li>Memory is not the same as storage, which is where your files are kept.</li>
+<li><strong>Memory (RAM)</strong> is the working space a program uses while it runs. The program loads the data it works on into memory, so larger datasets often need more memory. When the program stops, its memory is free again for the next program.</li>
+<li>Memory is not the same as <strong>storage</strong>. Storage is where your files are kept, also after a program stops. You can compare memory to your lab bench and storage to the freezer: you can only work on as much as fits on your bench, and you clear the bench when you are done, but your samples stay in the freezer. Both are measured in gigabytes (GB), so it is easy to mix them up.</li>
 </ul></li>
 <li>In between is <strong>SLURM</strong>, a <strong>workload manager</strong> (also called a <strong>scheduler</strong>) that is used on many large HPCs. You send your analysis to SLURM as a <strong>job</strong>, and SLURM runs it on a compute node. In the figure, this is the arrow “Submit to queue”. <code>sbatch</code> and <code>srun</code> are the two commands that send a job to SLURM. We use both on the next page. SLURM does three things:
 <ul>
@@ -873,7 +873,7 @@ ul.task-list li input[type="checkbox"] {
     </div>   
     <div class="nav-footer-center">
 <p>© 2024-2026 Nina Dombrowski, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
-Last modified: 2026-10-14</p>
+Last modified: 2026-11-27</p>
 <div class="toc-actions"><ul><li><a href="https://github.com/ndombrowski/cli_workshop/blob/main/source/hpc_intro.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/ndombrowski/cli_workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;

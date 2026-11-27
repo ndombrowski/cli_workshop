@@ -21,6 +21,7 @@ Start with the notebook. It describes every step of the analysis, in the order i
 ```
 example_doc/
 ├── README.md                 # this file
+├── notes.md                  # my notes from the workshop, before the clean-up
 ├── notebook/
 │   └── example_notebook.qmd  # all the code I ran, with notes on the results
 └── scripts/
@@ -58,3 +59,10 @@ make them again by running the code. What matters is the code, and the notes on 
 
 The notebook lives in its own folder to keep the project tidy. In the tutorial, you kept your
 `notes.md` directly in `data_analysis/`, which works just as well for a small project.
+
+## My notes from the workshop
+
+[notes.md](notes.md) is the notebook I kept while I worked through the tutorial, before I cleaned it
+up into the notebook above. It follows the notebook checkpoints of the tutorial, so you can compare it
+with your own `notes.md`. It still has the steps that the notebook leaves out, such as logging in with
+`ssh` and copying the data with `scp`.

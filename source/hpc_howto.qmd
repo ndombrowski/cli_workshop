@@ -50,6 +50,8 @@ ssh uvanetid@omics-h0.science.uva.nl
 
 You did the same during the [Before you start](installation.qmd) checks. After logging in, the prompt changes: it now shows your UvAnetID and `omics-h0`. Every command you type now runs on Crunchomics, not on your own computer.
 
+As on day 1, keep `notes.md` open on your own computer and add commands as you go. You copy them from the terminal that is logged in to Crunchomics, in the same way as on day 1. Since you now work on two computers, your notebook needs to say **where** each command ran. Start code blocks where you switch terminals with a comment: `# On my computer` or `# On Crunchomics`.
+
 ::: callout-important
 
 ## Important tips for connecting
@@ -224,11 +226,7 @@ The quotes stop the shell on your own computer from looking for these files, so 
 :::
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Setting up on Crunchomics"}
-Today you keep writing in the same `notes.md` on your own computer. You copy the commands from the terminal that is logged in to Crunchomics into it.
-
-Since you now work on two computers, your notebook needs to say **where** each command ran. Start code blocks where you switch terminals with a comment: `# On my computer` or `# On Crunchomics`.
-
-Add a new heading `## Setting up on Crunchomics`, and below it:
+Put the commands from this part under a heading `## Setting up on Crunchomics`. Check that each code block says where it ran (`# On my computer` or `# On Crunchomics`), and that the section has:
 
 1.  The command you used to log in
 2.  The account setup with `omics_install_script`, with a note that this is only needed once. You can also add a `#` in front of that line of code to not accidentally run it again.
@@ -332,7 +330,7 @@ Here's what each part means:
 -   `srun`: tells SLURM that you want to run something on a compute node, with the resources that follow
 -   `--ntasks=1`: run the command once. A **task** is one copy of your command. Without this option, SLURM can start more than one copy, and you would see "Hello world" twice
 -   `--cpus-per-task=1`: request 1 CPU for that task
--   `--mem=1G`: request 1 GB of memory
+-   `--mem=1G`: request 1 GB of memory. If the job needs more memory than this, SLURM stops it. You then see an error message that contains `oom-kill` (OOM stands for "out of memory"), and the job gets the state `OUT_OF_MEMORY`
 -   `--time=00:10:00`: set a maximum run time of 10 minutes (hours:minutes:seconds). If the job takes longer, SLURM stops it
 -   `echo "Hello world"`: the actual command to run
 
@@ -394,9 +392,25 @@ It is a good habit to look at the outputs of whatever software you run, not only
 cat results/seqkit/stats_raw.txt
 ```
 
-The output should look like this:
+The output should look close to this:
 
 ![](../img/seqkit_out.png){width="100%" fig-align="left"}
+
+::: {.callout-tip title="Tip: Make wide tables easier to read (optional)" collapse="true"}
+The seqkit table has 17 columns. In a narrow terminal window, `cat` wraps each row over several lines, and the columns don't line up. Two commands help:
+
+```{bash}
+# Line up the columns, and scroll through the table without wrapping the rows
+column -t results/seqkit/stats_raw.txt | less -S
+```
+
+-   `column -t` adds spaces so that every column starts at the same position (`-t` stands for *table*)
+-   `| less -S` opens the result in `less`, which you know from day 1. `-S` keeps each row on one line. Use the ← / → arrow keys to see the other columns
+
+`column` only changes what you see on the screen. The file itself stays the same.
+
+Remember to press `q` to close `less`. If your terminal seems stuck and shows `(END)` or `:` at the bottom, you are still inside `less`. Press `q` to get back to the prompt.
+:::
 
 The most useful columns for us are:
 
@@ -410,18 +424,21 @@ The most useful columns for us are:
 :::
 
 ::: {.callout-question .callout-warning collapse="false" title="Exercise"}
-1.  On day 1, we counted the lines in each fastq file (`results/counts/line_counts.txt` on your own computer). Use this to work out how many reads `Sample-DUMMY1_R2.fastq.gz` has. Does this match `num_seqs` in the seqkit table?
+1.  On day 1, we counted the lines in each fastq file. On your own computer, look at `results/counts/line_counts.txt` with `cat`. How many reads does `Sample-DUMMY1_R2.fastq.gz` have? Does this match `num_seqs` in the seqkit table?
 2.  Use `grep` to print only the rows for the R1 and the R2 file of `Sample-DUMMY1`. Compare their `num_seqs`. What do you notice?
-3.  Use `cut` to print only the columns `file` and `num_seqs` of the table. Is what you noticed in question 2 true for all samples?
+3.  Use `cut` to print only the columns `file` and `num_seqs` of the table. Is what you noticed in question 2 true for all samples? Hint: you can give `-f` several field numbers, separated by a comma (for example `-f2,5`). `cut` splits at tabs by default, so you don't need `-d` here.
 
 ::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
 ```{bash}
 # Question 1:
-# On your own computer: find the file name, plus the line after it (-A 1), which holds the count
+# On your own computer: print the line counts from day 1
+cat results/counts/line_counts.txt
+
+# A faster way with many files: find the file name, plus the line after it (-A 1), which holds the count
 grep -A 1 "Sample-DUMMY1_R2.fastq.gz" results/counts/line_counts.txt
 
 # Let bash divide the number of lines by 4
-# Here, we use the command substitution for our previous command and combine it with tail -n 1 
+# Here, we use the command substitution for our previous command and combine it with tail -n 1
 # to only extract the counts themselves
 echo $(( $(grep -A 1 "Sample-DUMMY1_R2.fastq.gz" results/counts/line_counts.txt | tail -n 1) / 4 ))
 
@@ -438,7 +455,7 @@ grep "Sample-DUMMY1" results/seqkit/stats_raw.txt
 cut -f1,4 results/seqkit/stats_raw.txt
 ```
 
-In `line_counts.txt`, each file name and its count are on two separate lines. A plain `grep` only prints the line with the file name. The option `-A 1` (*after*) also prints the line after each match, which holds the count. With 8 files, you can also just read the whole file with `cat`. With 100 files, `grep` finds the right line much faster.
+With 8 files, reading the whole file with `cat` works fine. With 100 files, `grep` finds the right line much faster. In `line_counts.txt`, each file name and its count are on two separate lines. A plain `grep` only prints the line with the file name. The option `-A 1` (*after*) also prints the line after each match, which holds the count.
 
 For question 1: each read takes up 4 lines in a fastq file, so the number of reads is the number of lines divided by 4. `Sample-DUMMY1_R2.fastq.gz` has 179,384 lines, which is 44,846 reads. seqkit reports the same number. When two different methods give the same answer, we can trust the result a lot more.
 
@@ -604,9 +621,11 @@ In the job script above:
 -   `echo` and `date`: print messages with the time, so that you can follow the progress of the job in the log file
 -   `seqkit stats ...`: the actual analysis that runs on the compute node
 
-Notice that the `#SBATCH` lines start with `#`? For bash, these lines are comments. Only SLURM reads them.
+Did you notice that the `#SBATCH` lines start with `#`? When bash runs the script, it treats these lines as comments and skips them. SLURM reads them earlier, when you submit the script with `sbatch`, and uses them to set up the job.
 
-**Important**: Generate the logs folder in which we safe the output and error files before you run any sbatch script as SLURM doesn't create these folder itself.
+Keep all `#SBATCH` lines at the top of the script, directly below the shebang. SLURM stops reading them at the first line that is a real command.
+
+**Important**: Create the folder for the output and error files before you run an `sbatch` script, as we did with `logs` in Step 1. On Crunchomics, SLURM makes a missing log folder for you. On other HPCs this may not happen, and you may end up without log files. Making the folder yourself is a good habit that works everywhere.
 
 #### Step 4: Submit and monitor your job
 
@@ -670,11 +689,10 @@ Always cancel jobs that run incorrectly or that you no longer need. This frees r
 :::
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Read statistics with seqkit"}
-Add a new heading `## Read statistics with seqkit` to `notes.md`, and below it:
+Put the commands from this part under a heading `## Read statistics with seqkit`. Check that the section has:
 
 1.  Which tool you used, and which version. Run `seqkit version` to find out, and write the version in the comment above the command
 2.  The `sbatch` command, with a comment that names the script and the file it makes. Below the code block, write down the job ID that `sbatch` printed (`Submitted batch job ...`). The job ID is also part of the names of the log files, so with it you can find the logs of this run later
-3.  Below the code block, one line: does the number of reads of `Sample-DUMMY1_R2` match your count from day 1?
 
 You don't need to copy the content of the job script into your notebook. It is saved in `scripts/seqkit.sh`, and at the end of the day, we copy it to your own computer.
 :::
@@ -703,7 +721,7 @@ Here:
 
 -   `-j 379723`: show the information for job 379723
 -   `--format=...`: choose which columns to show. The most useful ones are:
-    -   `State`: whether the job finished successfully (COMPLETED) or not (e.g. FAILED, CANCELLED, TIMEOUT)
+    -   `State`: whether the job finished successfully (COMPLETED) or not (e.g. FAILED, CANCELLED, TIMEOUT, OUT_OF_MEMORY)
     -   `Elapsed`: how long the job ran
     -   `MaxRSS`: the maximum amount of memory the job used. Compare this with the memory you requested with `--mem`
     -   `NCPUS`: the number of CPUs the job had
@@ -899,7 +917,7 @@ You should see two environments in the list: `base` and `fastp_1.4.0`. The fastp
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Installing fastp"}
 Software gets its own place in your notebook: near the **top**, below the short description. Someone who wants to repeat your analysis then sees right away what they need to install first.
 
-Add a heading `## Software` below the description at the top of `notes.md`, and below it:
+Move the commands from this part to a heading `## Software` below the description at the top of `notes.md`. Check that the section has:
 
 1.  The tools that were already installed on Crunchomics, with their version (seqkit)
 2.  Where you installed Miniforge, which conda version you got, and that you ran `conda init` (only needed once)
@@ -932,6 +950,12 @@ cd /zfs/omics/personal/$USER/data_analysis
 fastp --help
 ```
 
+fastp has many options, so its help page is long. You don't need to read all of it. For now, look only for the options for the input and output files. Most help pages put the important parts at the top. The first line usually starts with `usage:` and shows how the command is built. The options that you almost always need, such as the input and output files, are often listed first. For fastp, these are the first four options: `-i`, `-o`, `-I` and `-O`. Some tools also show an example command, at the top or at the end of the help page.
+
+If the help page is too much, check whether the tool has an online manual. Many bioinformatics tools have one, often on GitHub. For fastp, the [README on GitHub](https://github.com/OpenGene/fastp) starts with a short example for paired-end data and then explains each group of options in plain sentences.
+
+Keep in mind that an online manual usually describes the newest version of a tool, while the help page describes the version you installed. If the two disagree about an option or a default, trust the help page.
+
 Now let's run fastp on Sample-DUMMY1:
 
 ```{bash}
@@ -958,6 +982,22 @@ Here:
 -   `-i` and `-I`: the R1 and R2 input files
 -   `-o` and `-O`: where to write the trimmed R1 and R2 files
 -   `--thread 2`: let fastp use 2 CPUs, the same number that we requested from SLURM with `--cpus-per-task=2`
+
+::: {.callout-tip title="Tip: Write long commands in your notebook first" collapse="false"}
+Typing a long command straight into the terminal is error-prone. One typo in a file name, and you have to find it in a wall of text. For long commands, I turn the day 1 habit around: I first write the command in `notes.md`, read it through, and then copy it into the terminal that is logged in to Crunchomics (see "Tip: Copying commands from the terminal" on day 1 for how to paste).
+
+This has a few advantages:
+
+-   In a text editor, you can click anywhere in the command and fix a typo
+-   You see the whole command at once before you run it
+-   The command is already in your notebook. If it fails, fix it in `notes.md` and paste it again. Don't keep the broken version
+
+When you paste a command that is split over several lines, check that every line except the last ends with `\`. If one is missing, bash runs the lines above it as a command on its own. Then it tries to run the remaining lines as a second command, and gives an error such as `-o: command not found`.
+
+If nothing happens after pasting, press Enter once more.
+
+Later on this page, we put long commands into a script file. That is the more permanent way to deal with them.
+:::
 
 When fastp is done, it prints a summary to the screen. It shows, for example, how many reads there were before and after filtering.
 
@@ -1152,8 +1192,7 @@ Also check that none of the files is empty (a size of 0 in the `ls -l` output), 
 
 ::: {.callout-question .callout-warning collapse="false" title="Exercise"}
 1.  Copy the 4 HTML reports to your own computer and open the report for Sample-DUMMY1. Remember that on your computer you can use `explorer.exe .` (Windows) and `open .` to open the folder you are to get easy access to the HTMLs you just downloaded.
-2.  On day 1, we counted the lines in each fastq file (`results/counts/line_counts.txt` on your own computer). How many reads did Sample-DUMMY1 have before filtering? Does this match the number in the fastp report?
-3.  Count the lines in `results/fastp/Sample-DUMMY1_R1.trimmed.fastq.gz` on Crunchomics. How many reads are left after filtering?
+2.  Count the lines in `results/fastp/Sample-DUMMY1_R1.trimmed.fastq.gz` on Crunchomics. How many reads are left after filtering?
 
 ::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
 ```{bash}
@@ -1165,17 +1204,11 @@ scp 'username@omics-h0.science.uva.nl:/home/username/personal/data_analysis/resu
 ls -l results/fastp
 
 # Question 2:
-# On your own computer we get 179 384
-grep -A 1 "Sample-DUMMY1" results/counts/line_counts.txt
-
-# Question 3:
 # On Crunchomics we get 177 400
 zcat results/fastp/Sample-DUMMY1_R1.trimmed.fastq.gz | wc -l
 ```
 
-For question 2: each read takes up 4 lines in a fastq file, so the number of reads is the number of lines divided by 4. For example, `Sample-DUMMY1_R2.fastq.gz` has 179 384 lines, which is 44 846 reads. R1 and R2 of the same sample always have the same number of reads. The fastp report shows the number of reads before filtering for R1 and R2 together, so you should find twice this number there.
-
-For question 3: the number should be the same as, or smaller than, before filtering. Compare it with the number of reads after filtering in the fastp report. For my run, I see 177 400 lines. This means that we now work with 44 350 reads, telling us that fastp removed 496 read pairs.
+For question 2: the number should be the same as, or smaller than, before filtering (44 846 reads per file for Sample-DUMMY1, from the seqkit exercise). For my run, I see 177 400 lines. Each read takes up 4 lines, so we now work with 44 350 reads, telling us that fastp removed 496 read pairs. Compare this with the number of reads after filtering in the fastp report. The report counts the reads of R1 and R2 together, so you should find twice this number there.
 :::
 :::
 
@@ -1185,12 +1218,12 @@ So far, you got every job script from this page. Now it is your turn. We want th
 
 You don't need to start from an empty file. A good way to write a new job script is to copy one that works, and change only what is different.
 
-::: {.callout-question .callout-warning collapse="false" title="Exercise"}
+::: {.callout-question .callout-warning collapse="false" title="Exercise (advanced, if you have time)"}
 1.  Make a copy of `scripts/seqkit.sh` called `scripts/seqkit_trimmed.sh`
 2.  Open the copy with `nano` and change it, so that it runs `seqkit stats` on the 8 trimmed fastq files in `results/fastp`, and writes the table to `results/seqkit/stats_trimmed.txt`. Which lines do you need to change? Think about the input, the output, the job name and the names of the log files
 3.  Before you submit the script, use `ls` to check that your input path matches exactly the 8 trimmed fastq files, and nothing else
 4.  Submit the script, and check the log files and the output table. How many lines do you expect in `stats_trimmed.txt`?
-5.  Find `num_seqs` for `Sample-DUMMY1_R1.trimmed.fastq.gz` in the new table. Does it match the number of reads that you counted in question 3 of the Step 6 exercise?
+5.  Find `num_seqs` for `Sample-DUMMY1_R1.trimmed.fastq.gz` in the new table. Does it match the number of reads that you counted in question 2 of the Step 6 exercise?
 
 ::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
 ```{bash}
@@ -1259,17 +1292,17 @@ For question 5: in the Step 6 exercise, `Sample-DUMMY1_R1.trimmed.fastq.gz` had 
 :::
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Quality filtering with fastp"}
-Add a new heading `## Quality filtering with fastp` to `notes.md`, and below it:
+Put the commands from this part under a heading `## Quality filtering with fastp`. Check that the section has:
 
-1.  One code block with comments: the command that made `samples.txt` and its check, the `sbatch` command with the name of the script, the checks on the output, the `scp` command that copied the reports (remember: `# On my computer`), and the `sbatch` command for `seqkit_trimmed.sh`
+1.  One code block with comments: the command that made `samples.txt` and its check, the `sbatch` command with the name of the script, the checks on the output, the `scp` command that copied the reports (remember: `# On my computer`). If you did Step 7, also the `sbatch` command for `seqkit_trimmed.sh`
 2.  Below the code block: the job ID, and in one line what you expected and what you saw in the checks
 3.  From the fastp report: how many reads Sample-DUMMY1 had before and after filtering
 
-The test run on one sample was a detour, so you don't need its commands. One sentence on what it taught you is enough, for example that fastp writes its reports to `fastp.html` and `fastp.json` unless you give other names.
+The test run on one sample was a detour, so you can remove its commands. One sentence on what it taught you is enough, for example that fastp writes its reports to `fastp.html` and `fastp.json` unless you give other names.
 :::
 
 ::: {.callout-tip title="Tip: Comparing reads before and after trimming (optional)" collapse="true"}
-In Step 7, you made the same table for the trimmed reads as for the raw reads. Both tables have many columns, which makes them hard to compare by eye. On day 1, we used `cut` to select columns. Here, we take a brief look into **awk**, a small programming language for working with tables in text files. awk reads a file line by line, splits each line into columns, and lets us choose what to do with each line.
+In Step 7, you made the same table for the trimmed reads as for the raw reads (`results/seqkit/stats_trimmed.txt`). If you skipped Step 7, do it first, because this box needs that table. Both tables have many columns, which makes them hard to compare by eye. On day 1, we used `cut` to select columns. Here, we take a brief look into **awk**, a small programming language for working with tables in text files. awk reads a file line by line, splits each line into columns, and lets us choose what to do with each line.
 
 Let's print the file name, the number of reads and the average read length (columns 1, 4 and 7) of both tables:
 
@@ -1323,7 +1356,8 @@ mkdir -p scripts
 # Replace both instances of 'username' with your UvAnetID
 scp 'username@omics-h0.science.uva.nl:/home/username/personal/data_analysis/scripts/*.sh' scripts/
 
-# Check: we expect seqkit.sh, fastp.sh and seqkit_trimmed.sh from today
+# Check: we expect seqkit.sh and fastp.sh from today,
+# seqkit_trimmed.sh, if you did Step 7,
 # and count_lines.sh, if you made it on day 1
 ls -l scripts
 ```
@@ -1331,12 +1365,12 @@ ls -l scripts
 As in the fastp exercise, the quotes around the path stop your own computer from using the wildcard, so that Crunchomics can use it to find the files.
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Tidy your notebook (day 2)"}
-1.  Add the `scp` command that copied the scripts to your notebook
+1.  Check that your notebook has the `scp` command that copied the scripts
 2.  Update the description at the top of `notes.md`, so that it covers both days
 3.  Check that your notebook explains every file and folder in your project on Crunchomics. Run these inside `~/personal/data_analysis`: `ls`, `ls results/*` and `ls scripts logs`. Can you tell which log file belongs to which job?
 :::
 
-After the workshop, compare your notebook with my [example notebook](example_doc.qmd). What does it have that yours doesn't? Is there anything you want to add?
+After the workshop, compare your notebook with [my own notes from the workshop](https://github.com/ndombrowski/cli_workshop/blob/main/example_doc/notes.md), and then with my [example notebook](example_doc.qmd). What do they have that yours doesn't? Is there anything you want to add?
 
 You now know enough to write and, just as important, to check your own code. Many of you will also use AI chat tools such as ChatGPT or UvA AI Chat for coding. On the page [Using LLMs](llm_usage.qmd), I describe how I suggest you use them: as a tutor that explains code, and always with the checks from these two days. You can read it after the workshop, at your own pace.
 

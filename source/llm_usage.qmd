@@ -242,6 +242,8 @@ In the optional box at the end of the fastp section on day 2, we used this awk c
 awk -F'\t' 'FNR > 1 {print $1, $4, $7}' results/seqkit/stats_raw.txt results/seqkit/stats_trimmed.txt
 ```
 
+The second table, `stats_trimmed.txt`, comes from Step 7 of the fastp section. If you skipped Step 7 and want to run the command yourself, do Step 7 first.
+
 1.  Paste the command into UvA AI Chat (or another chat tool that you are allowed to use) and ask it to explain each part. This exercise is about practicing checking an answer from an LLM, not about getting the code answer.
 2.  Pick one thing the explanation claims, for example what `FNR > 1` does. How can you check this claim yourself, with the commands from day 1?
 

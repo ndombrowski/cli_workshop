@@ -214,7 +214,7 @@
 \makeatletter
 \makeatother
 \makeatletter
-\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[enhanced, sharp corners, borderline west={3pt}{0pt}{shadecolor}, interior hidden, breakable, frame hidden, boxrule=0pt]}{\end{tcolorbox}}\fi
+\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[breakable, frame hidden, enhanced, boxrule=0pt, interior hidden, borderline west={3pt}{0pt}{shadecolor}, sharp corners]}{\end{tcolorbox}}\fi
 \makeatother
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -331,7 +331,14 @@ checks. After logging in, the prompt changes: it now shows your UvAnetID
 and \texttt{omics-h0}. Every command you type now runs on Crunchomics,
 not on your own computer.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important tips for connecting}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-important-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-important-color!10!white]
+As on day 1, keep \texttt{notes.md} open on your own computer and add
+commands as you go. You copy them from the terminal that is logged in to
+Crunchomics, in the same way as on day 1. Since you now work on two
+computers, your notebook needs to say \textbf{where} each command ran.
+Start code blocks where you switch terminals with a comment:
+\texttt{\#\ On\ my\ computer} or \texttt{\#\ On\ Crunchomics}.
+
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-important-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important tips for connecting}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-important-color!10!white]
 
 \begin{itemize}
 \tightlist
@@ -348,7 +355,7 @@ not on your own computer.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Viewing graphical output with ssh -X (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Viewing graphical output with ssh -X (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 Some programs on the HPC can open a window, for example to show a plot
 or a PDF. To see such windows on your own computer, log in with the
@@ -550,7 +557,7 @@ that the files arrived:
 \end{Highlighting}
 \end{Shaded}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Moving data from the HPC to your own computer (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Moving data from the HPC to your own computer (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 You can also copy results from the HPC to your own computer. For this,
 you switch source and destination. For example, to copy a single
@@ -577,7 +584,7 @@ sequencing file from Crunchomics:
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Moving files with wildcards (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Moving files with wildcards (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 We can also copy several files at once with a wildcard. Then
 \texttt{scp} copies only the files, not the folders they are in.
@@ -618,19 +625,12 @@ often works in bash, but zsh (the default shell on a Mac) stops with
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Setting up on Crunchomics}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Setting up on Crunchomics}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
-Today you keep writing in the same \texttt{notes.md} on your own
-computer. You copy the commands from the terminal that is logged in to
-Crunchomics into it.
-
-Since you now work on two computers, your notebook needs to say
-\textbf{where} each command ran. Start code blocks where you switch
-terminals with a comment: \texttt{\#\ On\ my\ computer} or
-\texttt{\#\ On\ Crunchomics}.
-
-Add a new heading \texttt{\#\#\ Setting\ up\ on\ Crunchomics}, and below
-it:
+Put the commands from this part under a heading
+\texttt{\#\#\ Setting\ up\ on\ Crunchomics}. Check that each code block
+says where it ran (\texttt{\#\ On\ my\ computer} or
+\texttt{\#\ On\ Crunchomics}), and that the section has:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -755,7 +755,7 @@ replaces \texttt{\$USER} with your user name:
 \end{Highlighting}
 \end{Shaded}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Don't overwrite environment variables}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-important-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-important-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-important-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Don't overwrite environment variables}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-important-color!10!white]
 
 Environment variables are written in capitals. Besides \texttt{USER},
 there are, for example, \texttt{HOME} (the path to your home directory)
@@ -816,7 +816,10 @@ Here's what each part means:
 \item
   \texttt{-\/-cpus-per-task=1}: request 1 CPU for that task
 \item
-  \texttt{-\/-mem=1G}: request 1 GB of memory
+  \texttt{-\/-mem=1G}: request 1 GB of memory. If the job needs more
+  memory than this, SLURM stops it. You then see an error message that
+  contains \texttt{oom-kill} (OOM stands for ``out of memory''), and the
+  job gets the state \texttt{OUT\_OF\_MEMORY}
 \item
   \texttt{-\/-time=00:10:00}: set a maximum run time of 10 minutes
   (hours:minutes:seconds). If the job takes longer, SLURM stops it
@@ -851,7 +854,7 @@ to queue again. How long you wait depends on how busy Crunchomics is and
 on how many resources you ask for. Small and short jobs often start
 sooner.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-important-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-important-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-important-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-important-color!10!white]
 
 Jobs started with \texttt{srun} stop if you lose the connection to the
 HPC, for example when you close your laptop. For longer jobs, use
@@ -943,9 +946,43 @@ ran correctly:
 \end{Highlighting}
 \end{Shaded}
 
-The output should look like this:
+The output should look close to this:
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{../img/seqkit_out.png}\hfill
+
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Make wide tables easier to read (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
+
+The seqkit table has 17 columns. In a narrow terminal window,
+\texttt{cat} wraps each row over several lines, and the columns don't
+line up. Two commands help:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Line up the columns, and scroll through the table without wrapping the rows}
+\ExtensionTok{column} \AttributeTok{{-}t}\NormalTok{ results/seqkit/stats\_raw.txt }\KeywordTok{|} \FunctionTok{less} \AttributeTok{{-}S}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{column\ -t} adds spaces so that every column starts at the
+  same position (\texttt{-t} stands for \emph{table})
+\item
+  \texttt{\textbar{}\ less\ -S} opens the result in \texttt{less}, which
+  you know from day 1. \texttt{-S} keeps each row on one line. Use the ←
+  / → arrow keys to see the other columns
+\end{itemize}
+
+\texttt{column} only changes what you see on the screen. The file itself
+stays the same.
+
+Remember to press \texttt{q} to close \texttt{less}. If your terminal
+seems stuck and shows \texttt{(END)} or \texttt{:} at the bottom, you
+are still inside \texttt{less}. Press \texttt{q} to get back to the
+prompt.
+
+\end{tcolorbox}
 
 The most useful columns for us are:
 
@@ -965,7 +1002,7 @@ The most useful columns for us are:
   \texttt{GC(\%)}: the percentage of G and C bases
 \end{itemize}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: FastQC for visual quality reports (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: FastQC for visual quality reports (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 \texttt{seqkit\ stats} gives us summary numbers, which might not be
 enough to accurately assess our data. Another very common tool for a
@@ -981,16 +1018,16 @@ ourselves.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  On day 1, we counted the lines in each fastq file
-  (\texttt{results/counts/line\_counts.txt} on your own computer). Use
-  this to work out how many reads \texttt{Sample-DUMMY1\_R2.fastq.gz}
-  has. Does this match \texttt{num\_seqs} in the seqkit table?
+  On day 1, we counted the lines in each fastq file. On your own
+  computer, look at \texttt{results/counts/line\_counts.txt} with
+  \texttt{cat}. How many reads does \texttt{Sample-DUMMY1\_R2.fastq.gz}
+  have? Does this match \texttt{num\_seqs} in the seqkit table?
 \item
   Use \texttt{grep} to print only the rows for the R1 and the R2 file of
   \texttt{Sample-DUMMY1}. Compare their \texttt{num\_seqs}. What do you
@@ -998,7 +1035,10 @@ ourselves.
 \item
   Use \texttt{cut} to print only the columns \texttt{file} and
   \texttt{num\_seqs} of the table. Is what you noticed in question 2
-  true for all samples?
+  true for all samples? Hint: you can give \texttt{-f} several field
+  numbers, separated by a comma (for example \texttt{-f2,5}).
+  \texttt{cut} splits at tabs by default, so you don't need \texttt{-d}
+  here.
 \end{enumerate}
 
 \begin{quote}
@@ -1007,11 +1047,14 @@ ourselves.
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Question 1:}
-\CommentTok{\# On your own computer: find the file name, plus the line after it ({-}A 1), which holds the count}
+\CommentTok{\# On your own computer: print the line counts from day 1}
+\FunctionTok{cat}\NormalTok{ results/counts/line\_counts.txt}
+
+\CommentTok{\# A faster way with many files: find the file name, plus the line after it ({-}A 1), which holds the count}
 \FunctionTok{grep} \AttributeTok{{-}A}\NormalTok{ 1 }\StringTok{"Sample{-}DUMMY1\_R2.fastq.gz"}\NormalTok{ results/counts/line\_counts.txt}
 
 \CommentTok{\# Let bash divide the number of lines by 4}
-\CommentTok{\# Here, we use the command substitution for our previous command and combine it with tail {-}n 1 }
+\CommentTok{\# Here, we use the command substitution for our previous command and combine it with tail {-}n 1}
 \CommentTok{\# to only extract the counts themselves}
 \BuiltInTok{echo} \VariableTok{$((} \VariableTok{$(}\FunctionTok{grep} \AttributeTok{{-}A}\NormalTok{ 1 }\StringTok{"Sample{-}DUMMY1\_R2.fastq.gz"}\NormalTok{ results/counts/line\_counts.txt }\KeywordTok{|} \FunctionTok{tail} \AttributeTok{{-}n}\NormalTok{ 1}\VariableTok{)} \OperatorTok{/} \DecValTok{4} \VariableTok{))}
 
@@ -1029,12 +1072,12 @@ ourselves.
 \end{Highlighting}
 \end{Shaded}
 
-In \texttt{line\_counts.txt}, each file name and its count are on two
+With 8 files, reading the whole file with \texttt{cat} works fine. With
+100 files, \texttt{grep} finds the right line much faster. In
+\texttt{line\_counts.txt}, each file name and its count are on two
 separate lines. A plain \texttt{grep} only prints the line with the file
 name. The option \texttt{-A\ 1} (\emph{after}) also prints the line
-after each match, which holds the count. With 8 files, you can also just
-read the whole file with \texttt{cat}. With 100 files, \texttt{grep}
-finds the right line much faster.
+after each match, which holds the count.
 
 For question 1: each read takes up 4 lines in a fastq file, so the
 number of reads is the number of lines divided by 4.
@@ -1054,7 +1097,7 @@ of reads, so we can safely continue with the next steps of our analysis.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Working interactively on a compute node (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Working interactively on a compute node (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 Sometimes you want to try out several commands after each other on a
 compute node, for example to test a new tool. Instead of putting
@@ -1102,7 +1145,7 @@ them.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Keeping srun jobs running with screen (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Keeping srun jobs running with screen (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 \texttt{srun} has two downsides for jobs that run for a long time: you
 can't use your terminal while the job runs, and the job stops if you
@@ -1322,12 +1365,20 @@ In the job script above:
   compute node
 \end{itemize}
 
-Notice that the \texttt{\#SBATCH} lines start with \texttt{\#}? For
-bash, these lines are comments. Only SLURM reads them.
+Did you notice that the \texttt{\#SBATCH} lines start with \texttt{\#}?
+When bash runs the script, it treats these lines as comments and skips
+them. SLURM reads them earlier, when you submit the script with
+\texttt{sbatch}, and uses them to set up the job.
 
-\textbf{Important}: Generate the logs folder in which we safe the output
-and error files before you run any sbatch script as SLURM doesn't create
-these folder itself.
+Keep all \texttt{\#SBATCH} lines at the top of the script, directly
+below the shebang. SLURM stops reading them at the first line that is a
+real command.
+
+\textbf{Important}: Create the folder for the output and error files
+before you run an \texttt{sbatch} script, as we did with \texttt{logs}
+in Step 1. On Crunchomics, SLURM makes a missing log folder for you. On
+other HPCs this may not happen, and you may end up without log files.
+Making the folder yourself is a good habit that works everywhere.
 
 \subsubsection{Step 4: Submit and monitor your
 job}\label{step-4-submit-and-monitor-your-job}
@@ -1393,7 +1444,7 @@ Since we gave seqkit the same output file name, the table from the
 the input is the same. With real data, overwriting results by accident
 can cost you hours of work, so choose your output names with care.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Debugging your first sbatch jobs}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Debugging your first sbatch jobs}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 If your job fails:
 
@@ -1436,17 +1487,18 @@ For example, if your job ID was 379723:
 You don't need to worry to about cancelling someone else's job by
 accident. \texttt{scancel} only works on your own jobs.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Good HPC etiquette}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Good HPC etiquette}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 Always cancel jobs that run incorrectly or that you no longer need. This
 frees resources for others and avoids unnecessary load on Crunchomics.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Read statistics with seqkit}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Read statistics with seqkit}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
-Add a new heading \texttt{\#\#\ Read\ statistics\ with\ seqkit} to
-\texttt{notes.md}, and below it:
+Put the commands from this part under a heading
+\texttt{\#\#\ Read\ statistics\ with\ seqkit}. Check that the section
+has:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1460,9 +1512,6 @@ Add a new heading \texttt{\#\#\ Read\ statistics\ with\ seqkit} to
   \texttt{sbatch} printed (\texttt{Submitted\ batch\ job\ ...}). The job
   ID is also part of the names of the log files, so with it you can find
   the logs of this run later
-\item
-  Below the code block, one line: does the number of reads of
-  \texttt{Sample-DUMMY1\_R2} match your count from day 1?
 \end{enumerate}
 
 You don't need to copy the content of the job script into your notebook.
@@ -1503,7 +1552,7 @@ longer in the queue and can block others from running.
 If you want to know how much a finished job actually used, have a look
 at the optional \texttt{sacct} box below.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Checking the resources a job used with sacct (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Checking the resources a job used with sacct (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 After a job has finished, you can check which resources it actually used
 with \texttt{sacct}. Replace \texttt{379723} with the job ID of your
@@ -1529,7 +1578,7 @@ Here:
   \tightlist
   \item
     \texttt{State}: whether the job finished successfully (COMPLETED) or
-    not (e.g.~FAILED, CANCELLED, TIMEOUT)
+    not (e.g.~FAILED, CANCELLED, TIMEOUT, OUT\_OF\_MEMORY)
   \item
     \texttt{Elapsed}: how long the job ran
   \item
@@ -1634,8 +1683,8 @@ or an error message (for example one that contains
 \texttt{conda:\ command\ not\ found}), install \textbf{Miniforge}, a
 small installer that contains conda and mamba.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Install Miniforge into your personal folder, not into your
-home folder}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-important-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-important-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-important-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Install Miniforge into your personal folder, not into your
+home folder}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-important-color!10!white]
 
 Your home folder on Crunchomics has only 25 GB of space, and conda
 environments can take up several GB once you have a few of them. So we
@@ -1697,7 +1746,7 @@ Here:
   Have a look at it if you want to know what you agree to
 \end{itemize}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: How \texttt{uname} picks the right installer (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: How \texttt{uname} picks the right installer (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 Miniforge has a separate installer for each type of computer. The
 installer must match two things: the \textbf{operating system} (the
@@ -1852,7 +1901,7 @@ the fastp of Crunchomics again.
   \texttt{conda\ env\ remove\ -n\ name\_of\_the\_environment}
 \end{itemize}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1885,14 +1934,15 @@ You should see two environments in the list: \texttt{base} and
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Installing fastp}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Installing fastp}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
 Software gets its own place in your notebook: near the \textbf{top},
 below the short description. Someone who wants to repeat your analysis
 then sees right away what they need to install first.
 
-Add a heading \texttt{\#\#\ Software} below the description at the top
-of \texttt{notes.md}, and below it:
+Move the commands from this part to a heading \texttt{\#\#\ Software}
+below the description at the top of \texttt{notes.md}. Check that the
+section has:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1953,6 +2003,26 @@ tool, start with the help page:
 \end{Highlighting}
 \end{Shaded}
 
+fastp has many options, so its help page is long. You don't need to read
+all of it. For now, look only for the options for the input and output
+files. Most help pages put the important parts at the top. The first
+line usually starts with \texttt{usage:} and shows how the command is
+built. The options that you almost always need, such as the input and
+output files, are often listed first. For fastp, these are the first
+four options: \texttt{-i}, \texttt{-o}, \texttt{-I} and \texttt{-O}.
+Some tools also show an example command, at the top or at the end of the
+help page.
+
+If the help page is too much, check whether the tool has an online
+manual. Many bioinformatics tools have one, often on GitHub. For fastp,
+the \href{https://github.com/OpenGene/fastp}{README on GitHub} starts
+with a short example for paired-end data and then explains each group of
+options in plain sentences.
+
+Keep in mind that an online manual usually describes the newest version
+of a tool, while the help page describes the version you installed. If
+the two disagree about an option or a default, trust the help page.
+
 Now let's run fastp on Sample-DUMMY1:
 
 \begin{Shaded}
@@ -1993,6 +2063,41 @@ Here:
   \texttt{-\/-thread\ 2}: let fastp use 2 CPUs, the same number that we
   requested from SLURM with \texttt{-\/-cpus-per-task=2}
 \end{itemize}
+
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Write long commands in your notebook first}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
+
+Typing a long command straight into the terminal is error-prone. One
+typo in a file name, and you have to find it in a wall of text. For long
+commands, I turn the day 1 habit around: I first write the command in
+\texttt{notes.md}, read it through, and then copy it into the terminal
+that is logged in to Crunchomics (see ``Tip: Copying commands from the
+terminal'' on day 1 for how to paste).
+
+This has a few advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  In a text editor, you can click anywhere in the command and fix a typo
+\item
+  You see the whole command at once before you run it
+\item
+  The command is already in your notebook. If it fails, fix it in
+  \texttt{notes.md} and paste it again. Don't keep the broken version
+\end{itemize}
+
+When you paste a command that is split over several lines, check that
+every line except the last ends with \texttt{\textbackslash{}}. If one
+is missing, bash runs the lines above it as a command on its own. Then
+it tries to run the remaining lines as a second command, and gives an
+error such as \texttt{-o:\ command\ not\ found}.
+
+If nothing happens after pasting, press Enter once more.
+
+Later on this page, we put long commands into a script file. That is the
+more permanent way to deal with them.
+
+\end{tcolorbox}
 
 When fastp is done, it prints a summary to the screen. It shows, for
 example, how many reads there were before and after filtering.
@@ -2059,7 +2164,7 @@ it and see exactly which samples the loop will work on. And if you later
 want to rerun only some samples, you can make a shorter list without
 changing the loop.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Making a list file by hand (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Making a list file by hand (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 You can also type a list file yourself, one sample name per line. Use
 \texttt{nano} for this, not Notepad or Word. Windows programs such as
@@ -2181,7 +2286,7 @@ the R1 and R2 input files belong to the same sample? Does every sample
 get its own output names? If something looks wrong, it is much easier to
 fix it now than after the job has run.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Don't put quotes around a path with a wildcard}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-important-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-important-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-important-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important: Don't put quotes around a path with a wildcard}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-important-color!10!white]
 
 In scripts that you find online, or that an AI tool writes for you,
 variables are often written in quotes, for example \texttt{"\$sample"}.
@@ -2311,7 +2416,7 @@ Also check that none of the files is empty (a size of 0 in the
 \texttt{ls\ -l} output), and that each sample name appears in the
 \texttt{.out} log.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2321,11 +2426,6 @@ Also check that none of the files is empty (a size of 0 in the
   Sample-DUMMY1. Remember that on your computer you can use
   \texttt{explorer.exe\ .} (Windows) and \texttt{open\ .} to open the
   folder you are to get easy access to the HTMLs you just downloaded.
-\item
-  On day 1, we counted the lines in each fastq file
-  (\texttt{results/counts/line\_counts.txt} on your own computer). How
-  many reads did Sample-DUMMY1 have before filtering? Does this match
-  the number in the fastp report?
 \item
   Count the lines in
   \texttt{results/fastp/Sample-DUMMY1\_R1.trimmed.fastq.gz} on
@@ -2345,27 +2445,18 @@ Also check that none of the files is empty (a size of 0 in the
 \FunctionTok{ls} \AttributeTok{{-}l}\NormalTok{ results/fastp}
 
 \CommentTok{\# Question 2:}
-\CommentTok{\# On your own computer we get 179 384}
-\FunctionTok{grep} \AttributeTok{{-}A}\NormalTok{ 1 }\StringTok{"Sample{-}DUMMY1"}\NormalTok{ results/counts/line\_counts.txt}
-
-\CommentTok{\# Question 3:}
 \CommentTok{\# On Crunchomics we get 177 400}
 \FunctionTok{zcat}\NormalTok{ results/fastp/Sample{-}DUMMY1\_R1.trimmed.fastq.gz }\KeywordTok{|} \FunctionTok{wc} \AttributeTok{{-}l}
 \end{Highlighting}
 \end{Shaded}
 
-For question 2: each read takes up 4 lines in a fastq file, so the
-number of reads is the number of lines divided by 4. For example,
-\texttt{Sample-DUMMY1\_R2.fastq.gz} has 179 384 lines, which is 44 846
-reads. R1 and R2 of the same sample always have the same number of
-reads. The fastp report shows the number of reads before filtering for
-R1 and R2 together, so you should find twice this number there.
-
-For question 3: the number should be the same as, or smaller than,
-before filtering. Compare it with the number of reads after filtering in
-the fastp report. For my run, I see 177 400 lines. This means that we
-now work with 44 350 reads, telling us that fastp removed 496 read
-pairs.
+For question 2: the number should be the same as, or smaller than,
+before filtering (44 846 reads per file for Sample-DUMMY1, from the
+seqkit exercise). For my run, I see 177 400 lines. Each read takes up 4
+lines, so we now work with 44 350 reads, telling us that fastp removed
+496 read pairs. Compare this with the number of reads after filtering in
+the fastp report. The report counts the reads of R1 and R2 together, so
+you should find twice this number there.
 \end{quote}
 
 \end{tcolorbox}
@@ -2380,7 +2471,7 @@ raw reads at the start of the day. Then we can see what fastp changed.
 You don't need to start from an empty file. A good way to write a new
 job script is to copy one that works, and change only what is different.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Exercise (advanced, if you have time)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2404,7 +2495,7 @@ job script is to copy one that works, and change only what is different.
 \item
   Find \texttt{num\_seqs} for
   \texttt{Sample-DUMMY1\_R1.trimmed.fastq.gz} in the new table. Does it
-  match the number of reads that you counted in question 3 of the Step 6
+  match the number of reads that you counted in question 2 of the Step 6
   exercise?
 \end{enumerate}
 
@@ -2500,10 +2591,11 @@ answer.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Quality filtering with fastp}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Quality filtering with fastp}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
-Add a new heading \texttt{\#\#\ Quality\ filtering\ with\ fastp} to
-\texttt{notes.md}, and below it:
+Put the commands from this part under a heading
+\texttt{\#\#\ Quality\ filtering\ with\ fastp}. Check that the section
+has:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -2513,8 +2605,8 @@ Add a new heading \texttt{\#\#\ Quality\ filtering\ with\ fastp} to
   \texttt{samples.txt} and its check, the \texttt{sbatch} command with
   the name of the script, the checks on the output, the \texttt{scp}
   command that copied the reports (remember:
-  \texttt{\#\ On\ my\ computer}), and the \texttt{sbatch} command for
-  \texttt{seqkit\_trimmed.sh}
+  \texttt{\#\ On\ my\ computer}). If you did Step 7, also the
+  \texttt{sbatch} command for \texttt{seqkit\_trimmed.sh}
 \item
   Below the code block: the job ID, and in one line what you expected
   and what you saw in the checks
@@ -2523,21 +2615,23 @@ Add a new heading \texttt{\#\#\ Quality\ filtering\ with\ fastp} to
   after filtering
 \end{enumerate}
 
-The test run on one sample was a detour, so you don't need its commands.
+The test run on one sample was a detour, so you can remove its commands.
 One sentence on what it taught you is enough, for example that fastp
 writes its reports to \texttt{fastp.html} and \texttt{fastp.json} unless
 you give other names.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Comparing reads before and after trimming (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Comparing reads before and after trimming (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 In Step 7, you made the same table for the trimmed reads as for the raw
-reads. Both tables have many columns, which makes them hard to compare
-by eye. On day 1, we used \texttt{cut} to select columns. Here, we take
-a brief look into \textbf{awk}, a small programming language for working
-with tables in text files. awk reads a file line by line, splits each
-line into columns, and lets us choose what to do with each line.
+reads (\texttt{results/seqkit/stats\_trimmed.txt}). If you skipped Step
+7, do it first, because this box needs that table. Both tables have many
+columns, which makes them hard to compare by eye. On day 1, we used
+\texttt{cut} to select columns. Here, we take a brief look into
+\textbf{awk}, a small programming language for working with tables in
+text files. awk reads a file line by line, splits each line into
+columns, and lets us choose what to do with each line.
 
 Let's print the file name, the number of reads and the average read
 length (columns 1, 4 and 7) of both tables:
@@ -2581,7 +2675,7 @@ awk and sed on tables, FASTA and FASTQ files.
 
 \end{tcolorbox}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Finding R2 without a list file (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Finding R2 without a list file (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 For those who want to learn more bash: we can also write this loop
 without \texttt{samples.txt}. We then loop directly over the R1 files,
@@ -2642,7 +2736,8 @@ terminal on your \textbf{own} computer:
 \CommentTok{\# Replace both instances of \textquotesingle{}username\textquotesingle{} with your UvAnetID}
 \FunctionTok{scp} \StringTok{\textquotesingle{}username@omics{-}h0.science.uva.nl:/home/username/personal/data\_analysis/scripts/*.sh\textquotesingle{}}\NormalTok{ scripts/}
 
-\CommentTok{\# Check: we expect seqkit.sh, fastp.sh and seqkit\_trimmed.sh from today}
+\CommentTok{\# Check: we expect seqkit.sh and fastp.sh from today,}
+\CommentTok{\# seqkit\_trimmed.sh, if you did Step 7,}
 \CommentTok{\# and count\_lines.sh, if you made it on day 1}
 \FunctionTok{ls} \AttributeTok{{-}l}\NormalTok{ scripts}
 \end{Highlighting}
@@ -2652,13 +2747,14 @@ As in the fastp exercise, the quotes around the path stop your own
 computer from using the wildcard, so that Crunchomics can use it to find
 the files.
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Tidy your notebook (day 2)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-color}{\faInfo}\hspace{0.5em}{Notebook checkpoint: Tidy your notebook (day 2)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-color!10!white]
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Add the \texttt{scp} command that copied the scripts to your notebook
+  Check that your notebook has the \texttt{scp} command that copied the
+  scripts
 \item
   Update the description at the top of \texttt{notes.md}, so that it
   covers both days
@@ -2672,8 +2768,10 @@ the files.
 
 \end{tcolorbox}
 
-After the workshop, compare your notebook with my
-\href{example_doc.qmd}{example notebook}. What does it have that yours
+After the workshop, compare your notebook with
+\href{https://github.com/ndombrowski/cli_workshop/blob/main/example_doc/notes.md}{my
+own notes from the workshop}, and then with my
+\href{example_doc.qmd}{example notebook}. What do they have that yours
 doesn't? Is there anything you want to add?
 
 You now know enough to write and, just as important, to check your own
@@ -2685,7 +2783,7 @@ workshop, at your own pace.
 
 \section{Going further}\label{going-further}
 
-\begin{tcolorbox}[enhanced jigsaw, toptitle=1mm, breakable, colback=white, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Running many samples in parallel with job arrays (optional)}, left=2mm, bottomtitle=1mm, opacityback=0, leftrule=.75mm, colframe=quarto-callout-tip-color-frame, arc=.35mm, toprule=.15mm, opacitybacktitle=0.6, titlerule=0mm, rightrule=.15mm, bottomrule=.15mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white]
+\begin{tcolorbox}[enhanced jigsaw, breakable, toptitle=1mm, colframe=quarto-callout-tip-color-frame, opacityback=0, titlerule=0mm, coltitle=black, rightrule=.15mm, left=2mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Tip: Running many samples in parallel with job arrays (optional)}, arc=.35mm, colback=white, bottomtitle=1mm, bottomrule=.15mm, opacitybacktitle=0.6, toprule=.15mm, leftrule=.75mm, colbacktitle=quarto-callout-tip-color!10!white]
 
 Our fastp loop runs inside a single job, so the samples are processed
 one after another. With 4 small samples, that is fine. With hundreds of

@@ -31,6 +31,9 @@ sorted from the notes alone: check them and move them.
     installer name Miniforge3-Linux-x86_64.sh, `which mamba` and `(base)` after conda init) and fastp
     section (fastp 1.4.0 option names and default report names, whether the report counts R1+R2 reads
     together). Remove the comments after the test run. Also check that 1.4.0 runs without stalling.
+    CONFIRMED 2026-11-27: the report counts R1 + R2 together. Sample-DUMMY1.html (Nina's run) shows
+    "total reads" 89.692000 K before and 88.700000 K after filtering = 2 x 44,846 and 2 x 44,350.
+    This matches the Step 6 answer in hpc_howto.qmd ("you should find twice this number there").
   - Check on a Mac: the loop continuation prompt in zsh (page says it may look like "for>").
   - MobaXterm: day 1 script section uses nano, installed in class with `apt install nano` (OK, decided
     2026-10-07). Still to test: does MobaXterm's bash accept CRLF scripts (like Git Bash) or not (like WSL)?
@@ -328,6 +331,23 @@ attachment) with the hidden command at the end of index.qmd.
 
 ### To do
 
+- NEW 2026-11-27: example_doc/notes.md, a complete model notes.md for both days (headings follow the
+  10 checkpoints, Software near the top, "What is in my project folders", "Questions for day 2" with
+  answers). Shown only at the wrap-up: linked from example_doc.qmd (intro list, "differences"
+  paragraph now compares notes vs notebook), from the sentence after day 2 checkpoint 5
+  (hpc_howto.qmd) and from example_doc/README.md. NOT linked from the checkpoint boxes on purpose.
+  Sources: day 1 sections = the 3 "Compare with my notes" boxes, word for word; day 2 setup = its
+  model box; job IDs 380625/380626/380627 and read counts from example_notebook.qmd; trimmed counts
+  from the Step 6 answer. Line counts per file = read counts x 4 (sum matches the 869,944 on the page).
+  To do (Nina):
+  - DONE 2026-11-27: both <fill in> places filled by Nina: conda 23.3.1, and the fastp report numbers
+    for Sample-DUMMY1 (89.692000 K before, 88.700000 K after, copied as shown in the report). Claude
+    added a line that explains the format (K = thousand) and the R1 + R2 check.
+  - DONE 2026-11-27: the two "Questions for day 2" and their answers (written by Claude as examples)
+    checked and kept by Nina.
+  - The GitHub links (blob/main/example_doc/notes.md) work only after the push.
+  - Keep in sync: a change to a checkpoint model box, a command or a file name now also needs a
+    change in example_doc/notes.md.
 - DONE 2026-10-09: sacct and srun --pty bash are optional boxes. "Choosing resources" split: short
   rules of thumb stay core (before sacct), the sacct-based advice moved into the sacct box.
 - Found 2026-10-08: hidden <!-- TO CHECK --> comments in installation.qmd are copied into the

@@ -16,8 +16,8 @@ Working on an HPC is a bit different from working on your own computer. The figu
 -   When you log in, you arrive on the **login node**, also called the **head node**. This computer is for preparing your work, for example moving and editing files and writing job scripts. It is not for running analyses.
 -   The analyses run on the **compute nodes**. These computers have many more CPUs and much more memory. 
     -   A **CPU** is what does the calculations, so more CPUs means more work can get done at the same time. 
-    -   **Memory (RAM)** is the working space a program uses while it runs. 
-    -   Memory is not the same as storage, which is where your files are kept.
+    -   **Memory (RAM)** is the working space a program uses while it runs. The program loads the data it works on into memory, so larger datasets often need more memory. When the program stops, its memory is free again for the next program.
+    -   Memory is not the same as **storage**. Storage is where your files are kept, also after a program stops. You can compare memory to your lab bench and storage to the freezer: you can only work on as much as fits on your bench, and you clear the bench when you are done, but your samples stay in the freezer. Both are measured in gigabytes (GB), so it is easy to mix them up.
 -   In between is **SLURM**, a **workload manager** (also called a **scheduler**) that is used on many large HPCs. You send your analysis to SLURM as a **job**, and SLURM runs it on a compute node. In the figure, this is the arrow "Submit to queue". `sbatch` and `srun` are the two commands that send a job to SLURM. We use both on the next page. SLURM does three things:
     -   It gives users access to CPUs and memory on the compute nodes, for a limited time
     -   It starts and runs the jobs, and lets you check on them

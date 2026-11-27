@@ -161,7 +161,7 @@
 \@ifundefined{codebgcolor}{\definecolor{codebgcolor}{HTML}{D3D3D3}}{}
 \makeatother
 \makeatletter
-\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[sharp corners, enhanced, boxrule=0pt, frame hidden, breakable, colback={codebgcolor}]}{\end{tcolorbox}}\fi
+\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[sharp corners, boxrule=0pt, colback={codebgcolor}, enhanced, breakable, frame hidden]}{\end{tcolorbox}}\fi
 \makeatother
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -195,14 +195,28 @@
 
 \section{An example notebook}\label{an-example-notebook}
 
-If you want to see what documented code can look like, have a look at
-\href{https://github.com/ndombrowski/cli_workshop/tree/main/example_doc}{an
-example project} that I made for the analysis we do in this tutorial. It
-is a folder on GitHub with a \texttt{README.md}, a notebook and the job
-scripts. You can think of the notebook as a cleaned-up version of the
-notes.md file that you kept during the workshop.
+If you want to see what documented code can look like, I made two
+examples for the analysis we do in this tutorial:
 
-The link above shows you:
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/ndombrowski/cli_workshop/blob/main/example_doc/notes.md}{My
+  own notes from the workshop}: a \texttt{notes.md} file like the one
+  you kept during the two days. Its headings follow the notebook
+  checkpoints, so you can compare it with your own notes section by
+  section. Your notes will look different, and that is fine, as long as
+  future you understands them.
+\item
+  \href{https://github.com/ndombrowski/cli_workshop/tree/main/example_doc}{An
+  example project}: the same analysis, written up as I would share it
+  with others. It is a folder on GitHub with a \texttt{README.md}, a
+  notebook and the job scripts. You can think of the notebook as a
+  cleaned-up version of the notes.
+\end{itemize}
+
+Start with the notes, then look at the example project. The example
+project shows you:
 
 \begin{itemize}
 \tightlist
@@ -226,12 +240,11 @@ next to the \texttt{scripts/} folder. In the tutorial, you kept your
 separate folder keeps a bigger project tidy, but all commands still run
 from the project folder itself.
 
-The example also leaves out some steps that you wrote down during the
-workshop. This is on purpose. In the workshop, you worked on two
-computers: you downloaded the data on your own computer and copied it to
-Crunchomics with \texttt{scp}. In the example, I download the data
-directly on Crunchomics, so everything runs in one place. That is why
-the example has no \texttt{\#\ On\ my\ computer} or
+If you put my notes next to the notebook, you see what changes when
+notes become a notebook for others. In the notes, I worked on two
+computers, like you did. In the notebook, I download the data directly
+on Crunchomics, so everything runs in one place. That is why the
+notebook has no \texttt{\#\ On\ my\ computer} or
 \texttt{\#\ On\ Crunchomics} comments, no \texttt{ssh} and \texttt{scp}
 commands, and no ``Setting up on Crunchomics'' section. I also moved a
 few steps: the line counts from day 1 and the \texttt{samples.txt} list

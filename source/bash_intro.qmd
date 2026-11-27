@@ -271,13 +271,28 @@ touch data_analysis/notes.md
 ```
 ````
 
-**Type this into `notes.md` and save it.** From now on, we add to the notebook while we learn new commands.
+**Type this into `notes.md` and save it.**
 
 Markdown can do more, for example lists, links and tables. You don't need these for the workshop, but if you are curious, [Markdown Basics](https://quarto.org/docs/authoring/markdown-basics.html) on the Quarto website gives an overview.
 
-From now on, you find a blue notebook box at the end of each part of the tutorial. It tells you what to add to your notebook. For the first few, you can compare your notes with mine. Your notes do not have to look the same as mine, as long as future you understands them.
+From now on, keep `notes.md` open next to your terminal and add to it as you go. When a command works, copy it into the notebook with a short comment. This is quicker than writing everything at the end, and you still remember what each command did.
 
-While following this tutorial, keep your notes short: copy the commands with a comment, and write one line about what you saw. At the end of each of the two blocks, take a few minutes to tidy up the notebook.
+At the end of each part of the tutorial, you find a blue notebook box. Use it as a checkpoint. Remove detours and commands that did not work, then add what the box asks for, usually a check and one line about what you saw. For the first few boxes, you can compare your notes with mine. Your notes do not have to look the same as mine, as long as future you understands them.
+
+At the end of each of the two days, take a few minutes to tidy up the whole notebook.
+
+::: {.callout-tip title="Tip: Copying commands from the terminal" collapse="false"}
+Copying text in the terminal works a bit differently than in other programs:
+
+-   **MobaXterm**: select the text with the mouse. This already copies it. To paste into the terminal, press `Shift+Insert` or click the middle mouse button
+-   **WSL**: select the text and right-click to copy it. Right-click again to paste into the terminal. In Windows Terminal, `Ctrl+Shift+C` and `Ctrl+Shift+V` also work
+-   **Mac**: select the text and press `Cmd+C`. Paste with `Cmd+V`
+-   **Linux**: select the text and press `Ctrl+Shift+C`. Paste with `Ctrl+Shift+V`
+
+Don't use `Ctrl+C` to copy in the terminal. In many terminals, it stops the running command instead. We come back to this further down on this page.
+
+Copy only the command itself, without the prompt in front of it and without the output. In your text editor, you paste as usual, with `Ctrl+V` (Windows) or `Cmd+V` (Mac).
+:::
 
 ## `cd`: Move around folders
 
@@ -442,12 +457,7 @@ Nothing happens and there is no new prompt. Now press `Ctrl+C`. The prompt comes
 Keep in mind that `Ctrl+C` stops a command, but it does not undo what the command already did.
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Finding your way"}
-Open `notes.md` and add:
-
-1.  The `mkdir` command from the exercise above, which made the `results` folder, with a comment
-2.  One sentence on the difference between an absolute and a relative path
-
-Save the file.
+Look at what you wrote in `notes.md` so far. Keep the commands that built your project folder, including the `mkdir` command from the exercise above that made the `results` folder, each with a comment. Remove commands that did not work, and commands that you only ran to try them out, such as moving up and down folders with `cd`. Then save the file.
 
 ::: {.callout-notebook-answer .callout-note collapse="true" title="Compare with my notes"}
 ```` markdown
@@ -468,9 +478,6 @@ touch data_analysis/notes.md
 cd data_analysis
 mkdir results
 ```
-
-An absolute path starts at the root `/` and works from anywhere.
-A relative path starts from the folder I am in, so it only works from the right place.
 ````
 :::
 :::
@@ -500,7 +507,7 @@ After you download any kind of data, it is always a good idea to do a sanity che
 
 ::: {.callout-question .callout-warning collapse="false" title="Exercise"}
 1.  Check with `ls` if the file was downloaded correctly
-2.  Check the manual for `ls` if there are extra options that we can use for `ls` to see the file size in an easy-to-read unit, such as K (kilobytes) or M (megabytes) (advanced)
+2.  Check the manual for `ls` if there are extra options that we can use for `ls` to see the file size in an easy-to-read unit, such as K (kilobytes) or M (megabytes)
 
 ::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
 ```{bash}
@@ -738,9 +745,9 @@ Note that `find` does not sort its output alphabetically like `ls` does, so the 
 :::
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Getting the data"}
-Add a new heading `## Getting the data` to `notes.md`, and below it:
+Put the commands from this part under a heading `## Getting the data`. Check that the section has:
 
-1.  A code block with the commands that got the data into place: download, move, extract, remove the tar file. Leave out the detours, such as the copy we made with `cp` and the `R1_files` folder from the exercise. Someone who runs your code block should end up with the same `data` folder as you
+1.  A code block with the commands that got the data into place: download, move, extract, remove the tar file. Remove the detours, such as the copy we made with `cp` and the `R1_files` folder from the exercise. Someone who runs your code block should end up with the same `data` folder as you
 2.  In the comment above the download command: where the link came from and on which date you downloaded the data
 3.  A check that shows what you got, and in normal text below the code block, what it showed: how many folders and how many `.fastq.gz` files
 
@@ -1010,7 +1017,7 @@ cat results/combined/combined_files.txt
 
 Notice how we keep the output in its own subfolder of `results`? Giving each analysis its own folder inside `results` keeps the project folder clean, and later you can see right away which files belong together.
 
-::: {.callout-question .callout-warning collapse="false" title="Exercise"}
+::: {.callout-question .callout-warning collapse="false" title="Exercise (advanced, if you have time)"}
 You can also combine fastq.gz files with `cat`. We don't need this for our data, but you might need it for your own. For example, a sequencing center sometimes sends several files for one sample, because the data is too large for a single file.
 
 1.  Use a wildcard and `cat` to combine all R1 fastq.gz files into one file called `combined_R1.fastq.gz`, in the `results/combined` folder. If you are unsure whether your wildcards capture the right files, it is a good habit to first check the behavior with `ls` before concatenating files with `cat` 
@@ -1079,7 +1086,7 @@ Now we finally see DNA sequences, plus some other information. Each sequence tha
 
 </p>
 
-::: {.callout-question .callout-warning collapse="false" title="Exercise"}
+::: {.callout-question .callout-warning collapse="false" title="Exercise (advanced, if you have time)"}
 1.  Use `ls` with an option to view the file size in an easy-to-read unit (remember the `wget` exercise)
 2.  Compare the size of the decompressed copy in `results/gzip_test` with the compressed original in `data/`
 
@@ -1164,8 +1171,8 @@ grep "User1" fastq_paths.txt
 
 ::: {.callout-question .callout-warning collapse="false" title="Exercise"}
 1.  Use `grep` to print the paths in `fastq_paths.txt` that contain the pattern "ITS_9"
-2.  Search for the pattern "AAGACG" in one of the fastq.gz files (advanced)
-3.  Count how many lines in that file contain "AAGACG" (advanced)
+2.  Search for the pattern "AAGACG" in one of the fastq.gz files (advanced, if you have time)
+3.  Count how many lines in that file contain "AAGACG" (advanced, if you have time)
 
 ::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
 ```{bash}
@@ -1217,7 +1224,7 @@ This command has three parts:
 :::
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Looking at the data"}
-Add a new heading `## Looking at the data` to `notes.md`, and below it:
+Put the commands from this part under a heading `## Looking at the data`. Check that the section has:
 
 1.  A code block with the commands that made the two file lists, `fastq_paths.txt` and `fastq_files.txt`, and the checks that told you something about the data: how many files there are, whether there are as many R1 as R2 files, what the first lines of a fastq file look like, and how many lines one file has
 
@@ -1428,6 +1435,8 @@ Starting a loop with `echo` is a good habit. This is called a **dry run**: the l
 When you press Enter after writing the first line of the loop, nothing runs yet. Instead, the prompt changes to `>` (this `>` is only the prompt, it doesn't write anything). This means bash waits for the rest of the loop. It only starts once you type `done` and press Enter. (On a Mac with zsh, this prompt may look slightly different, for example `for>`.)
 
 If you get stuck in this `>` prompt, for example because of a typo, press `Ctrl+C` to cancel and start again.
+
+You can also copy the whole loop from this page and paste it into the terminal in one go (see "Tip: Copying commands from the terminal" above for how to paste). Bash reads the pasted lines the same way as lines you type. Depending on your terminal, the loop may only start after you press Enter once more.
 :::
 
 ### Step 2: Add the real command
@@ -1452,7 +1461,7 @@ for fastq_file in data/seq_project/*/*.fastq.gz; do zcat $fastq_file | wc -l; do
 This does exactly the same as the loop above. For anything longer than one short command, the version over several lines is easier to read.
 :::
 
-::: {.callout-question .callout-warning collapse="false" title="Exercise"}
+::: {.callout-question .callout-warning collapse="false" title="Exercise (advanced, if you have time)"}
 1.  Use a for-loop and count how often grep finds the pattern "TAAGA" in each individual fastq.gz file
 
 ::: {.callout-answer .callout-warning collapse="true" title="Click me to see an answer"}
@@ -1659,12 +1668,12 @@ If you like writing in RStudio, you can write the script there and copy it into 
 :::
 
 ::: {.callout-notebook .callout-note collapse="false" title="Notebook checkpoint: Counting lines per file"}
-Add a new heading `## Counting lines per file` to `notes.md`, and below it:
+Put the commands from this part under a heading `## Counting lines per file`. Check that the section has:
 
 1.  The command that ran the script, with a comment that says what the script does and which file it makes. Also add one line that says where `results/counts/line_counts.txt` came from (the loop in the `>>` section, the same commands as in the script). We use `line_counts.txt` again on day 2.
 2.  The check you ran afterwards, and below the code block, what you expected and what you saw
 
-You don't need to copy the loop itself into your notebook, because it is saved in `scripts/count_lines.sh`. The script is part of your documentation. Your notebook only needs to say which script you ran and what it made.
+You don't need to keep the loop itself in your notebook, because it is saved in `scripts/count_lines.sh`. The script is part of your documentation. Your notebook only needs to say which script you ran and what it made.
 :::
 
 ## Wrapping up day 1
@@ -1677,7 +1686,7 @@ At the end of day 1, your project folder contains the data, some results, a scri
 3.  Check that your notebook explains every file and folder in your project. Run these inside `data_analysis`: `ls`, `ls results/*` and `ls scripts`. If something is not explained, add a line about it, even if it is "practice file, not needed"
 4.  Add a heading `## Questions for day 2` and write down anything that is still unclear. This is also handy for a real analysis and lets you keep track of loose ends.
 
-On day 2, you keep writing in the same `notes.md` on your own computer, also for the commands that you run on the HPC.
+On day 2, you keep writing in the same `notes.md` on your own computer as you go, also for the commands that you run on the HPC.
 :::
 
 </div>
